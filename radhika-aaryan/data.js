@@ -52,12 +52,12 @@ window.INVITE = {
     {
       id: "mandva", gu: "માંડવા", name: "Mandva",
       day: "01st", month: "JAN", year: "2027", weekday: "Friday",
-      lines: ["Mandap Muhurat - 04:30 PM", "Mameru - 05:00 PM"],
+      lines: ["Mandap Muhurat - 04:00 PM", "Mameru - 05:00 PM"],
       venue: "Sarthi-2 Common Plot",
       address: "Opp Amin's Hospital, Surdhara Circle to S.G. Road, Thaltej, Ahmedabad",
       attire: "Traditional",
       map: "https://maps.app.goo.gl/vmLNoPGcJRwp1xgN6?g_st=ic",
-      start: "2027-01-01T16:30:00+05:30", end: "2027-01-01T19:30:00+05:30"
+      start: "2027-01-01T16:00:00+05:30", end: "2027-01-01T19:30:00+05:30"
     },
     {
       id: "lagna", gu: "લગ્ન", name: "Wedding",
@@ -135,7 +135,7 @@ window.INVITE = {
         lines: ["સ્નેહમિલન – સાંજે ૬:૦૦", "ત્યારબાદ ભોજન", "સુરવાણી – શ્રી બ્રિજરાજ ગઢવી", "રાત્રે ૮:૦૦ કલાકથી"], venue: "પ્રવેગ અડાલજ",
         address: "સરખેજ - ગાંધીનગર હાઈવે, મહારાજા હોટલની પાછળ, અડાલજ, અમદાવાદ", attire: "ચણિયા ચોળી અને કુર્તા પાયજામા" },
       { id: "mandva", name: "માંડવા", day: "૦૧", month: "જાન્યુ.", year: "૨૦૨૭", weekday: "શુક્રવાર",
-        lines: ["મંડપ મુહૂર્ત – સાંજે ૪:૩૦", "મામેરું – સાંજે ૫:૦૦"], venue: "સારથિ-૨ કોમન પ્લોટ",
+        lines: ["મંડપ મુહૂર્ત – સાંજે ૪:૦૦", "મામેરું – સાંજે ૫:૦૦"], venue: "સારથિ-૨ કોમન પ્લોટ",
         address: "અમીન હોસ્પિટલ સામે, સુરધારા સર્કલથી એસ.જી. રોડ, થલતેજ, અમદાવાદ", attire: "પરંપરાગત" },
       { id: "lagna", name: "લગ્ન", day: "૦૨", month: "જાન્યુ.", year: "૨૦૨૭", weekday: "શનિવાર",
         lines: ["જાન આગમન – સાંજે ૪:૩૦", "હસ્તમેળાપ – સાંજે ૭:૦૦"], venue: "મિસ્ટિક ફોલ્સ",
