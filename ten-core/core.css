@@ -1,0 +1,16 @@
+:root{--col:min(100vw,480px);--ease:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}body.closed{overflow:hidden;height:100svh}
+button,a{touch-action:manipulation;font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--focus,#fff);outline-offset:3px}
+img{display:block;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+#app{width:var(--col);margin:0 auto;position:relative;overflow:clip}section{position:relative}
+#mute,#lng{position:fixed;z-index:70;top:max(12px,env(safe-area-inset-top));height:46px;border-radius:99px;background:var(--chip,#000a);color:var(--chipt,#fff)}
+#mute{right:max(12px,calc(50vw - 228px));width:46px}#lng{left:max(12px,calc(50vw - 228px));padding:0 18px;font-size:18px}
+#mute svg{width:24px;margin:auto;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}#mute.off .w{opacity:0}
+#lng{font-weight:600}.hand{position:absolute;width:54px;height:54px;z-index:6;pointer-events:none;animation:tap 1.6s infinite ease-in-out;filter:drop-shadow(0 3px 4px #0009)}.hand svg{width:100%;fill:#fffaf0;stroke:#222;stroke-width:1.6}@keyframes tap{50%{transform:translateY(-9px) scale(.94)}}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.rv.in{opacity:1;transform:none}
+.btn{min-height:54px;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-weight:700;padding:8px 18px;line-height:1.2}.btn:active{transform:scale(.97)}
+#mine{padding:56px 24px max(56px,env(safe-area-inset-bottom))}#mine ul{list-style:none;padding:0;margin:18px 0 24px}#mine li{padding:12px 0;border-bottom:1px solid #8886}#mine .cr{text-align:center;margin-top:30px}#mine .cr b{display:block;font-size:26px}#mine small{display:block;font-size:18px;margin-top:12px}
+label{display:block;margin-top:18px;font-weight:700}input{width:100%;font:inherit;padding:13px 16px;border:0;border-radius:10px;margin-top:6px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
