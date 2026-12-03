@@ -1,0 +1,18 @@
+/* Pune: colours and fonts */
+body.city-pune{--kumkum:#6a1b6e;--deep:#35103f;--kesari:#d9831f;--gold:#c8922f;--paper:#fdf3df;--ink:#321a2e;--sx:-50%;--disp:"Laila",serif;--body:"Tiro Devanagari Marathi",serif;--hand:"Kalam",cursive;background:#1c0d20}
+html{background:#1c0d20}
+.city-pune #hero{background:radial-gradient(130% 70% at 50% 72%,#fff8de 0,#fbe0a6 40%,#efb661 100%)}
+.city-pune #hero .g,.city-pune #hero .d,.city-pune #hero .names em{color:#35103f}
+.city-pune .parents{background:linear-gradient(#efb661,#fdf3df 34%)}
+.city-pune .pill,.city-pune #peek{background:#1c0d20d0}.city-pune .pill button.on{background:#ffe6ae;color:#35103f}
+.city-pune #tag,.city-pune #bye .t{top:58%;border-color:#6a1b6e;outline-color:#c8922f;background:linear-gradient(#1c6b45 0 8px,#e5b652 8px 12px,#0000 12px calc(100% - 12px),#e5b652 calc(100% - 12px) calc(100% - 8px),#1c6b45 calc(100% - 8px)),linear-gradient(160deg,#fff8e6,#f5e0b8)}
+.city-pune #tag small{color:#6a1b6e}
+.city-pune #events{background:linear-gradient(#0f3b2c,#15503a 30%,#32103c)}.city-pune #letter{background:linear-gradient(#32103c,#5b2260 14%,#5b2260 80%,#0f3b2c)}
+.city-pune #album{background:linear-gradient(#0f3b2c,#1c0d20 16%)}.city-pune #fam{background:#fdf3df}.city-pune #mine{background:#1c0d20}
+.city-pune .card .f{border-color:#ffe6ae;background:#1c0d20}.city-pune .card .top{background:linear-gradient(#1c0d20ee 45%,#1c0d2000)}.city-pune .card .bot{background:linear-gradient(#1c0d2000,#1c0d20 42%)}
+.city-pune .card .b{background:linear-gradient(#1c6b45 0 8px,#e5b652 8px 12px,#0000 12px calc(100% - 12px),#e5b652 calc(100% - 12px) calc(100% - 8px),#1c6b45 calc(100% - 8px)),linear-gradient(160deg,#fff8e6,#f5e0b8)}.city-pune .btn{color:#35103f}.city-pune .btn.o{background:#35103f;color:#ffe6ae}.city-pune .again{color:#fff}
+.city-pune #rsvp .btn{color:#fff5e0}.city-pune #rsvp .btn.o{background:#fffaf0;color:#6a1b6e}
+.city-pune #fam h3{color:#1c6b45}.city-pune #bye{background:#1c0d20}.city-pune #date .res h3{color:#35103f}
+.city-pune #date{background:linear-gradient(#fdf3df 0,#fde9b4 18%,#f9cf7c 50%,#efac5c 76%,#a8632f)}
+.city-pune .names,.city-pune h2,.city-pune #tag b,.city-pune .card h3,.city-pune .parents b,.city-pune .dn b,.city-pune h3,.city-pune .cd b{font-weight:700!important}.city-pune h2{font-size:38px;line-height:1.3}body.city-pune #hero .names{line-height:1.3;font-size:clamp(44px,14vw,60px)}.city-pune .card .top h3{line-height:1.3}
+.city-pune .sheet p{font-size:23px;line-height:1.4;color:#2b2463}.city-pune #date .roof{-webkit-mask:linear-gradient(transparent 2%,#000 30%);mask:linear-gradient(transparent 2%,#000 30%)}

@@ -1,0 +1,20 @@
+/* Hyderabad: colours and fonts */
+body.city-hyderabad{--kumkum:#a8132b;--deep:#5a0a1a;--kesari:#c8922f;--gold:#c8922f;--paper:#fdf7ec;--ink:#361a17;--sx:-50%;--disp:"Yeseva One","Ramaraja",serif;--body:"Tiro Telugu",serif;--hand:"Suranna","Tiro Telugu",serif;background:#1c0b0d}
+html{background:#1c0b0d}
+.city-hyderabad #hero{background:radial-gradient(130% 70% at 50% 72%,#fffdf6 0,#fbeccb 40%,#e6c184 100%)}
+.city-hyderabad #hero .g,.city-hyderabad #hero .d,.city-hyderabad #hero .names em{color:#5a0a1a}
+.city-hyderabad .parents{background:linear-gradient(#e6c184,#fdf7ec 34%)}
+.city-hyderabad .pill,.city-hyderabad #peek{background:#1c0b0dd0}.city-hyderabad .pill button.on{background:#ffedc9;color:#5a0a1a}
+.city-hyderabad #tag,.city-hyderabad #bye .t{top:64%;border-color:#a8132b;outline-color:#c8922f;background:radial-gradient(circle at 6px 6px,#fff 0 3px,#d8c3a6 4px,#0000 5px) 0 0/14px 14px,linear-gradient(160deg,#fffdf6,#f3e6cd)}
+.city-hyderabad #tag small{color:#a8132b}
+.city-hyderabad #events{background:linear-gradient(#0f3d3a,#155049 30%,#470a18)}.city-hyderabad #letter{background:linear-gradient(#470a18,#7a1526 14%,#7a1526 80%,#0f3d3a)}
+.city-hyderabad #album{background:linear-gradient(#0f3d3a,#1c0b0d 16%)}.city-hyderabad #fam{background:#fdf7ec}.city-hyderabad #mine{background:#1c0b0d}
+.city-hyderabad .card .f{border-color:#ffedc9;background:#1c0b0d}.city-hyderabad .card .top{background:linear-gradient(#1c0b0dee 45%,#1c0b0d00)}.city-hyderabad .card .bot{background:linear-gradient(#1c0b0d00,#1c0b0d 42%)}
+.city-hyderabad .card .b{background:radial-gradient(circle at 6px 6px,#fff 0 3px,#d8c3a6 4px,#0000 5px) 0 0/14px 14px,linear-gradient(160deg,#fffdf6,#f3e6cd)}.city-hyderabad .btn{color:#5a0a1a}.city-hyderabad .btn.o{background:#5a0a1a;color:#ffedc9}.city-hyderabad .again{color:#fff}
+.city-hyderabad #rsvp .btn{color:#fff5e0}.city-hyderabad #rsvp .btn.o{background:#fffaf0;color:#a8132b}
+.city-hyderabad #fam h3{color:#14694a}.city-hyderabad #bye{background:#1c0b0d}.city-hyderabad #date .res h3{color:#5a0a1a}
+.city-hyderabad #date{background:linear-gradient(#fdf7ec 0,#fbe9e0 18%,#f2c9b8 48%,#dfa58c 76%,#8b3f33)}
+.city-hyderabad #tag,.city-hyderabad #bye .t,.city-hyderabad .card .b{background:linear-gradient(160deg,#fffdf6,#f3e6cd);border:7px double #c8922f;outline:0}
+.city-hyderabad h2{line-height:1.35;font-size:38px}body.city-hyderabad #hero .names{line-height:1.4;font-size:clamp(44px,13.5vw,60px)}.city-hyderabad .card .top h3{line-height:1.4}
+.city-hyderabad #tag{width:min(236px,62vw);padding:18px 14px 14px}.city-hyderabad #tag b{font-size:25px;line-height:1.4}
+.city-hyderabad .sheet p{font-size:27px;line-height:1.35;color:#5a1420}.city-hyderabad.lang-en .sheet p{font-size:25px}

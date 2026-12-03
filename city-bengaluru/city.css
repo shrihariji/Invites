@@ -1,0 +1,22 @@
+/* Bengaluru: colours and fonts */
+body.city-bengaluru{--kumkum:#8c1236;--deep:#4a0a20;--kesari:#c8922f;--gold:#c8922f;--paper:#fdf6e4;--ink:#33151a;--sx:-50%;--disp:"Yeseva One","Noto Serif Kannada",serif;--body:"Tiro Kannada",serif;--hand:"Baloo Tamma 2","Tiro Kannada",cursive;background:#210a12}
+html{background:#210a12}
+.city-bengaluru #hero{background:radial-gradient(130% 70% at 50% 72%,#fffbe9 0,#fbe7b4 40%,#e2b866 100%)}
+.city-bengaluru #hero .g,.city-bengaluru #hero .d,.city-bengaluru #hero .names em{color:#4a0a20}
+.city-bengaluru .parents{background:linear-gradient(#e2b866,#fdf6e4 34%)}
+.city-bengaluru .pill,.city-bengaluru #peek{background:#210a12d0}.city-bengaluru .pill button.on{background:#ffe9b8;color:#4a0a20}
+.city-bengaluru #tag,.city-bengaluru #bye .t{top:56%;border-color:#8c1236;outline-color:#c8922f;background:linear-gradient(90deg,#8c1236 0 8px,#e5b652 8px 13px,#0000 13px calc(100% - 13px),#e5b652 calc(100% - 13px) calc(100% - 8px),#8c1236 calc(100% - 8px)),linear-gradient(160deg,#fffaea,#f6e6bf)}
+.city-bengaluru #tag small{color:#8c1236}
+.city-bengaluru #events{background:linear-gradient(#173a2a,#1d4a34 30%,#0f281d)}.city-bengaluru #letter{background:linear-gradient(#0f281d,#254f3a 14%,#254f3a 80%,#173a2a)}
+.city-bengaluru #album{background:linear-gradient(#173a2a,#210a12 16%)}.city-bengaluru #fam{background:#fdf6e4}.city-bengaluru #mine{background:#210a12}
+.city-bengaluru .card .f{border-color:#ffe9b8;background:#210a12}.city-bengaluru .card .top{background:linear-gradient(#210a12ee 45%,#210a1200)}.city-bengaluru .card .bot{background:linear-gradient(#210a1200,#210a12 42%)}
+.city-bengaluru .card .b{background:linear-gradient(90deg,#8c1236 0 8px,#e5b652 8px 13px,#0000 13px calc(100% - 13px),#e5b652 calc(100% - 13px) calc(100% - 8px),#8c1236 calc(100% - 8px)),linear-gradient(160deg,#fffaea,#f6e6bf)}.city-bengaluru .btn{color:#4a0a20}.city-bengaluru .btn.o{background:#4a0a20;color:#ffe9b8}.city-bengaluru .again{color:#fff}
+.city-bengaluru #rsvp .btn{color:#fff5e0}.city-bengaluru #rsvp .btn.o{background:#fffaf0;color:#8c1236}
+.city-bengaluru #fam h3{color:#23663f}.city-bengaluru #bye{background:#210a12}.city-bengaluru #date .res h3{color:#4a0a20}
+.city-bengaluru #date{background:linear-gradient(#fdf6e4 0,#e9efcf 16%,#bcd5a4 52%,#7fa873 80%,#3f6b48)}
+.city-bengaluru .names,.city-bengaluru h2,.city-bengaluru #tag b,.city-bengaluru .card h3,.city-bengaluru .parents b,.city-bengaluru .dn b{font-weight:800!important}
+body.lang-en.city-bengaluru .names,body.lang-en.city-bengaluru h2,body.lang-en.city-bengaluru .card h3,body.lang-en.city-bengaluru #tag b,body.lang-en.city-bengaluru .parents b,body.lang-en.city-bengaluru .dn b{font-weight:400!important}
+.city-bengaluru h2{font-size:35px;line-height:1.35}body.city-bengaluru #hero .names{font-size:clamp(38px,11.5vw,54px);line-height:1.35}
+.city-bengaluru .card .top h3{font-size:27px;line-height:1.35}.city-bengaluru #tag b{font-size:25px;line-height:1.45}
+.city-bengaluru .sheet{background:repeating-linear-gradient(45deg,#1d4f9c 0 12px,#1d4f9c 12px 12px,#fff0 12px 24px) top/100% 7px no-repeat,linear-gradient(#0000 33.1%,#3f74b855 33.2%,#0000 33.5% 66.4%,#3f74b855 66.6%,#0000 66.9%),linear-gradient(160deg,#cfe4f6,#a9cbe9);border:2px solid #5d8fc6}
+.city-bengaluru .sheet p{font-size:24px;line-height:1.42;color:#15295e}
