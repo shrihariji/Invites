@@ -1,0 +1,37 @@
+:root{--iv:#f3efe4;--wh:#fdfcf8;--sv:#9aa0a6;--mt:#5fa88d;--mtl:#bfe3d4;--ink:#3f4a47;--disp:"Cormorant Garamond",serif;--chip:#3f4a47cc;--chipt:#fdfcf8;--focus:#5fa88d}
+html{background:var(--iv)}body{font:500 20px/1.5 Lora,serif;color:var(--ink)}#app{background:var(--iv) repeating-linear-gradient(0deg,#0000 0 3px,#00000006 3px 4px),repeating-linear-gradient(90deg,#0000 0 3px,#00000005 3px 4px)}
+.loc body,.loc #app{font:500 20px/2.15 "Noto Nastaliq Urdu",serif}.loc{--disp:"Noto Nastaliq Urdu",serif}.loc h1,.loc h2,.loc h3{font-weight:700!important;line-height:1.9!important}
+h2{font:700 clamp(34px,10vw,42px)/1.1 var(--disp);text-align:center;color:var(--ink);text-wrap:balance}.loc h2{font-size:clamp(24px,7vw,30px)}
+/* jaali */
+#gate{position:fixed;z-index:40;left:50%;top:0;width:var(--col);height:100lvh;transform:translateX(-50%);overflow:hidden;background:#e8e3d6;cursor:pointer;transition:opacity 1.1s}#gate.gone{opacity:0}
+#gate .jl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62) saturate(.8);transition:filter 2.2s ease .2s,transform 3.2s ease}#gate.lit .jl{filter:brightness(1.06);transform:scale(1.06)}
+#gate .lt{position:absolute;inset:0;background:linear-gradient(100deg,#fff0 35%,#fff6dccc 50%,#fff0 65%) 120% 0/300% 100% no-repeat;mix-blend-mode:soft-light;opacity:0}#gate.lit .lt{animation:sw 2.4s ease-in-out forwards}@keyframes sw{0%{opacity:1;background-position:120% 0}100%{opacity:1;background-position:-20% 0}}
+#gate .to{position:absolute;left:24px;right:24px;top:max(78px,10svh);text-align:center;background:#fdfcf8e8;padding:8px 14px 14px;box-shadow:0 6px 18px #0003;outline:1px dashed #b9b6aa;outline-offset:-7px}#gate .to span{display:block;font-size:20px;color:var(--mt);font-weight:600}#gate .to b{display:block;font:400 44px/1.15 "Pinyon Script",cursive;overflow-wrap:anywhere;text-wrap:balance}.loc #gate .to b{font:700 28px/1.9 "Noto Nastaliq Urdu"}
+#gate .say{position:absolute;left:24px;right:24px;bottom:calc(100lvh - 100svh + 26px);text-align:center;font-weight:600;background:#fdfcf8e0;padding:8px 10px;border-radius:99px}
+/* hero: the embroidered arch */
+#hero{min-height:max(100svh,660px);background:url(assets/arch.webp) 50% 0/150% auto no-repeat,var(--wh);text-align:center;padding:calc(var(--col)*.6) 21% 40px;overflow:hidden}#hero .ar{display:none}
+#hero .in2>p{text-wrap:balance;font-size:19px}.loc #hero .in2>p{font-size:18px}
+#hero h1{font:400 clamp(56px,17vw,78px)/1 "Pinyon Script",cursive;color:var(--ink);text-shadow:0 1px 0 #fff,0 2px 3px #0002;margin:10px -12% 0}#hero h1 span{display:block}#hero h1 em{display:block;font:italic 600 24px/1.4 var(--disp);color:var(--mt)}.loc #hero h1{font:700 40px/1.9 "Noto Nastaliq Urdu"}.loc #hero h1 em{font:600 20px/1.8 "Noto Nastaliq Urdu"}
+#hero .dt{margin-top:14px}#hero .dt b{display:block;font:700 25px/1.3 var(--disp)}.loc #hero .dt b{font:700 20px/2 "Noto Nastaliq Urdu"}#hero .dt span{display:block;font-size:19px}
+/* hoop */
+#hoop{padding:56px 20px 50px}.ho{position:relative;width:min(84%,330px);aspect-ratio:3/4;margin:22px auto 0;border-radius:50%;overflow:hidden;border:14px solid #c99a5b;box-shadow:inset 0 0 0 3px #8c6232,0 0 0 3px #8c6232,0 12px 22px #0003;background:var(--wh)}.ho img{width:100%;height:100%;object-fit:cover;object-position:50% 46%;transform:scale(1.05)}
+.ho::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 24px #0002}
+/* thread */
+#thread{padding:56px 18px 60px;background:var(--wh) repeating-linear-gradient(0deg,#0000 0 3px,#00000006 3px 4px)}#thread .hint{text-align:center;margin-top:6px;text-wrap:balance;color:#6b7572}
+.vine{position:relative;margin-top:26px;padding-inline-start:74px}.vs{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:visible}.vs path{fill:none;stroke-linecap:round}.vs .bk{stroke:#b5b0a2;stroke-width:2.2;stroke-dasharray:1.5 9}.vs .st{stroke:#fbfaf5;stroke-width:5;filter:drop-shadow(0 1px 1px #0006) drop-shadow(0 0 2px #0003)}
+.nd{position:absolute;left:0;top:0;width:40px;height:40px;z-index:3;pointer-events:none;transition:transform .12s linear}
+.mos{position:absolute;inset:0;pointer-events:none}.mo{position:absolute;width:58px;height:58px;translate:-50% -50%;transform:scale(.35);opacity:.45;transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .5s;overflow:visible}.mo.on{transform:none;opacity:1}
+.mo .pt path{fill:#fdfcf8;stroke:#d4d0c4;stroke-width:1.6;filter:drop-shadow(0 1px 1px #0003)}.mo .ce{fill:#e9e5da;transition:fill .6s}.mo.on .ce{fill:var(--mt)}.mo .kn{fill:#fff;stroke:#cfcbbf;stroke-width:.6}
+.vine article{position:relative;margin-bottom:44px;padding:16px 16px 18px;background:#fdfcf8;outline:1px dashed #c3bfb2;outline-offset:-7px;box-shadow:0 4px 12px #0001;opacity:.35;transform:translateY(10px);transition:opacity .7s,transform .7s var(--ease)}.vine article.on{opacity:1;transform:none}
+.vine h3{font:700 32px/1.1 var(--disp);color:var(--ink)}.loc .vine h3{font-size:24px}.vine .w{font-weight:600;color:var(--mt)}.vine .q{font-style:italic;margin-top:4px}
+.r{display:flex;gap:8px;margin-top:12px}.r .btn{flex:1;padding:8px 6px}.r.c{flex-direction:column;margin-top:26px}.btn{background:var(--ink);color:var(--wh);border-radius:3px;font-size:19px}.vine .btn{font-size:18px}
+.cnt{text-align:center;margin-top:20px}.cnt b{display:block;font:700 66px/1 var(--disp);color:var(--mt)}
+/* rsvp */
+#rsvp{padding:56px 22px 64px}.cl{margin:22px auto 8px;min-height:150px;background:#ebe6d8;display:grid;place-content:center;text-align:center;padding:16px;outline:2px dashed #bdb8a9;outline-offset:-10px;box-shadow:inset 0 0 30px #0000000d}
+.cl em{font:400 44px/1.25 "Pinyon Script",cursive;color:var(--mt);text-shadow:0 1px 0 #fff;white-space:nowrap;font-style:normal}.loc .cl em{font:700 30px/1.9 "Noto Nastaliq Urdu"}.cl small{font-size:18px;color:#6b7572}
+#rsvp input{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px #d4cfc0}.stp{display:flex;gap:18px;align-items:center;margin-top:8px}.stp button{width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;font-size:30px;line-height:1}.stp b{font:700 38px/1 var(--disp);min-width:1.5em;text-align:center}
+#rsvp .btn.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+/* bye */
+#bye{background:var(--wh)}#bye img{width:100%}#bye .t{position:absolute;left:0;right:0;bottom:0;padding:120px 24px 32px;text-align:center;background:linear-gradient(#fdfcf800,#fdfcf8 55%)}#bye h2{font-size:46px}#bye p{font-size:22px}#bye .btn{margin:14px auto 0;width:max-content;max-width:100%;padding:8px 26px}
+#mine{background:#3f4a47;color:#eef0ea}#mine h2{color:#fff}#mine p{text-align:center;margin-top:8px}#mine li{text-wrap:balance}[dir=rtl] #mine .cr{direction:ltr}.cl{overflow:hidden}#mine .btn{background:var(--mtl);color:var(--ink)}
+@media(max-height:700px){#gate .to{top:60px}#gate .to b{font-size:36px}#hero{padding-top:calc(var(--col)*.5)}}
