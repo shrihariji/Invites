@@ -1,35 +1,131 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Digital Invitations</title>
-  <meta property="og:title" content="Royal Digital Invitations">
-  <meta property="og:description" content="Tap to see our wedding and engagement invitation designs.">
-  <meta property="og:image" content="royal-wedding/assets/img/og-preview.jpg">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; margin: 0; }
-    body { min-height: 100svh; background: radial-gradient(ellipse at top, #8a1726, #3d0710 70%); color: #f7ead0;
-      font-family: "Cormorant Garamond", Georgia, serif; text-align: center; padding: 48px 16px; }
-    h1 { font-family: "Pinyon Script", cursive; font-weight: 400; font-size: 56px; color: #f1d68b; }
-    p { font-style: italic; font-size: 19px; margin: 8px 0 32px; }
-    .grid { display: grid; gap: 22px; max-width: 760px; margin: 0 auto; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-    a { display: block; text-decoration: none; color: inherit; border: 1px solid #f1d68b88; border-radius: 20px; overflow: hidden; background: #ffffff0d; }
-    .thumb { position: relative; aspect-ratio: 3 / 4; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
-    .thumb.gates img { width: 50%; height: 100%; object-fit: cover; object-position: center 45%; }
-    .thumb.gates img:first-child { object-position: right 45%; }
-    .thumb.gates img:last-child { object-position: left 45%; }
-    .thumb .couple { width: 62%; filter: drop-shadow(0 8px 18px #000a); }
-    a span { display: block; padding: 14px; font-family: "Cinzel", serif; letter-spacing: .15em; text-transform: uppercase; color: #f1d68b; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wedding invites that open like a celebration · HariKrishna AI Studios</title>
+<meta name="description" content="Digital wedding invites made for you: your city, your language, you two painted from your photos, a song with your names. Order on WhatsApp.">
+<meta property="og:title" content="Your wedding invite, opening like a celebration">
+<meta property="og:description" content="Made for your city and your language, with a song in your names. Tap to see the invites.">
+<meta property="og:image" content="https://shrihariji.github.io/Invites/city-ahmedabad/assets/img/og-1.jpg">
+<meta name="theme-color" content="#2b0a12">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Mukta:wght@400;600&family=Noto+Sans+Gujarati:wght@500;700&family=Noto+Sans+Kannada:wght@500;700&family=Noto+Sans+Telugu:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#2b0a12;color:#f8ecd6;font:18px/1.5 Mukta,"Noto Sans Gujarati","Noto Sans Kannada","Noto Sans Telugu",system-ui,sans-serif;padding-bottom:96px}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+header{padding:38px 0 22px;text-align:center;background:radial-gradient(ellipse at 50% 0,#8a1d33 0,#2b0a12 72%)}
+.kick{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#f1c766}
+h1{font:700 40px/1.12 "Cormorant Garamond",serif;margin:10px 0 12px;color:#fff3dc}
+h1 .loc{display:block;font:700 26px/1.35 Mukta,"Noto Sans Gujarati","Noto Sans Kannada","Noto Sans Telugu",sans-serif;color:#f1c766;margin-bottom:8px}
+.lead{font-size:19px;color:#f3dfc0}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 20px;border-radius:30px;background:#25d366;color:#05301a;font-weight:600;font-size:19px;text-decoration:none;border:0}
+.btn svg{width:24px;height:24px;flex:none}
+.btn.o{background:transparent;color:#f1c766;border:1.5px solid #f1c76699}
+header .btn{margin:22px auto 0;max-width:360px}
+h2{font:700 30px/1.2 "Cormorant Garamond",serif;color:#f1c766;text-align:center;margin:40px 0 6px}
+.sub{text-align:center;color:#e8d3b2;margin-bottom:18px}
+.card{display:block;background:#ffffff0c;border:1px solid #f1c76640;border-radius:20px;overflow:hidden;margin:0 0 18px;text-decoration:none}
+.card img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover;background:#4a1420}
+.card .t{padding:14px 16px 16px}
+.card b{display:block;font-size:20px;color:#fff3dc}
+.card span{display:block;font-size:16px;color:#e3cba6}
+.card .row{display:flex;gap:10px;margin-top:12px}
+.card .row a{flex:1;min-height:46px;font-size:16px;padding:8px 10px}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{position:relative;padding:14px 16px 14px 62px;margin-bottom:12px;background:#ffffff0c;border-radius:16px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:#f1c766;color:#2b0a12;font-weight:700;display:grid;place-items:center}
+.gets{list-style:none;padding:0;display:grid;gap:10px}
+.gets li{padding:12px 16px 12px 44px;background:#ffffff0c;border-radius:14px;position:relative}
+.gets li::before{content:"✓";position:absolute;left:16px;color:#25d366;font-weight:700}
+details{background:#ffffff0c;border-radius:14px;padding:14px 16px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer;color:#fff3dc}
+details p{margin-top:8px;color:#e8d3b2}
+footer{text-align:center;padding:36px 0 10px;color:#d8c09a;font-size:16px}
+footer b{color:#f1c766}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#2b0a1200,#2b0a12 38%)}
+.dock .btn{max-width:524px;margin:0 auto}
+.feat{border-color:#f1c766aa}
+</style>
 </head>
 <body>
-  <h1>Royal Invitations</h1>
-  <p>Tap a design to open it, with sound on</p>
-  <div class="grid">
-    <a href="royal-wedding/"><div class="thumb gates"><img src="royal-wedding/assets/img/gate-left.webp" alt=""><img src="royal-wedding/assets/img/gate-right.webp" alt=""></div><span>Wedding</span></a>
-    <a href="royal-engagement/"><div class="thumb" style="background:url(royal-engagement/assets/img/palace.webp) center 30% / cover"><img class="couple" src="royal-engagement/assets/img/couple.webp" alt=""></div><span>Engagement</span></a>
-  </div>
+<header><div class="wrap">
+  <div class="kick">HariKrishna AI Studios</div>
+  <h1><span class="loc" id="loc" hidden></span>Your wedding invite, opening like a celebration</h1>
+  <p class="lead">Not a template. An invite that looks like the ones your family knows, in your language, with you two painted from your photos and a song sung with your names.</p>
+  <a class="btn wa" data-d="" target="_blank" rel="noopener"></a>
+</div></header>
+
+<main class="wrap">
+  <h2>Open one, sound on</h2>
+  <p class="sub">Sample invites with invented couples. Yours is made the same way, for you.</p>
+  <div id="list"></div>
+
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li>Send us your printed card or your details on WhatsApp: names, events, dates, venues, family names.</li>
+    <li>We make your invite and send you a private link to check. Changes are part of it.</li>
+    <li>Share it with every guest by WhatsApp. Each guest can get a link with their own name on it.</li>
+  </ol>
+
+  <h2>What you get</h2>
+  <ul class="gets">
+    <li>A design that follows your traditions and your printed card</li>
+    <li>Your language and English, switched with one tap</li>
+    <li>You two painted in your wedding clothes, from your photos</li>
+    <li>A song with your names in it</li>
+    <li>Every event with time, venue, map and "add to calendar"</li>
+    <li>RSVP on WhatsApp, and a guest's name on their own link</li>
+    <li>A short video version to send on WhatsApp</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <details><summary>What does it cost?</summary><p>It depends on what you want in it. Message us on WhatsApp with your wedding date and we will tell you the price at once.</p></details>
+  <details><summary>How fast can you make it?</summary><p>Tell us your wedding date. Most invites are ready to check within a few days.</p></details>
+  <details><summary>Will it open on every phone?</summary><p>Yes. It is a link that opens in WhatsApp and any phone browser. Guests do not need to install anything.</p></details>
+  <details><summary>Can you do our language?</summary><p>Gujarati, Hindi, Marathi, Kannada, Telugu, Tamil, Bengali, Punjabi, Urdu, Malayalam and English. Ask for any other.</p></details>
+  <details><summary>We live abroad. Can you still make it?</summary><p>Yes. Everything happens on WhatsApp and the link works anywhere in the world.</p></details>
+
+  <footer><b>HariKrishna AI Studios</b><br>Chaitanya · <a href="tel:+919408877393">94088 77393</a></footer>
+</main>
+
+<div class="dock"><a class="btn wa" data-d="" target="_blank" rel="noopener"></a></div>
+
+<script>
+(() => {
+  const PHONE = "919408877393";
+  const WA = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>';
+  /* id, link, picture, title, line, local headline for ads sent with ?city= */
+  const S = [
+    ["ahmedabad", "city-ahmedabad/", "city-ahmedabad/assets/img/og-1.jpg", "Gujarati kankotri · Ahmedabad", "Krupa & Dhruv: pol house door, pithi, garba, a lagna geet with their names", "કલ્પના કરો, તમારી કંકોતરી આવી ખૂલે!"],
+    ["pune", "city-pune/", "city-pune/assets/img/og-1.jpg", "Marathi lagnapatrika · Pune", "Gauri & Aditya: wada gate, halad, antarpat, a Marathi song with their names", "कल्पना करा, तुमची लग्नपत्रिका अशी उघडली तर!"],
+    ["bengaluru", "city-bengaluru/", "city-bengaluru/assets/img/og-1.jpg", "Kannada lagna patrike · Bengaluru", "Ananya & Karthik: Mysore palace doors, arishina, Kashi Yatre, a Kannada song", "ಊಹಿಸಿಕೊಳ್ಳಿ, ನಿಮ್ಮ ಮದುವೆ ಆಮಂತ್ರಣ ಹೀಗೆ ತೆರೆದರೆ!"],
+    ["hyderabad", "city-hyderabad/", "city-hyderabad/assets/img/og-1.jpg", "Telugu shubhalekha · Hyderabad", "Sravya & Pranav: Charminar arch, talambralu, pearls, a Telugu song", "ఊహించండి, మీ శుభలేఖ ఇలా తెరుచుకుంటే!"],
+    ["truck", "ten-truck/", "ten-truck/assets/og.jpg", "Punjabi truck-art wedding · Amritsar", "Simran & Harjot: start the truck, every dhaba stop is an event", ""],
+    ["kolam", "ten-kolam/", "ten-kolam/assets/og.jpg", "Tamil wedding · Madurai", "Nila & Karthik: draw the kolam, push the oonjal swing", ""],
+    ["shubho", "ten-shubho/", "ten-shubho/assets/og.jpg", "Bengali biye · Kolkata", "Ishani & Sourav: part the betel leaves for Shubho Drishti", ""],
+    ["chikan", "ten-chikan/", "ten-chikan/assets/og.jpg", "Nikah · Lucknow", "Zoya & Ayaan: white chikan embroidery, Urdu and English", ""],
+    ["azulejo", "ten-azulejo/", "ten-azulejo/assets/og.jpg", "Goan Catholic wedding", "Andrea & Joel: turn the blue tiles until the picture is whole", ""],
+    ["neworleans", "city-neworleans/", "city-neworleans/assets/img/og.jpg", "Wedding abroad · New Orleans", "Camille & Jules: for couples marrying outside India", ""],
+    ["radio", "ten-radio/", "ten-radio/assets/og.jpg", "50th anniversary", "Sushila & Ramesh: turn the old radio dial through their years", ""],
+    ["palna", "ten-palna/", "ten-palna/assets/og.jpg", "Baby naming · Palna", "Baby Vihaan: rock the cradle, the name falls from the moon", ""]
+  ];
+  const city = (new URLSearchParams(location.search).get("city") || "").toLowerCase();
+  const pick = S.findIndex(s => s[0] === city);
+  if (pick > 0) S.unshift(S.splice(pick, 1)[0]);
+  if (pick >= 0 && S[0][5]) { const l = document.getElementById("loc"); l.textContent = S[0][5]; l.hidden = false; }
+  const msg = d => `Hi! I saw your wedding invites${d ? " (I liked: " + d + ")" : ""}. I would like one for our wedding.\nWedding date: \nCity: \nLanguage: `;
+  const wa = d => `https://wa.me/${PHONE}?text=${encodeURIComponent(msg(d))}`;
+  document.getElementById("list").innerHTML = S.map((s, i) => `<div class="card${i < 4 ? " feat" : ""}"><a href="${s[1]}"><img src="${s[2]}" alt="${s[3]}" loading="${i < 2 ? "eager" : "lazy"}"></a><div class="t"><b>${s[3]}</b><span>${s[4]}</span><div class="row"><a class="btn o" href="${s[1]}">Open invite</a><a class="btn wa" data-d="${s[3]}" target="_blank" rel="noopener">I want this</a></div></div></div>`).join("");
+  document.querySelectorAll(".wa").forEach(a => {
+    a.href = wa(a.dataset.d);
+    if (!a.textContent.trim()) a.innerHTML = WA + "Order on WhatsApp";
+    else a.innerHTML = WA + a.textContent;
+  });
+})();
+</script>
 </body>
 </html>
