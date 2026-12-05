@@ -49,11 +49,15 @@ footer b{color:#f1c766}
 .dock{position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#2b0a1200,#2b0a12 38%)}
 .dock .btn{max-width:524px;margin:0 auto}
 .feat{border-color:#f1c766aa}
+.mycard{margin:16px auto 6px;max-width:420px;padding:14px 18px;border-radius:18px;background:linear-gradient(135deg,#f6d27a,#e3a93d);color:#2b0a12;box-shadow:0 8px 24px #0006}
+.mycard b{display:block;font:700 23px/1.2 "Cormorant Garamond",serif}
+.mycard span{display:block;font-size:16px;margin-top:4px;color:#3d1418}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <div class="kick">HariKrishna AI Studios</div>
+  <div class="mycard"><b>Customise yours with your invitation card design</b><span>Send a photo of your printed card. We match its design, colours and wording, and bring it to life.</span><a class="btn" id="cardBtn" target="_blank" rel="noopener" style="margin-top:10px;min-height:46px;font-size:17px">Send us your card design</a></div>
   <h1><span class="loc" id="loc" hidden></span>Your wedding invite, opening like a celebration</h1>
   <p class="lead">Not a template. An invite that looks like the ones your family knows, in your language, with you two painted from your photos and a song sung with your names.</p>
   <a class="btn wa" data-d="" target="_blank" rel="noopener"></a>
@@ -120,6 +124,9 @@ footer b{color:#f1c766}
   const msg = d => `Hi! I saw your wedding invites${d ? " (I liked: " + d + ")" : ""}. I would like one for our wedding.\nWedding date: \nCity: \nLanguage: `;
   const wa = d => `https://wa.me/${PHONE}?text=${encodeURIComponent(msg(d))}`;
   document.getElementById("list").innerHTML = S.map((s, i) => `<div class="card${i < 4 ? " feat" : ""}"><a href="${s[1]}"><img src="${s[2]}" alt="${s[3]}" loading="${i < 2 ? "eager" : "lazy"}"></a><div class="t"><b>${s[3]}</b><span>${s[4]}</span><div class="row"><a class="btn o" href="${s[1]}">Open invite</a><a class="btn wa" data-d="${s[3]}" target="_blank" rel="noopener">I want this</a></div></div></div>`).join("");
+  const cb = document.getElementById("cardBtn");
+  cb.href = `https://wa.me/${PHONE}?text=${encodeURIComponent("Hi! I want a digital invite that matches our printed invitation card. I am sending a photo of the card.\nWedding date: \nCity: \nLanguage: ")}`;
+  cb.innerHTML = WA + cb.textContent;
   document.querySelectorAll(".wa").forEach(a => {
     a.href = wa(a.dataset.d);
     if (!a.textContent.trim()) a.innerHTML = WA + "Order on WhatsApp";
