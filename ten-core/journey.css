@@ -1,0 +1,20 @@
+/* Portfolio Ten journey kit. Each invite sets: --jbg --jink --jacc --jcard --jcardink --jline --jdisp */
+.jbless{text-align:center;margin:0 auto 10px;position:relative}.jbless .jmark{display:block;font-size:34px;line-height:1.1;color:var(--jacc)}.jbless p{font-weight:700;font-size:21px}.jbless p.s{font-weight:500;font-size:19px;opacity:.85}
+.jpar{display:grid;gap:4px;text-align:center;margin:14px 22px 0;position:relative;font-size:19px;line-height:1.3}.jpar i{display:block;width:60px;height:2px;margin:6px auto;background:var(--jacc)}
+.jcount,.jletter,.jkids,.jalbum,.jfam{padding:56px 22px;background:var(--jbg);color:var(--jink);text-align:center;overflow:hidden}
+.jcount h2,.jletter h2,.jkids h2,.jalbum h2,.jfam h2{font-family:var(--jdisp)}
+.jline{font-size:21px;margin-top:6px;font-weight:600}
+.jcd{display:flex;justify-content:center;gap:12px;margin-top:22px}.jcd div{background:var(--jcard);color:var(--jcardink);border-radius:14px;min-width:92px;padding:14px 8px 10px;box-shadow:0 6px 0 #0003}.jcd b{display:block;font:400 44px/1 var(--jdisp)}.jcd span{font-size:18px;font-weight:700}
+.jenv{position:relative;display:block;width:min(100%,360px);margin:24px auto 0;aspect-ratio:1.45;background:var(--jcard);color:var(--jcardink);border-radius:10px;box-shadow:0 10px 24px #0004;overflow:hidden}
+.jenv::before{content:"";position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(to bottom right,transparent 49.5%,#0002 50%) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49.5%,#0002 50%) right/50% 100% no-repeat;transition:transform .7s var(--ease);transform-origin:top}
+.jenv .seal{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-48px 0 0 -35px;border-radius:50%;background:var(--jacc);color:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 3px 0 #0004}
+.jenv .to{position:absolute;left:0;right:0;bottom:44px;font-weight:700;font-size:20px}.jenv .act{position:absolute;left:0;right:0;bottom:12px;font-size:18px;opacity:.85}
+.jenv.open{animation:jlift .7s var(--ease) forwards}@keyframes jlift{to{transform:scale(.6);opacity:0;height:0;margin:0 auto}}
+.jpage{max-height:0;overflow:hidden;opacity:0;transition:max-height 1.2s var(--ease),opacity .9s .2s;text-align:left;background:var(--jcard);color:var(--jcardink);border-radius:8px;margin-top:0;padding:0 22px;box-shadow:0 8px 20px #0003}
+.jletter.open .jpage{max-height:1400px;opacity:1;margin-top:22px;padding:24px 22px}.jpage p{margin-bottom:12px;font-size:20px;line-height:1.45}.jpage .jsign{text-align:right;font-weight:700;font-style:italic}.jpage .done{text-align:center;font-weight:700;color:var(--jacc);margin:4px 0 0}
+.jfall{position:absolute;top:120px;width:11px;height:15px;border-radius:50% 50% 50% 0;pointer-events:none;z-index:3}
+.jkids blockquote{margin:20px auto 0;max-width:380px;background:var(--jcard);color:var(--jcardink);border-radius:22px;padding:20px 22px;font-size:23px;font-weight:700;line-height:1.35;position:relative}.jkids blockquote::after{content:"";position:absolute;left:46px;bottom:-16px;border:9px solid transparent;border-top:16px solid var(--jcard);border-bottom:0}.jkids .by{margin-top:24px;font-weight:700}
+.jstack{position:relative;display:block;width:min(78vw,300px);aspect-ratio:.82;margin:30px auto 10px}.jstack figure{position:absolute;inset:0;background:#fffdf6;padding:12px 12px 0;box-shadow:0 8px 18px #0005;transform:rotate(var(--r));border-radius:3px;display:flex;flex-direction:column}
+.jstack img{width:100%;flex:1;min-height:0;object-fit:cover}.jstack figcaption{font:600 19px/1.2 var(--jdisp);color:#3a2a20;padding:10px 4px 12px}
+.jfam div{margin-top:24px}.jfam h3{font:400 26px/1.2 var(--jdisp);color:var(--jacc);margin-bottom:8px}.jfam p{font-size:20px;line-height:1.5}
+input.jwish{background:#fff;color:#222}

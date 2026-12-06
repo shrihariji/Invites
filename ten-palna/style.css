@@ -38,3 +38,7 @@ h2{font:800 clamp(32px,9.5vw,42px)/1.1 var(--disp);text-align:center;color:var(-
 #bye{background:var(--nb)}#bye img{width:100%}#bye .t{position:absolute;left:0;right:0;bottom:0;padding:120px 24px 30px;text-align:center;background:linear-gradient(#14275e00,#14275e 60%)}#bye .btn{margin:14px auto 0;width:max-content;max-width:100%;padding:8px 26px;background:var(--bt);color:var(--nb)}
 #mine{background:#0c1a44;color:#f3e9cf}#mine h2{color:var(--bt)}#mine p{text-align:center;margin-top:8px}#mine li{text-wrap:balance}#mine .btn{background:var(--bt);color:var(--nb)}
 @media(max-height:700px){#hero{padding-top:64px}#hero .by{height:28svh}#hero h1{font-size:34px;margin-top:8px}}
+
+/* journey kit (6 Dec 2026) */
+#fam1{padding:78px 22px 44px;text-align:center}#fam1 .jpar b{font:400 30px/1.25 var(--disp)}
+:root{--jink:var(--ink);--jacc:var(--nb2);--jcard:var(--cm);--jcardink:var(--ink);--jdisp:var(--disp)}#fam1{background:var(--nb);color:var(--cm)}#fam1 .jmark{color:var(--bt);font-size:24px}#fam1 .jpar b{color:var(--bt)}#fam1 .jpar i{background:var(--bt)}.jletter{--jbg:var(--cm)}.jkids{--jbg:var(--pc)}.jalbum{--jbg:var(--nb2);--jink:var(--cm)}.jalbum h2{color:var(--bt)}.jfam{--jbg:var(--cm)}.jletter h2,.jfam h2,.jkids h2{color:var(--nb)}
