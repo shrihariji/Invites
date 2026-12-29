@@ -174,13 +174,13 @@
     play('aarti-bells', .9); body.classList.add('lit');
     const W = sp.offsetWidth, H = sp.offsetHeight, rest = H + th.offsetHeight * .58;
     const sc = sp.getBoundingClientRect().width / W || 1;            // spread is scaled up during darshan
-    const rx = Math.min(W * .4, (innerWidth / 2 - th.offsetWidth * sc / 2 - 6) / sc), ry = rest - H * .5, T = 11000, t0 = performance.now();   // slow, like a real aarti
+    const rx = Math.min(W * .4, (innerWidth / 2 - th.offsetWidth * sc / 2 - 6) / sc), lift = rest - H * .5, ry = lift / 2, T = 11000, t0 = performance.now();   // slow, like a real aarti
     setTimeout(() => play('aarti-bells', .8), 5400);
     await new Promise((done) => {
       const f = (now) => {
         const k = Math.min(1, (now - t0) / T), e = (1 - Math.cos(Math.PI * k)) / 2;
         const a = Math.PI / 2 + e * Math.PI * 4;                // two slow rounds, clockwise
-        const x = rx * Math.cos(a), y = H * .5 - rest + ry * Math.sin(a);
+        const x = rx * Math.cos(a), y = -ry + ry * Math.sin(a);        // circle stays in the lower half: the dish rises only to the middle
         th.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(8% + ${y.toFixed(1)}px)) rotate(${(Math.sin(a * 2) * 3).toFixed(1)}deg)`;
         k < 1 ? requestAnimationFrame(f) : done();
       };
