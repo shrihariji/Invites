@@ -509,3 +509,9 @@ body::before{filter:none}
   box-shadow:inset 0 0 0 5px rgba(8,59,138,.0),inset 0 0 0 6px rgba(233,196,106,.4),0 14px 30px rgba(8,59,138,.3)}
 .vbox{padding-left:12px;padding-right:12px}
 .vbox .addr{font-size:clamp(15px,4.3vw,17px)}
+
+/* v13: opening the patra is mandatory: nothing below the letter shows until it is opened */
+body.gated #letter ~ .sec{display:none}
+body.gated .letter-sec{min-height:88svh;padding-bottom:40px}
+.gate-note{margin:18px auto 0;text-align:center;color:#f3dca0;font-size:15px;opacity:.85;transition:opacity .6s}
+body:not(.gated) .gate-note{display:none}

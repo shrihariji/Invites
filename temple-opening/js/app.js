@@ -250,10 +250,12 @@
     if (env.classList.contains('opened')) return;
     const pp = $('#paper'), h = pp.scrollHeight;
     env.style.setProperty('--h', h + 'px'); env.style.setProperty('--unroll', Math.min(4.2, 1.4 + h / 900).toFixed(2) + 's');
+    body.classList.remove('gated');
     env.classList.remove('closed-hint'); env.classList.add('opened'); play('paper', .9); setTimeout(() => play('swish', .35), 500);
     pp.addEventListener('transitionend', () => { pp.style.maxHeight = 'none'; }, { once: true });
   };
   env.classList.add('closed-hint');
+  body.classList.add('gated');                        // the rest of the invite stays closed until the patra is opened
   env.addEventListener('click', openLetter);
   env.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLetter(); } });
 
