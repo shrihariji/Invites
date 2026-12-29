@@ -7,7 +7,7 @@
 */
 window.INVITE = {
   defaultGuest: "Family & Friends",          // or open the link with ?to=Patel Family
-  music: "music.mp3",                         // file in assets/audio, or "" for no music
+  music: "music-v2.mp3",                         // file in assets/audio, or "" for no music
   mainMoment: "2027-01-10T19:15:00+05:30",    // countdown points here (Hast Melap)
   invitees: ["Mrs. Leena Jayeshkumar Patel", "Mr. Jayeshkumar Jayantilal Patel"],
 
