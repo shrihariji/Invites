@@ -14,7 +14,7 @@
 (() => {
   const D = window.INVITE, V = window.VEC, PC = window.PIECES, S = window.SFX, A = window.PROPS, K = window.RITUAL;
   const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
-  const PEA = { w: 340, h: 291, cols: 8, rows: 6, idle: [0, 8], open: [8, 22], shiver: [22, 32], close: [32, 44] }, PEAS = [], PEAV = new IntersectionObserver((es) => es.forEach((e) => (e.target._vis = e.isIntersecting)));
+  const PEA = { w: 340, h: 287, cols: 8, rows: 6, idle: [0, 8], open: [8, 22], shiver: [22, 32], close: [32, 44] }, PEAS = [], PEAV = new IntersectionObserver((es) => es.forEach((e) => (e.target._vis = e.isIntersecting)));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const guest = (new URLSearchParams(location.search).get("to") || D.defaultGuest).slice(0, 60);

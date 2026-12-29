@@ -182,5 +182,5 @@ main{display:block;position:relative}.fly{position:absolute;left:-17px;top:-16px
 .side-bell{display:none}
 .ring-hint{bottom:17%}
 /* 3D peacock sprite (three.js render, 8 x 6 frames) */
-.p3{position:absolute;inset:0;background:url(assets/img/peacock3d.webp) 0 0/800% 600% no-repeat;filter:drop-shadow(0 6px 4px #3a2a1a33)}
+.p3{position:absolute;inset:0;background:url(assets/img/peacock-paint.webp) 0 0/800% 600% no-repeat;filter:drop-shadow(0 6px 4px #3a2a1a33)}
 .dl{position:absolute;display:block;background:var(--copper);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;opacity:.9;pointer-events:none}
