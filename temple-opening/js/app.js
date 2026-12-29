@@ -140,13 +140,15 @@
     th.style.opacity = 1; th.style.transition = 'none';
     play('aarti-bells', .9); body.classList.add('lit');
     const W = sp.offsetWidth, H = sp.offsetHeight, rest = H + th.offsetHeight * .58;
-    const rx = W * .47, ry = rest - H * .5, T = 6400, t0 = performance.now();
+    const sc = sp.getBoundingClientRect().width / W || 1;            // spread is scaled up during darshan
+    const rx = Math.min(W * .4, (innerWidth / 2 - th.offsetWidth * sc / 2 - 6) / sc), ry = rest - H * .5, T = 11000, t0 = performance.now();   // slow, like a real aarti
+    setTimeout(() => play('aarti-bells', .8), 5400);
     await new Promise((done) => {
       const f = (now) => {
-        const k = Math.min(1, (now - t0) / T), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-        const a = Math.PI / 2 + e * Math.PI * 6;                // three rounds, clockwise
+        const k = Math.min(1, (now - t0) / T), e = (1 - Math.cos(Math.PI * k)) / 2;
+        const a = Math.PI / 2 + e * Math.PI * 4;                // two slow rounds, clockwise
         const x = rx * Math.cos(a), y = H * .5 - rest + ry * Math.sin(a);
-        th.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(8% + ${y.toFixed(1)}px)) rotate(${(Math.sin(a * 2) * 6).toFixed(1)}deg)`;
+        th.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(8% + ${y.toFixed(1)}px)) rotate(${(Math.sin(a * 2) * 3).toFixed(1)}deg)`;
         if (Math.random() < .12) spawn(1);
         k < 1 ? requestAnimationFrame(f) : done();
       };

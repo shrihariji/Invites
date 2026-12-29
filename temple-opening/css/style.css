@@ -62,7 +62,7 @@ body.darshan .spread{transform:scale(1.1) translateY(-2%)}
 body.darshan .rays{opacity:1;animation:spin 60s linear infinite}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 
-.panels{position:absolute;inset:0;transform-style:preserve-3d}
+.panels{position:absolute;inset:0;transform-style:preserve-3d;perspective:1100px}
 .murti{position:absolute;top:0;width:50%;height:100%;filter:brightness(.38) saturate(.8);transition:filter 2.4s var(--ease)}
 .murti img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}
 .m1{left:0}.m2{right:0}
@@ -89,7 +89,7 @@ body.open .door::after{opacity:1}
 body.closed-ready .door{cursor:pointer}
 
 .cover{position:absolute;left:-2%;right:-2%;top:50%;transform:translateY(-50%);z-index:9;transform-origin:50% 0;
-  transition:transform 1.3s var(--ease),opacity 1s .35s,filter 1.3s;filter:drop-shadow(0 22px 26px rgba(0,0,0,.55));
+  transition:transform 1.4s var(--ease),opacity .7s .7s,filter 1.4s;filter:drop-shadow(0 22px 26px rgba(0,0,0,.55));
   animation:breathe 4s var(--ease) infinite alternate}
 .cover img{width:100%}
 @keyframes breathe{from{transform:translateY(-50%) rotateX(4deg)}to{transform:translateY(-52%) rotateX(0)}}
@@ -99,24 +99,20 @@ body.closed-ready .door{cursor:pointer}
   background:linear-gradient(90deg,transparent,rgba(255,246,210,.55),transparent);animation:shine 4.5s 1.2s var(--ease) infinite}
 @keyframes shine{0%{left:-40%}45%,100%{left:120%}}
 .cover.press{animation:none;transform:translateY(-49%) scale(.975);transition:transform .16s var(--out)}
-.cover.lift{animation:none;transform:translateY(-130%) rotateX(-62deg) scale(1.06);opacity:0;pointer-events:none;
+.cover.lift{animation:none;transform:translateY(-58%) rotateX(84deg) scale(1.02);opacity:0;pointer-events:none;
   filter:drop-shadow(0 60px 40px rgba(0,0,0,.3))}
 
-.thali{position:absolute;left:50%;top:100%;width:clamp(96px,30vw,140px);aspect-ratio:1.25;transform:translate(-50%,8%) scale(.6);
+.thali{position:absolute;left:50%;top:100%;width:clamp(104px,31vw,140px);aspect-ratio:695/748;transform:translate(-50%,8%) scale(.6);
   opacity:0;z-index:8;transition:opacity .8s,transform 1s var(--back);touch-action:none}
 body.aarti-ready .thali{opacity:1;transform:translate(-50%,8%) scale(1);cursor:pointer}
-.plate{position:absolute;left:0;right:0;bottom:0;height:46%;border-radius:50%;
-  background:radial-gradient(60% 55% at 45% 38%,#fff2b8 0,#e7b84a 22%,#b17c18 48%,#6e4708 70%,#c9962a 86%,#7a520c 100%);
-  box-shadow:0 10px 18px rgba(0,0,0,.55),inset 0 -3px 6px rgba(0,0,0,.35)}
-.kumkum{position:absolute;left:24%;top:30%;width:13%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#e0122a,#8a0010)}
-.chokha{position:absolute;width:12%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#fffbe9,#e8dcc0);top:40%}
-.c1{right:22%}.c2{right:33%;top:52%;width:8%}
-.pet{position:absolute;width:12%;height:8%;border-radius:60% 40% 60% 40%;background:linear-gradient(135deg,#ff9a1f,#e05a00)}
-.p1{left:12%;top:52%;transform:rotate(30deg)}.p2{left:62%;top:22%;transform:rotate(-20deg);background:linear-gradient(135deg,#ff4d6d,#a30027)}
-.p3{left:42%;top:64%;transform:rotate(70deg)}
-.thali .diya{position:absolute;left:50%;bottom:22%;width:58%;transform:translateX(-50%);filter:drop-shadow(0 4px 4px rgba(0,0,0,.5))}
-.halo{position:absolute;left:50%;bottom:58%;width:120%;aspect-ratio:1;transform:translate(-50%,40%);border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(255,200,110,.55),rgba(255,140,40,.12) 40%,transparent 68%);mix-blend-mode:screen;animation:flick 1.8s ease-in-out infinite alternate}
+.thali .dish{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+.flame{position:absolute;left:50%;bottom:99%;width:13%;aspect-ratio:.55;transform-origin:50% 100%;transform:translateX(-50%);
+  border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+  background:radial-gradient(55% 45% at 50% 72%,#fff 0,#fff3b0 30%,#ffb23a 62%,rgba(255,90,0,.0) 100%);
+  filter:blur(.4px);animation:flame 1.1s ease-in-out infinite alternate}
+@keyframes flame{0%{transform:translateX(-50%) scale(1,1) rotate(-3deg)}50%{transform:translateX(-50%) scale(.92,1.08) rotate(2deg)}100%{transform:translateX(-50%) scale(1.04,.95) rotate(-1deg)}}
+.halo{position:absolute;left:50%;bottom:72%;width:130%;aspect-ratio:1;transform:translate(-50%,40%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,200,110,.5),rgba(255,140,40,.1) 40%,transparent 68%);mix-blend-mode:screen;animation:flick 1.8s ease-in-out infinite alternate}
 @keyframes flick{from{opacity:.75}to{opacity:1}}
 
 .diya-side{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));width:min(22vw,110px);z-index:5;
@@ -187,7 +183,7 @@ body.aarti-ready .thali{opacity:1;transform:translate(-50%,8%) scale(1);cursor:p
 
 /* letter */
 .letter-sec{background:linear-gradient(180deg,#24040a,#3a0a10 40%,#24040a);padding-bottom:70px}
-.envelope{position:relative;margin:0 auto;width:min(100%,520px);min-height:300px;perspective:1200px;cursor:pointer;touch-action:manipulation}
+.envelope{position:relative;display:flow-root;margin:0 auto;width:min(100%,520px);min-height:300px;perspective:1200px;cursor:pointer;touch-action:manipulation}
 .env-back{position:absolute;left:0;right:0;top:40px;height:250px;border-radius:10px;background:linear-gradient(160deg,#b7121e,#7c0610)}
 .env-front{position:absolute;left:0;right:0;top:40px;height:250px;z-index:3;border-radius:10px;pointer-events:none;
   background:
