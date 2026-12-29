@@ -448,3 +448,40 @@ body.unlocked #stage::after{opacity:1}
 /* day chips sit on a light page: frosted white glass, the chosen day is magenta glass */
 .chip{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.55) 50%,rgba(255,255,255,.7));border-color:rgba(122,22,104,.18)}
 .chip.on{background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.04) 48%,rgba(255,255,255,0) 52%,rgba(255,255,255,.14)),linear-gradient(180deg,rgba(176,52,158,.92),rgba(122,22,104,.88))}
+
+/* ============ v8: one continuous backdrop for the whole invite ============
+   Palette (analogous warm, from the card's maroon + gold): wine #3b0a17 -> #24050d base,
+   gold #e9c46a pattern and edges, ivory #fff6e8 paper for light content, the card's blue/magenta only as small accents. */
+:root{--wine:#3b0a17;--wine2:#24050d;--ivory:#fff6e8;--edge:rgba(214,170,80,.55)}
+html{background:var(--wine2)}
+body{background:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-10;pointer-events:none;
+  background:
+    radial-gradient(70% 45% at 50% 0%,rgba(255,170,90,.16),transparent 70%),
+    radial-gradient(90% 60% at 50% 110%,rgba(233,196,106,.10),transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .7  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/180px 180px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='124' viewBox='0 0 88 124'%3E%3Cg fill='none' stroke='%23e9c46a' stroke-width='1.1' opacity='.16'%3E%3Cpath d='M44 2C64 22 86 32 86 62S64 102 44 122C24 102 2 92 2 62S24 22 44 2Z'/%3E%3Cpath d='M44 40c6 8 6 14 0 22c-6-8-6-14 0-22zM44 84c6-8 6-14 0-22c-6 8-6 14 0 22zM22 62c8-6 14-6 22 0c-8 6-14 6-22 0zM66 62c-8-6-14-6-22 0c8 6 14 6 22 0z'/%3E%3Ccircle cx='44' cy='62' r='3'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='88' cy='0' r='3'/%3E%3Ccircle cx='0' cy='124' r='3'/%3E%3Ccircle cx='88' cy='124' r='3'/%3E%3C/g%3E%3C/svg%3E") center 0/88px 124px,
+    radial-gradient(140% 100% at 50% 40%,#5a0f22 0,#420b1a 45%,#26050e 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:-9;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(14,0,4,.55) 100%)}
+body::before{opacity:1}
+/* the pattern should whisper, not shout */
+body::before{filter:none}
+#journey{position:relative;z-index:0}
+.silk{background:radial-gradient(60% 42% at 50% 52%,rgba(255,176,92,.26),transparent 70%)!important;filter:none}
+.silk::after{background:radial-gradient(130% 90% at 50% 50%,transparent 50%,rgba(14,0,4,.5) 100%)}
+.letter-sec,.booklet-sec,.gallery-sec,.venue,.closing{background:transparent}
+/* light content sits on ivory paper cards with a fine gold edge, floating on the same backdrop */
+.title-page,.santnivas-sec,.programme{margin:22px 12px;border-radius:26px;border:1px solid var(--edge);
+  box-shadow:inset 0 0 0 5px rgba(255,246,232,.0),inset 0 0 0 6px rgba(214,170,80,.35),0 30px 60px -24px rgba(0,0,0,.7),0 0 0 4px rgba(233,196,106,.06)}
+.title-page{background:
+  radial-gradient(circle at 50% 0,rgba(255,255,255,.95),transparent 60%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .7  0 0 0 .25 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/180px 180px,
+  linear-gradient(180deg,var(--ivory),#fbedd6)}
+.title-page .scallop.top{background:radial-gradient(28px 30px at 28px 0,transparent 26px,#d9a72d 27px,#f6dd85 33px,transparent 34px) 0 0/56px 46px repeat-x}
+.santnivas-sec{background:linear-gradient(180deg,#f3b77c 0,#f8d3a2 34%,#fde9cc 62%,var(--ivory) 100%);padding-top:50px}
+.programme{background:
+  radial-gradient(120% 50% at 50% 0,#fff,transparent 70%),
+  linear-gradient(180deg,var(--ivory),#fbecd8)}
+.booklet-sec{padding-top:56px}
+.venue{padding-top:56px}
