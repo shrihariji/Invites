@@ -73,7 +73,7 @@
   const cv = $('#petals'), cx = cv.getContext('2d');
   let petals = [], petalRAF = 0, ambient = true;
   const PAL = [['#b0001e', '#ff4d64'], ['#e05800', '#ffae2b'], ['#d97000', '#ffc94d'], ['#f4efe2', '#ffffff'], ['#8c0018', '#e2244a']];
-  function sizeCanvas() { const d = Math.min(devicePixelRatio || 1, 2); cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+  function sizeCanvas() { const d = Math.min(devicePixelRatio || 1, 1.5); cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d; cx.setTransform(d, 0, 0, d, 0, 0); }
   function spawn(n, fromTop = true) {
     const w = cv.clientWidth, h = cv.clientHeight;
     for (let i = 0; i < n; i++) {
@@ -82,7 +82,7 @@
         vx: (Math.random() - .5) * .6, vy: .6 + Math.random() * 1.1, r: Math.random() * 6.28, vr: (Math.random() - .5) * .06,
         f: Math.random() * 6.28, vf: .04 + Math.random() * .06, s: 6 + Math.random() * 8, c, sw: Math.random() * 6.28 });
     }
-    if (!petalRAF) petalRAF = requestAnimationFrame(tick);
+    if (!petalRAF && stageSeen) petalRAF = requestAnimationFrame(tick);
   }
   function drawPetal(p) {
     cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.scale(1, Math.max(.15, Math.abs(Math.cos(p.f))));
@@ -101,12 +101,17 @@
       if (p.landed) { p.life -= 1; cx.globalAlpha = Math.min(1, p.life / 120); drawPetal(p); cx.globalAlpha = 1; continue; }
       if (p.g) { p.vy = Math.min(p.vy + p.g, 2.2); p.vx *= .985; }
       p.sw += .02; p.x += p.vx + Math.sin(p.sw) * (p.g && p.vy < 0 ? .1 : .5); p.y += p.vy; p.r += p.vr; p.f += p.vf;
-      if (p.land && p.vy > 0 && p.y >= p.land) { p.landed = true; p.f = 0; p.life = 1500 + Math.random() * 300; }   // settles at Bhagwan's feet
+      if (p.land && p.vy > 0 && p.y >= p.land) { p.landed = true; p.f = 0; p.life = 700 + Math.random() * 200; }   // settles at Bhagwan's feet
       drawPetal(p);
     }
     if (ambient && petals.length < 7 && Math.random() < .02) spawn(1);
-    petalRAF = petals.length || ambient ? requestAnimationFrame(tick) : 0;
+    petalRAF = (petals.length || ambient) && stageSeen ? requestAnimationFrame(tick) : 0;
   }
+  let stageSeen = true;                                   // stop drawing petals while the guest reads below
+  new IntersectionObserver(([e]) => {
+    stageSeen = e.isIntersecting;
+    if (stageSeen && !petalRAF && (petals.length || ambient)) petalRAF = requestAnimationFrame(tick);
+  }).observe(cv);
   // a shower that falls only over the two murtis; some petals settle on the pedestal
   function shower(n, zone, opts = {}) {
     const cr = cv.getBoundingClientRect();
@@ -117,7 +122,7 @@
         f: Math.random() * 6.28, vf: .05 + Math.random() * .06, s: 6 + Math.random() * 7, c, sw: Math.random() * 6.28,
         land: Math.random() < .45 ? zone.foot - cr.top + Math.random() * 14 : 0 });
     }
-    if (!petalRAF) petalRAF = requestAnimationFrame(tick);
+    if (!petalRAF && stageSeen) petalRAF = requestAnimationFrame(tick);
   }
   // the handful thrown up from the plate: rises, slows, then drifts down onto the murtis
   function toss(n, from, zone) {
@@ -129,7 +134,7 @@
         r: Math.random() * 6.28, vr: (Math.random() - .5) * .12, f: Math.random() * 6.28, vf: .06 + Math.random() * .06,
         s: 6 + Math.random() * 7, c, sw: Math.random() * 6.28, land: Math.random() < .5 ? zone.foot - cr.top + Math.random() * 14 : 0 });
     }
-    if (!petalRAF) petalRAF = requestAnimationFrame(tick);
+    if (!petalRAF && stageSeen) petalRAF = requestAnimationFrame(tick);
   }
   sizeCanvas(); addEventListener('resize', sizeCanvas);
   spawn(4, false);
@@ -212,15 +217,16 @@
     unlockScroll();
   }
   function unlockScroll() {
-    body.classList.remove('locked');
+    body.classList.remove('locked'); body.classList.add('unlocked');
     step = 9;
     const pill = $('#pill'); pill.hidden = false;
-    const st = $('#stage');                              // one small upward peek: there is more below
-    st.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-26px)' }, { transform: 'translateY(0)' }],
-      { duration: 1100, easing: 'cubic-bezier(.65,0,.35,1)', delay: 500 });
+    // one peek: the stage and the first page below lift together, then settle back (never a real scroll)
+    const lift = [{ transform: 'translateY(0)' }, { transform: 'translateY(-72px)', offset: .45 }, { transform: 'translateY(0)' }];
+    [$('#stage'), $('#journey')].forEach((el) => el && el.animate(lift, { duration: 1400, easing: 'cubic-bezier(.65,0,.35,1)', delay: 600 }));
+    pill.addEventListener('click', () => $('#title').scrollIntoView({ behavior: 'smooth', block: 'start' }), { once: true });
     const off = () => { if (scrollY > 40) { pill.classList.add('off'); removeEventListener('scroll', off); } };
     addEventListener('scroll', off, { passive: true });
-    setTimeout(() => { ambient = false; }, 15000);
+    setTimeout(() => { ambient = false; }, 12000);
   }
   $('#stage').addEventListener('click', async () => {
     if (busy || step > 3) return;
@@ -383,6 +389,12 @@
 
   /* ---------------------------------------------------------------- pictures, venue, contacts */
   $('#strip').innerHTML = Array.from({ length: 20 }, (_, i) => `<img src="assets/img/g${String(i + 1).padStart(2, '0')}.webp" alt="" loading="lazy">`).join('');
+  // one sideways nudge the first time the photos come into view, so guests see the row moves
+  const strip = $('#strip');
+  new IntersectionObserver(([e], ob) => {
+    if (!e.isIntersecting) return; ob.disconnect();
+    setTimeout(() => { if (strip.scrollLeft < 5) { strip.style.scrollSnapType = 'none'; strip.scrollBy({ left: 90, behavior: 'smooth' }); setTimeout(() => strip.scrollTo({ left: 0, behavior: 'smooth' }), 750); setTimeout(() => { strip.style.scrollSnapType = ''; }, 1600); } }, 500);
+  }, { threshold: .6 }).observe(strip);
   $('#mapBtn').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.mapQuery);
   $('#ytBtn').href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(C.liveChannel);
   $('#sampark').innerHTML = C.sampark.map(([n, gu, tel]) => `<li><span>${esc(n)}</span><a href="tel:+91${tel}">${esc(gu)}</a></li>`).join('');
