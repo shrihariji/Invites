@@ -14,6 +14,7 @@
 (() => {
   const D = window.INVITE, V = window.VEC, PC = window.PIECES, S = window.SFX, A = window.PROPS, K = window.RITUAL;
   const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+  const PEA = { w: 340, h: 291, cols: 8, rows: 6, idle: [0, 8], open: [8, 22], shiver: [22, 32], close: [32, 44] }, PEAS = [], PEAV = new IntersectionObserver((es) => es.forEach((e) => (e.target._vis = e.isIntersecting)));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const guest = (new URLSearchParams(location.search).get("to") || D.defaultGuest).slice(0, 60);
@@ -107,8 +108,12 @@
     const box = $(".doors", p); if (!box) return; const w = p.clientWidth, h = p.clientHeight, d = archD(w, h), k = w / 636.75, y0 = 300 * k, st = [], n = (w - 26) / 34 | 0, x0 = (w - n * 34) / 2, g = V.ganesh;
     for (let y = y0; y < h - 46; y += 34) for (let i = 0; i < n; i++) st.push(`M${x0 + i * 34 + 17} ${y}l5 12l12 5l-12 5l-5 12l-5 -12l-12 -5l12 -5z`);
     const gw = 88 * k * 1.300, ln = 'fill="none" stroke="var(--copper)"';
-    const face = `<svg viewBox="0 0 ${w} ${h}"><path d="${d}" fill="var(--ivory)"/><path d="${st.join("")}" ${ln} opacity=".75"/><path d="M12 ${y0 - 12}H${w - 12}M12 ${y0 - 17}H${w - 12}M12 ${h - 10}H${w - 12}" ${ln}/><path d="${d}" ${ln} stroke-width="2"/><path d="M${w / 2} 0V${h}" ${ln} stroke-width="1.500"/><svg x="${w / 2 - gw / 2}" y="${46 * k}" width="${gw}" height="${gw * 1.150}" viewBox="${g.vb.join(" ")}">${g.g.map((q) => `<path d="${q}" fill="var(--maroon)"/>`).join("")}</svg>${[-1, 1].map((q) => `<g transform="translate(${w / 2 + q * 20} ${h * .5 - 62})"><circle r="7" fill="#d9a02f" stroke="#7a4a16"/><circle cy="13" r="11" fill="none" stroke="#7a4a16" stroke-width="5"/><circle cy="13" r="11" fill="none" stroke="#e9bd58" stroke-width="3"/></g>`).join("")}</svg>`;
-    $$(".leaf", box).forEach((l) => (l.innerHTML = face));
+    const face = `<svg viewBox="0 0 ${w} ${h}"><path d="${d}" fill="var(--ivory)"/><path d="M12 ${y0 - 12}H${w - 12}M12 ${y0 - 17}H${w - 12}M12 ${h - 10}H${w - 12}" ${ln}/><path d="${d}" ${ln} stroke-width="2"/><path d="M${w / 2} 0V${h}" ${ln} stroke-width="1.500"/><svg x="${w / 2 - gw / 2}" y="${46 * k}" width="${gw}" height="${gw * 1.150}" viewBox="${g.vb.join(" ")}">${g.g.map((q) => `<path d="${q}" fill="var(--maroon)"/>`).join("")}</svg>${[-1, 1].map((q) => `<g transform="translate(${w / 2 + q * 20} ${h * .5 - 62})"><circle r="7" fill="#d9a02f" stroke="#7a4a16"/><circle cy="13" r="11" fill="none" stroke="#7a4a16" stroke-width="5"/><circle cy="13" r="11" fill="none" stroke="#e9bd58" stroke-width="3"/></g>`).join("")}</svg>`;
+    // line art carved into the leaves: a dancing peacock above and a cow below on each side, facing each other across the seam
+    const hw = w / 2, pw = hw * .9, ph = pw * 912 / 847, cw = hw * .76, ch = cw * 612 / 600;
+    const art = (src, x, y, ww, hh, flip) => `<i class="dl" style="left:${x}px;top:${y}px;width:${ww}px;height:${hh}px;-webkit-mask-image:url(assets/img/${src}.webp);mask-image:url(assets/img/${src}.webp)${flip ? ";transform:scaleX(-1)" : ""}"></i>`;
+    const lines = art("line-peacock", (hw - pw) / 2, y0 + 6, pw, ph) + art("line-peacock", hw + (hw - pw) / 2, y0 + 6, pw, ph, 1) + art("line-cow", (hw - cw) / 2, h - ch - 16, cw, ch, 1) + art("line-cow", hw + (hw - cw) / 2, h - ch - 16, cw, ch);
+    $$(".leaf", box).forEach((l) => (l.innerHTML = face + lines));
   }
   if (!calm) D.events.forEach((e) => { const p = $("#" + e.id + " .panel"); p._q = []; $(".acts", p).inert = true; p.insertAdjacentHTML("beforeend", `<button class="doors" aria-label="Open the ${esc(e.sub || e.name)} card"><span class="leaf l"></span><span class="leaf r"></span><span class="say"><b>${esc(e.door)}</b><small>or tap the doors</small></span></button>`); });
   function size() { awning(); $$(".panel").forEach((p) => { const d = archD(p.clientWidth, p.clientHeight); $$(".arch>path", p).forEach((q) => q.setAttribute("d", d)); doors(p); }); gate(); }
@@ -127,8 +132,8 @@
     };
     const img = (n, o = {}) => { const p = PC[n], s = o.s || 1; return add(`<img src="assets/img/${n}.webp" alt="" draggable="false">`, o.x ?? p[0], o.y ?? p[1], p[2] * s, p[3] * s, o); };
     const cow = (x, y, w, flip) => add(`<img src="assets/img/cow.webp" alt=""><img class="tail" style="transform-origin:50.300% 55%;transform-origin:92% 55%" src="assets/img/cowtail.webp" alt=""><img class="step" style="transform-origin:17% 58%" src="assets/img/cowleg.webp" alt=""><img class="nod" style="transform-origin:27% 22%" src="assets/img/cowhead.webp" alt="">`, x, y, w, w * 1.02, { flip, tap: "cow", org: "50% 100%", cls: "cow" });
-    const pea = (x, y, s, flip) => { const f = (n) => { const p = PC[n]; return `left:${(p[0] - 107) / 242 * 100}%;top:${(p[1] - 206) / 139 * 100}%;width:${p[2] / 2.42}%;height:${p[3] / 1.39}%`; };
-      return add(`<img style="${f("peacock")}" src="assets/img/peacock.webp" alt=""><img class="nod" style="${f("peahead")};transform-origin:30% 95%" src="assets/img/peahead.webp" alt="">${A.pealegs}`, x, y, 242 * s, 139 * s, { flip, tap: "pea", org: "50% 100%", cls: "pea" }); };
+    // 3D peacock (three.js, rendered to a sprite): walks in place, and dances the kala when tapped, now and then, or to the dhol
+    const pea = (x, y, k, flip) => { const w = 242 * k, h = w * PEA.h / PEA.w, b = add(`<i class="p3"></i>`, x - w * .08, y + 139 * k - h, w * 1.16, h * 1.16, { flip, tap: "pea", org: "50% 100%", cls: "pea" }); b._p = { f: 0, seq: null, t: 0, next: 4 + Math.random() * 8 }; PEAS.push(b); PEAV.observe(b); return b; };
     const swan = (x, y, s, flip) => add(`<img src="assets/img/swan.webp" alt=""><img src="assets/img/swan.webp" alt="" style="transform:translateY(88%) scaleY(-.7);opacity:.22">`, x, y, 119 * s, 65 * s, { flip, idle: "bob", tap: "swan", cls: "swan", css: `--t:${2.6 + (x % 7) / 5}s` });
     // A whole banana plant: every leaf complete, standing in a brass pot. 180 x 240 at scale 1.
     const banana = (x, y, s, flip) => {
@@ -148,6 +153,15 @@
     const shore = (c) => { const b = document.createElement("div"); b.className = "shore"; b.innerHTML = [.5, 1].map((o, i) => `<svg viewBox="0 0 1200 40" preserveAspectRatio="none" style="opacity:${o};--t:${i ? 7 : 10}s"><path fill="${c}" d="M0 ${i ? 20 : 12}${"q50 -16 100 0t100 0".repeat(6)}V41H0Z"/></svg>`).join(""); el.append(b); };
     return { el, H, add, img, shore, cow, pea, swan, banana, tree, palm, rail, water };
   }
+
+  // ---------- 3D peacocks: one ticker steps every visible sprite ----------
+  function dance(b) { if (b && b._p && !b._p.seq) { b._p.seq = "open"; b._p.f = PEA.open[0]; } }
+  { let last = 0; const step = (ms) => { requestAnimationFrame(step); if (ms - last < 90) return; const dt = (ms - last) / 1000; last = ms;
+      PEAS.forEach((b) => { const p = b._p; if (!b._vis) return; const fr = b._fr ||= b.querySelector(".p3");
+        if (!p.seq) { p.next -= dt; p.f = PEA.idle[0] + ((p.f + 1 - PEA.idle[0]) % (PEA.idle[1] - PEA.idle[0])); if (p.next < 0) { p.next = 9 + Math.random() * 10; dance(b); } }
+        else { p.f++; if (p.seq === "open" && p.f >= PEA.open[1]) { p.seq = "shiver"; p.t = 2; p.f = PEA.shiver[0]; } else if (p.seq === "shiver" && p.f >= PEA.shiver[1]) { if (--p.t > 0) p.f = PEA.shiver[0]; else { p.seq = "close"; p.f = PEA.close[0]; } } else if (p.seq === "close" && p.f >= PEA.close[1]) { p.seq = null; p.f = PEA.idle[0]; } }
+        if (fr._f !== p.f) { fr._f = p.f; const c = p.f % PEA.cols, r = p.f / PEA.cols | 0; fr.style.backgroundPosition = `${c / (PEA.cols - 1) * 100}% ${r / (PEA.rows - 1) * 100}%`; } }); };
+    requestAnimationFrame(step); }
 
   // Palm: draws the card's 2,696 separate leaves, root to tip
   let batches = null;
@@ -265,28 +279,37 @@
     },
     mehendi(el) {
       const s = stage(el, 860); s.palm(4, 250, 1.500); s.palm(704, 250, 1.500, true); s.add(A.lawn("#7f9f68", "#8fae78", "#a9c48d"), 0, 700, 960, 160); s.tree(2, 436, 1.250); s.tree(758, 436, 1.250, true);
-      const pole = s.add(A.pole, 470, 120, 20, 700), par = s.img("parasol", { x: 480 - 99 * 2.700, y: 14, s: 2.700, org: "50% 0", idle: "sway", css: "--a:.8deg;--t:4s", z: 2 });
       const pea = s.pea(2, 738, .8), pea2 = s.pea(764, 738, .8, true); pea.style.zIndex = pea2.style.zIndex = 4;
-      const h1 = s.add(K.hand(true), 196, 282, 272, 521, { z: 3, org: "50% 100%" }), h2 = s.add(K.hand(), 492, 282, 272, 521, { z: 3, org: "50% 100%" }), cone = s.add(K.cone(), 640, 250, 96, 128, { z: 6 });
-      const s1 = $$(".m path", h1), s2 = $$(".m path", h2), N = s2.length; gsap.set([...s1, ...s2], { strokeDasharray: 1, strokeDashoffset: 1, opacity: 0 });
-      const step = 7 / N, dr = gsap.timeline({ paused: true }); s2.forEach((q, i) => dr.set([q, s1[i]], { opacity: 1 }, i * step).to([q, s1[i]], { strokeDashoffset: 0, duration: step * 1.600, ease: "none" }, i * step));
-      const tl = gsap.timeline({ paused: true }).from(pole, { scaleY: 0, transformOrigin: "50% 100%", duration: .7 }, 0).from(par, { scaleX: .05, duration: 1.200, ease: "back.out(1.700)" }, .5).from([h1, h2], { yPercent: 60, opacity: 0, duration: 1.300, ease: "power3.out" }, .7).fromTo(h1, { rotation: -14 }, { rotation: -4, duration: 1.300, ease: "back.out(1.500)" }, .7).fromTo(h2, { rotation: 14 }, { rotation: 4, duration: 1.300, ease: "back.out(1.500)" }, .7).from(cone, { opacity: 0, y: -40, duration: .6 }, 1.700)
-        .from([pea], { xPercent: -120, duration: 1.500, ease: "power2.out" }, .8).from([pea2], { xPercent: 120, duration: 1.500, ease: "power2.out" }, .8).add(() => dr.tweenTo(2.200), 2.200);
-      let snd = 0, lens = []; dr.eventCallback("onUpdate", () => {
-        const g = dr.progress(), q = g * 14 | 0; if (q !== snd) { snd = q; if (g > .35) S.bell(RAAG[q % 5], .05); }
-        const i = Math.min(N - 1, dr.time() / step | 0), pa = s2[i], L = lens[i] ||= pa.getTotalLength(), z = pa.getPointAtLength(L * Math.min(1, (dr.time() - i * step) / step)).matrixTransform(pa.getScreenCTM()), o = el.getBoundingClientRect();   // the cone's tip rides the line being drawn
-        cone.style.left = (z.x - o.left) / o.width * 100 - .600 + "%"; cone.style.top = (z.y - o.top) / o.height * 100 - 14.300 + "%"; });
-      const fin = () => { S.chime(); el.closest(".ev").classList.add("done"); openCard(el.closest(".ev"), 1.500); [h1, h2].forEach((h) => { const r = h.getBoundingClientRect(); shower(r.left + r.width / 2, r.top + r.height * .4, 36, { v: 8 }); }); gsap.to(cone, { opacity: 0, y: -30, duration: .8 }); gsap.to(h1, { rotation: 2, x: 6, duration: 1.600, repeat: -1, yoyo: true, ease: "sine.inOut" }); gsap.to(h2, { rotation: -2, x: -6, duration: 1.600, repeat: -1, yoyo: true, ease: "sine.inOut" }); };
+      // the bride's two palms (painted, as in Radhika & Aaryan); two cones draw the mehendi on, one on each hand
+      const HX = 200, HY = 150, HW = 560, HH = 708, kx = HW / 712, ky = HH / 900;
+      const hb = s.add(`<canvas width="712" height="900" style="width:100%;height:100%"></canvas>`, HX, HY, HW, HH, { z: 3, org: "50% 100%" }), g = $("canvas", hb).getContext("2d");
+      const P = new Image(), M = new Image(); P.onload = () => g.drawImage(P, 0, 0); P.src = "assets/img/palms-plain.webp"; M.src = "assets/img/palms-mehendi.webp";
+      const cones = [0, 1].map(() => s.add(K.cone(), 0, 0, 120, 160, { z: 6 }));
+      const route = MEHPATH.map((pts) => { const c = [0]; for (let i = 1; i < pts.length; i++) c.push(c[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); return { pts, c, L: c[c.length - 1], done: 0 }; });
+      const pt = (r, d) => { let i = 1; while (i < r.c.length - 1 && r.c[i] < d) i++; const t = (d - r.c[i - 1]) / (r.c[i] - r.c[i - 1] || 1), a = r.pts[i - 1], b = r.pts[i]; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; };
+      const dot = (x, y) => { const R = 26; g.save(); g.beginPath(); g.arc(x, y, R, 0, 7); g.clip(); g.drawImage(M, x - R, y - R, 2 * R, 2 * R, x - R, y - R, 2 * R, 2 * R); g.restore(); };
+      const place = (cn, x, y) => { cn.style.left = (HX + x * kx - 7.250) / 9.6 + "%"; cn.style.top = (HY + y * ky - 154) / 8.6 + "%"; };
+      route.forEach((r, i) => place(cones[i], ...r.pts[0]));
+      const st = { v: 0 }; let snd = 0;
+      const dr = gsap.to(st, { v: 1, duration: 7, ease: "none", paused: true, onUpdate() {
+        route.forEach((r, i) => { const to = st.v * r.L; if (M.complete) for (let d = r.done; d <= to; d += 9) dot(...pt(r, d)); r.done = to; place(cones[i], ...pt(r, to)); });
+        const q = st.v * 14 | 0; if (q !== snd) { snd = q; if (st.v > .3) S.bell(RAAG[q % 5], .05); }
+        gsap.set(cones, { rotation: Math.sin(st.v * 260) * 4 }); } });
+      const tl = gsap.timeline({ paused: true }).from(hb, { yPercent: 50, opacity: 0, duration: 1.300, ease: "power3.out" }, .7).from(cones, { opacity: 0, y: -40, duration: .6, stagger: .15 }, 1.700)
+        .from([pea], { xPercent: -120, duration: 1.500, ease: "power2.out" }, .8).from([pea2], { xPercent: 120, duration: 1.500, ease: "power2.out" }, .8).add(() => gsap.to(dr, { progress: .32, duration: 2.200, ease: "none" }), 2.200);
+      const fin = () => { g.drawImage(M, 0, 0); S.chime(); el.closest(".ev").classList.add("done"); openCard(el.closest(".ev"), 1.500); const r = hb.getBoundingClientRect(); [.3, .7].forEach((f) => shower(r.left + r.width * f, r.top + r.height * .35, 30, { v: 8 })); gsap.to(cones, { opacity: 0, y: -30, duration: .8 }); gsap.to(hb, { rotation: 1.200, duration: 1.800, repeat: -1, yoyo: true, ease: "sine.inOut" }); };
       dr.eventCallback("onComplete", fin); return { s, tl, hold: { down: () => { if (tl.progress() < 1) tl.progress(1); gsap.killTweensOf(dr); dr.timeScale(1.300).play(); }, up: () => dr.progress() < 1 && dr.pause() } };
     },
     grahshanti(el) {
       const s = stage(el, 820); const tor = s.add(A.toran(), 24, 0, 912, 190, { z: 3 });
-      s.add(A.lawn("#dd7f2c", "#e98f3c", "#f3ab5a"), 0, 640, 960, 180); const b1 = s.banana(2, 252, 1.850, true), b2 = s.banana(625, 252, 1.850), rg = s.add(A.rangoli(), 180, 610, 600, 190, {}); rg.firstChild.style.overflow = "hidden"; $("svg", rg).setAttribute("preserveAspectRatio", "none");
+      s.add(A.lawn("#8f9e86", "#a5b19f", "#bfc8b2"), 0, 640, 960, 180); const b1 = s.banana(14, 312, 1.600, true), b2 = s.banana(658, 312, 1.600),
+        ledge = (x, f) => s.add(`<svg viewBox="0 0 150 40"><path d="M0 4H150L138 16H12Z" fill="#c9963f" stroke="#7a4715" stroke-width="1.500"/><path d="M12 16H138L120 28H30Z" fill="#a8762c" stroke="#7a4715"/><circle cx="75" cy="32" r="6" fill="#e6b85a" stroke="#7a4715"/></svg>`, x, 300, 150, 40, { flip: f, z: 2 }), lg1 = ledge(0), lg2 = ledge(810, true),
+        pk1 = s.pea(-46, 302 - 139 * .8, .8), pk2 = s.pea(1006 - 242 * .8, 302 - 139 * .8, .8, true), rg = s.add(A.rangoli(), 180, 610, 600, 190, {}); rg.firstChild.style.overflow = "hidden"; $("svg", rg).setAttribute("preserveAspectRatio", "none");
       const sh = s.add(K.shrine(V.ganesh), 280, 176, 400, 467, { z: 2, org: "50% 100%" }), gp = $$(".gp", sh), kal = s.add(K.kalash(), 244, 580, 98, 139, { z: 4, org: "50% 100%" }), gf = s.add(K.gifts(), 612, 606, 136, 104, { z: 4, org: "50% 100%" }); gsap.set(gp, { strokeDasharray: 1, strokeDashoffset: 1, fillOpacity: 0, strokeWidth: 1.200 });
       const h = s.add(A.havan(), 372, 512, 216, 227, { z: 4 }), c1 = s.cow(16, 590, 206, true), c2 = s.cow(738, 590, 206); c1.style.zIndex = c2.style.zIndex = 3;
-      const fire = $(".fire", h); const tl = gsap.timeline({ paused: true }).from(tor, { yPercent: -110, duration: 1.200, ease: "bounce.out" }, 0).from([b1, b2], { opacity: 0, duration: .4 }, .2).from([...$$(".lf", b1), ...$$(".lf", b2)], { scale: 0, rotation: 40, duration: 1.100, stagger: .04, ease: "back.out(1.500)" }, .3).from(rg, { scale: 0, duration: 1, ease: "back.out(1.300)" }, .5).from(sh, { scaleY: 0, opacity: 0, duration: 1.200, ease: "back.out(1.200)" }, .4).to(gp, { strokeDashoffset: 0, duration: 1.100, stagger: .09, ease: "power1.inOut" }, 1.300).to(gp, { fillOpacity: 1, strokeWidth: 0, duration: .7, stagger: .06 }, 2.200).from([kal, gf], { scale: 0, duration: .9, stagger: .2, ease: "back.out(1.700)" }, 1.200).from(h, { y: 60, opacity: 0, duration: .8 }, .7).from(fire, { scale: 0, transformOrigin: "50% 100%", duration: 1.200, ease: "elastic.out(1,.6)" }, 1.300).from(c1, { xPercent: -140, duration: 1.500 }, .6).from(c2, { xPercent: 140, duration: 1.500 }, .6);
-      let n = 0; return { s, tl, tap() { S.whoosh(.9); S.bell(293.660, .2, .1); const r = h.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height * .55; shower(x, y, 34, { up: 1, spread: 1.100, v: 9, g: -.02, k: "dot", c: ["#ffd65a", "#ff9d2a", "#fff0b0", "#f0541e"], r: 6, d: .016, w: 60 }); { const q = sh.getBoundingClientRect(); shower(q.left + q.width / 2, q.top + q.height * .2, 16, { c: [...MARI, "#d6365a"], v: 3, w: q.width * .7 }); gsap.fromTo($(".halo", sh), { scale: 1 }, { scale: 1.080, duration: .3, yoyo: true, repeat: 1, transformOrigin: "50% 50%" }); }
-        gsap.timeline().to(fire, { scaleY: 1.380, scaleX: 1.120, transformOrigin: "50% 100%", duration: .22, ease: "power2.out" }).to(fire, { scaleY: 1, scaleX: 1, duration: 1.100, ease: "elastic.out(1,.4)" }); return ++n > 2; } };
+      const fire = $(".fire", h); const tl = gsap.timeline({ paused: true }).from(tor, { yPercent: -110, duration: 1.200, ease: "bounce.out" }, 0).from([b1, b2], { opacity: 0, duration: .4 }, .2).from([...$$(".lf", b1), ...$$(".lf", b2)], { scale: 0, rotation: 40, duration: 1.100, stagger: .04, ease: "back.out(1.500)" }, .3).from(rg, { scale: 0, duration: 1, ease: "back.out(1.300)" }, .5).from([lg1, lg2], { scaleX: 0, duration: .7, ease: "back.out(1.600)" }, .8).from(pk1, { xPercent: -120, opacity: 0, duration: 1.200, ease: "power2.out" }, 1).from(pk2, { xPercent: 120, opacity: 0, duration: 1.200, ease: "power2.out" }, 1).from(sh, { scaleY: 0, opacity: 0, duration: 1.200, ease: "back.out(1.200)" }, .4).to(gp, { strokeDashoffset: 0, duration: 1.100, stagger: .09, ease: "power1.inOut" }, 1.300).to(gp, { fillOpacity: 1, strokeWidth: 0, duration: .7, stagger: .06 }, 2.200).from([kal, gf], { scale: 0, duration: .9, stagger: .2, ease: "back.out(1.700)" }, 1.200).from(h, { y: 60, opacity: 0, duration: .8 }, .7).from(fire, { scale: 0, transformOrigin: "50% 100%", duration: 1.200, ease: "elastic.out(1,.6)" }, 1.300).from(c1, { xPercent: -140, duration: 1.500 }, .6).from(c2, { xPercent: 140, duration: 1.500 }, .6);
+      let n = 0; return { s, tl, tap() { S.whoosh(.9); S.bell(293.660, .2, .1); const r = h.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height * .55; shower(x, y, 34, { up: 1, spread: 1.100, v: 9, g: -.02, k: "dot", c: ["#ffd65a", "#ff9d2a", "#fff0b0", "#f0541e"], r: 6, d: .016, w: 60 }); { const q = sh.getBoundingClientRect(); shower(q.left + q.width / 2, q.top + q.height * .2, 16, { c: [...MARI, "#d6365a"], v: 3, w: q.width * .7 }); gsap.fromTo($(".haloP", sh), { scale: 1 }, { scale: 1.080, duration: .3, yoyo: true, repeat: 1, svgOrigin: "180 196" }); }
+        gsap.timeline().to(fire, { scaleY: 1.380, scaleX: 1.120, transformOrigin: "50% 100%", duration: .22, ease: "power2.out" }).to(fire, { scaleY: 1, scaleX: 1, duration: 1.100, ease: "elastic.out(1,.4)" }); if (n === 1) { dance(pk1); dance(pk2); } return ++n > 2; } };
     },
     sangeet(el) {
       const s = stage(el, 900), base = 714; for (let i = 0; i < 46; i++) { const e = document.createElement("i"); e.className = "star tw"; e.style.cssText = `left:${(i * 37.7) % 100}%;top:${(i * 23.3) % 58}%;--t:${1 + i % 5 * .5}s;scale:${.6 + i % 3 * .4}`; el.append(e); }
@@ -294,15 +317,15 @@
       const lt = s.add(A.lights(), 0, 0, 960, 220, { z: 2 }), glow = s.add(`<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M12 100V52Q50 6 88 52V100Z" fill="#ffc451"/></svg>`, 300, 440, 360, 280, { idle: "tw", css: "--t:2.500s" });
       const dome = s.img("dome", { x: 480 - PC.dome[2] * 1.600, y: 178, s: 3.200, org: "50% 100%", css: "filter:brightness(.92) sepia(.15) saturate(1.300)", dep: 24 });
       s.pool = s.water(798, [.42, .4, .78]); s.rail(base).style.filter = "brightness(.72) hue-rotate(-20deg)";
-      const fan = (x, flip) => s.add(A.fan(), x, base - 262, 400, 260, { flip, z: 1 }), f1 = fan(60), f2 = fan(500, true); const fe = [f1, f2].map((f) => $$(".fe", f)); fe.forEach((g) => gsap.set(g, { rotation: -86, scale: .25, svgOrigin: "200 250", opacity: 0 }));
+      
       [[70, 838, 1], [236, 852, .8], [668, 852, .8], [820, 838, 1]].forEach(([x, y, k], i) => s.add(A.diya(), x, y, 70 * k, 56 * k, { idle: "bob", z: 6, css: `--t:${2.2 + i * .4}s` }));
-      const p1 = s.pea(72, base - 146, 1.080), p2 = s.pea(627, base - 146, 1.080, true), ve = s.add(K.veena(), 8, base - 372, 125, 375, { z: 5, org: "50% 100%", css: "rotate:-3deg" }), vi = s.add(K.violin(), 814, base - 352, 139, 353, { z: 5, org: "50% 100%", css: "rotate:3deg" }), dn = s.add(K.dandiya(), 390, 392, 180, 180, { z: 4, org: "50% 50%" }), dh = s.add(A.dhol(), 325, 545, 310, 207, { z: 5 });
-      p1.style.zIndex = p2.style.zIndex = 3; const tl = gsap.timeline({ paused: true }).from(lt, { yPercent: -100, duration: 1.200, ease: "power3.out" }, 0).from(dome, { scaleY: 0, duration: 1.100, ease: "back.out(1.300)" }, .3).from(glow, { opacity: 0, duration: .8 }, 1.200).from([p1], { xPercent: -150, duration: 1.400, ease: "power2.out" }, .6).from([p2], { xPercent: 150, duration: 1.400, ease: "power2.out" }, .6).from([ve, vi], { y: 140, opacity: 0, duration: 1.200, stagger: .2, ease: "back.out(1.300)" }, .7).from(dn, { scale: 0, rotation: 180, duration: 1, ease: "back.out(1.600)" }, 1.500).from(dh, { y: -300, opacity: 0, duration: 1.100, ease: "bounce.out" }, 1);
-      let n = 0; return { s, tl, tap(x, y) { const r = dh.getBoundingClientRect(), left = n % 2 === 0; S.tabla(left ? "dha" : "na"); gsap.fromTo($(left ? ".skin-l" : ".skin-r", dh), { scaleX: .7 }, { scaleX: 1, transformOrigin: "50% 50%", duration: .4, ease: "elastic.out(1,.4)" }); gsap.fromTo(dh, { rotation: left ? -6 : 6, scale: 1.060 }, { rotation: 0, scale: 1, duration: .6, ease: "elastic.out(1,.4)" });
-        [p1, p2].forEach((p, i) => gsap.timeline().to(p, { y: -26, rotation: (i ? 5 : -5) * (left ? 1 : -1), duration: .16, ease: "power2.out" }).to(p, { y: 0, rotation: 0, duration: .4, ease: "bounce.out" })); gsap.fromTo(dome, { scaleY: .97 }, { scaleY: 1, duration: .4 }); gsap.fromTo($$(".dn>g", dn), { rotation: (i) => i ? 58 : -58, svgOrigin: "100 100" }, { rotation: (i) => i ? 38 : -38, svgOrigin: "100 100", duration: .5, ease: "elastic.out(1.200,.4)" }); gsap.fromTo($$(".strg", el), { x: 2.500 }, { x: 0, duration: .9, ease: "elastic.out(3,.1)" }); gsap.fromTo($(".bow", vi), { x: left ? -7 : 7, y: left ? 16 : -16 }, { x: 0, y: 0, duration: .6, ease: "sine.out" });
+      const p1 = s.pea(-120, base - 196, 1.500), p2 = s.pea(1080 - 242 * 1.500, base - 196, 1.500, true), dh = s.img("dholshehnai", { x: 327, y: base - 290, s: .85, z: 5, org: "50% 90%" });
+      p1.style.zIndex = p2.style.zIndex = 3; const tl = gsap.timeline({ paused: true }).from(lt, { yPercent: -100, duration: 1.200, ease: "power3.out" }, 0).from(dome, { scaleY: 0, duration: 1.100, ease: "back.out(1.300)" }, .3).from(glow, { opacity: 0, duration: .8 }, 1.200).from([p1], { xPercent: -150, duration: 1.400, ease: "power2.out" }, .6).from([p2], { xPercent: 150, duration: 1.400, ease: "power2.out" }, .6).from(dh, { y: -300, opacity: 0, duration: 1.100, ease: "bounce.out" }, 1);
+      let n = 0; return { s, tl, tap(x, y) { const r = dh.getBoundingClientRect(), left = n % 2 === 0; S.tabla(left ? "dha" : "na"); gsap.fromTo(dh, { rotation: left ? -6 : 6, scale: 1.060 }, { rotation: 0, scale: 1, duration: .6, ease: "elastic.out(1,.4)" });
+        dance(p1); dance(p2); [p1, p2].forEach((p, i) => gsap.timeline().to(p, { y: -26, rotation: (i ? 5 : -5) * (left ? 1 : -1), duration: .16, ease: "power2.out" }).to(p, { y: 0, rotation: 0, duration: .4, ease: "bounce.out" })); gsap.fromTo(dome, { scaleY: .97 }, { scaleY: 1, duration: .4 });
         shower(r.left + r.width / 2, r.top, 9, { up: 1, v: 9, k: "note", c: ["#ffd76a", "#ff9d6b", "#8fe0d0", "#ffb3d0"], r: 9, w: 120, g: .05, d: .01 });
         const q = el.getBoundingClientRect(), hu = [["#ffd76a", "#fff3c4"], ["#ff8fa8", "#ffd9e0"], ["#8fe0d0", "#e2fff8"]][n % 3]; shower(q.left + q.width * [.2, .78, .5, .32, .66][n % 5], q.top + q.height * [.2, .15, .1, .28, .24][n % 5], 34, { k: "dot", c: hu, v: 6, g: .035, r: 6, d: .014, w: 2, h: 2 });
-        if (n === 2) { S.chime(); fe.forEach((g) => gsap.to(g, { rotation: (i) => -62 + i * 124 / (g.length - 1), scale: 1, opacity: 1, duration: 1.300, stagger: .035, ease: "back.out(1.400)" })); } return ++n > 5; } };
+        if (n === 2) S.chime(); return ++n > 5; } };
     },
     wedding(el) {
       const s = stage(el, 960), base = 610; const sun = s.add(`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#fff0c0" opacity=".35"/><circle cx="50" cy="50" r="40" fill="#fff3cf" opacity=".6"/><circle cx="50" cy="50" r="31" fill="#fffaf0"/></svg>`, 190, 20, 580, 580, { dep: 90 });
@@ -356,7 +379,7 @@
   // Touch anything in the garden
   document.addEventListener("pointerdown", (v) => {
     const t = v.target.closest?.("[data-tap]"); const g = v.target.closest?.("#garden,#endGarden"); if (!g) return; rip(g._s, v.clientX, v.clientY); if (!t) return;
-    const k = t.dataset.tap, i = t.firstChild; if (k === "cow") { S.bell(880, .12); S.bell(1108.730, .08, .12); gsap.fromTo(t, { y: 0 }, { y: -12, duration: .18, repeat: 3, yoyo: true }); } else if (k === "pea") { S.bell(1174.660, .08); gsap.fromTo(t, { scale: 1 }, { scale: 1.080, duration: .25, repeat: 1, yoyo: true }); }
+    const k = t.dataset.tap, i = t.firstChild; if (k === "cow") { S.bell(880, .12); S.bell(1108.730, .08, .12); gsap.fromTo(t, { y: 0 }, { y: -12, duration: .18, repeat: 3, yoyo: true }); } else if (k === "pea") { S.bell(1174.660, .08); dance(t); }
     else if (k === "swan") { S.bell(740, .07); gsap.fromTo(t, { x: 0 }, { x: t.querySelector("span span") ? 14 : -14, duration: .7, repeat: 1, yoyo: true, ease: "sine.inOut" }); } else { S.pop(); gsap.fromTo(t, { scale: 1.200 }, { scale: 1, duration: .9, ease: "elastic.out(1,.4)" }); shower(v.clientX, v.clientY, 10, { up: 1, v: 5 }); }
   }, { passive: true });
 

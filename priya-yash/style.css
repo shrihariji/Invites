@@ -161,7 +161,7 @@ main{display:block;position:relative}.fly{position:absolute;left:-17px;top:-16px
 /* each function: title, scene to play, then the card behind its doors */
 .ev[data-id=kankotri]{background:linear-gradient(#f7e6dc,#fbd9bd 18%,#f3c19a 33%,#f3c19a 60%,#f3b98c)}
 .ev[data-id=mehendi]{background:linear-gradient(#f3b98c,#e9dcb0 11%,#c9d3a0 22%,#8fae78 34%)}
-.ev[data-id=grahshanti]{background:linear-gradient(#8fae78,#fbe0a8 10%,#f8bf62 23%,#e98f3c 34%)}
+.ev[data-id=grahshanti]{background:linear-gradient(#a5b19f,#f5efe9 10%,#f2e6de 23%,#ecd3c3 34%)}
 .ev[data-id=sangeet]{background:linear-gradient(#e98f3c,#9b3f5c 5%,#3a2358 13%,#1d1845 24%,#141338 34%)}
 .ev[data-id=wedding]{background:linear-gradient(#141338,#7b3a63 9%,#ec8f7c 20%,#fcc99a 28%,#fde2bd 34%,#fde2bd 80%,#f1e0d6)}
 .ev .head{position:relative;z-index:2;margin-bottom:10px}.ev .head h3{margin-top:6px}
@@ -171,7 +171,7 @@ main{display:block;position:relative}.fly{position:absolute;left:-17px;top:-16px
 .doors{position:absolute;inset:0;border:0;padding:0;background:none;font:inherit;cursor:pointer;z-index:4;perspective:1300px;width:100%}
 .doors[hidden]{display:none}.leaf{position:absolute;inset:0;backface-visibility:visible}.leaf>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .leaf.l{clip-path:inset(-2px 50% -2px -2px);transform-origin:0 50%}.leaf.r{clip-path:inset(-2px -2px -2px 50%);transform-origin:100% 50%}
-.say{position:absolute;left:50%;top:calc(50% + 34px);transform:translate(-50%,-50%);width:78%;padding:14px 16px;border-radius:16px;background:var(--maroon);color:#fff3e2;font-size:15.500px;line-height:1.4}.say b{display:block;font-weight:600;text-wrap:balance}.say small{display:block;font-size:12.500px;opacity:.85;margin-top:3px}
+.say{position:absolute;left:50%;top:calc(50% + 76px);transform:translate(-50%,-50%);width:78%;padding:14px 16px;border-radius:16px;background:var(--maroon);color:#fff3e2;font-size:15.500px;line-height:1.4}.say b{display:block;font-weight:600;text-wrap:balance}.say small{display:block;font-size:12.500px;opacity:.85;margin-top:3px}
 .ev[data-id=sangeet] .say{color:#2a1d50}
 /* studio notes: song with their names, maker credit */
 .madefor{position:relative;z-index:13;margin:0 -5.6%;padding:22px 9% 6px;background:#f5e4da;font-size:14px;line-height:1.5;color:var(--maroon)}.madefor b{display:block;font-size:17px;color:#b65a18;margin-bottom:4px}
@@ -181,3 +181,6 @@ main{display:block;position:relative}.fly{position:absolute;left:-17px;top:-16px
 .gdeco{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:1}.open-top{z-index:2}
 .side-bell{display:none}
 .ring-hint{bottom:17%}
+/* 3D peacock sprite (three.js render, 8 x 6 frames) */
+.p3{position:absolute;inset:0;background:url(assets/img/peacock3d.webp) 0 0/800% 600% no-repeat;filter:drop-shadow(0 6px 4px #3a2a1a33)}
+.dl{position:absolute;display:block;background:var(--copper);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;opacity:.9;pointer-events:none}
