@@ -1,4 +1,4 @@
-/* Temple-opening invite: cover -> mandir doors -> darshan -> aarti, then the card read page by page. */
+/* Temple-opening invite: cover -> mandir doors -> darshan -> aarti -> flower shower, then the card read page by page. */
 (() => {
   'use strict';
   const C = window.CARD, P = window.CARD_PAGES;
@@ -96,12 +96,40 @@
   function tick() {
     const w = cv.clientWidth, h = cv.clientHeight;
     cx.clearRect(0, 0, w, h);
-    petals = petals.filter((p) => p.y < h + 30);
+    petals = petals.filter((p) => p.y < h + 30 && !(p.life <= 0));
     for (const p of petals) {
-      p.sw += .02; p.x += p.vx + Math.sin(p.sw) * .5; p.y += p.vy; p.r += p.vr; p.f += p.vf; drawPetal(p);
+      if (p.landed) { p.life -= 1; cx.globalAlpha = Math.min(1, p.life / 120); drawPetal(p); cx.globalAlpha = 1; continue; }
+      if (p.g) { p.vy = Math.min(p.vy + p.g, 2.2); p.vx *= .985; }
+      p.sw += .02; p.x += p.vx + Math.sin(p.sw) * (p.g && p.vy < 0 ? .1 : .5); p.y += p.vy; p.r += p.vr; p.f += p.vf;
+      if (p.land && p.vy > 0 && p.y >= p.land) { p.landed = true; p.f = 0; p.life = 1500 + Math.random() * 300; }   // settles at Bhagwan's feet
+      drawPetal(p);
     }
     if (ambient && petals.length < 7 && Math.random() < .02) spawn(1);
     petalRAF = petals.length || ambient ? requestAnimationFrame(tick) : 0;
+  }
+  // a shower that falls only over the two murtis; some petals settle on the pedestal
+  function shower(n, zone, opts = {}) {
+    const cr = cv.getBoundingClientRect();
+    for (let i = 0; i < n; i++) {
+      const c = PAL[(Math.random() * PAL.length) | 0], x = zone.l + Math.random() * (zone.r - zone.l) - cr.left;
+      petals.push({ x, y: (opts.y0 ?? -20 - Math.random() * 160) - (opts.y0 != null ? 0 : 0),
+        vx: (Math.random() - .5) * .5, vy: 1.1 + Math.random() * 1.2, r: Math.random() * 6.28, vr: (Math.random() - .5) * .07,
+        f: Math.random() * 6.28, vf: .05 + Math.random() * .06, s: 6 + Math.random() * 7, c, sw: Math.random() * 6.28,
+        land: Math.random() < .45 ? zone.foot - cr.top + Math.random() * 14 : 0 });
+    }
+    if (!petalRAF) petalRAF = requestAnimationFrame(tick);
+  }
+  // the handful thrown up from the plate: rises, slows, then drifts down onto the murtis
+  function toss(n, from, zone) {
+    const cr = cv.getBoundingClientRect();
+    for (let i = 0; i < n; i++) {
+      const c = PAL[(Math.random() * PAL.length) | 0], tx = zone.l + Math.random() * (zone.r - zone.l);
+      const up = 9 + Math.random() * 4.5;
+      petals.push({ x: from.x - cr.left + (Math.random() - .5) * 30, y: from.y - cr.top, vx: (tx - from.x) / 46, vy: -up, g: .2,
+        r: Math.random() * 6.28, vr: (Math.random() - .5) * .12, f: Math.random() * 6.28, vf: .06 + Math.random() * .06,
+        s: 6 + Math.random() * 7, c, sw: Math.random() * 6.28, land: Math.random() < .5 ? zone.foot - cr.top + Math.random() * 14 : 0 });
+    }
+    if (!petalRAF) petalRAF = requestAnimationFrame(tick);
   }
   sizeCanvas(); addEventListener('resize', sizeCanvas);
   spawn(4, false);
@@ -136,7 +164,7 @@
   }
   async function doAarti() {
     hint.classList.add('off'); body.classList.remove('aarti-ready');
-    const th = $('#thali'), sp = $('#spread');
+    const th = $('#aarti'), sp = $('#spread');
     th.style.opacity = 1; th.style.transition = 'none';
     play('aarti-bells', .9); body.classList.add('lit');
     const W = sp.offsetWidth, H = sp.offsetHeight, rest = H + th.offsetHeight * .58;
@@ -149,14 +177,38 @@
         const a = Math.PI / 2 + e * Math.PI * 4;                // two slow rounds, clockwise
         const x = rx * Math.cos(a), y = H * .5 - rest + ry * Math.sin(a);
         th.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(8% + ${y.toFixed(1)}px)) rotate(${(Math.sin(a * 2) * 3).toFixed(1)}deg)`;
-        if (Math.random() < .12) spawn(1);
         k < 1 ? requestAnimationFrame(f) : done();
       };
       requestAnimationFrame(f);
     });
-    spawn(36);
-    th.style.transition = 'transform .9s var(--out), opacity .9s'; th.style.transform = 'translate(-50%,8%)';
-    await wait(900);
+    th.style.transition = 'transform .9s var(--out), opacity .9s'; th.style.transform = 'translate(-50%,8%) scale(.8)'; th.style.opacity = 0;
+    await wait(1000);
+    body.classList.add('flower-ready');
+    say('ભગવાન પર પુષ્પવૃષ્ટિ કરવા થાળી સ્પર્શ કરો');
+  }
+  async function doShower() {
+    hint.classList.add('off'); body.classList.remove('flower-ready');
+    const th = $('#thali'), sp = $('#spread');
+    th.style.opacity = 1;
+    // anticipation: the plate dips, then lifts and tips toward Bhagwan
+    th.animate([{ transform: 'translate(-50%,6%)' }, { transform: 'translate(-50%,14%) scale(.96)' }],
+      { duration: 260, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' });
+    await wait(260);
+    th.classList.add('toss');
+    th.animate([{ transform: 'translate(-50%,14%) scale(.96)' }, { transform: 'translate(-50%,-38%) rotate(-14deg) scale(1.04)', offset: .45 },
+      { transform: 'translate(-50%,-30%) rotate(-10deg)', offset: .7 }, { transform: 'translate(-50%,6%)' }],
+      { duration: 1600, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' });
+    const R = sp.getBoundingClientRect(), T = th.getBoundingClientRect();
+    const zone = { l: R.left + R.width * .08, r: R.right - R.width * .08, foot: R.top + R.height * .86 };
+    play('swish', .55);
+    await wait(180);
+    toss(48, { x: T.left + T.width / 2, y: T.top + T.height * .35 }, zone);
+    await wait(420);
+    play('ghant', .6);
+    for (let i = 0; i < 12; i++) { shower(i < 6 ? 16 : 9, zone); await wait(380); }   // about five seconds of steady shower
+    setTimeout(() => play('ghant', .5), 400);
+    await wait(1600);
+    th.style.transition = 'opacity .8s'; th.style.opacity = 0;
     unlockScroll();
   }
   function unlockScroll() {
@@ -171,12 +223,13 @@
     setTimeout(() => { ambient = false; }, 15000);
   }
   $('#stage').addEventListener('click', async () => {
-    if (busy || step > 2) return;
+    if (busy || step > 3) return;
     busy = true;
     try {
       if (step === 0) await openCover();
       else if (step === 1) await openDoors();
       else if (step === 2) await doAarti();
+      else if (step === 3) await doShower();
       step++;
     } finally { busy = false; }
   });
@@ -187,7 +240,14 @@
 
   /* ---------------------------------------------------------------- the letter */
   const env = $('#envelope');
-  const openLetter = () => { if (env.classList.contains('opened')) return; env.classList.add('opened'); play('paper', .9); };
+  const openLetter = () => {
+    if (env.classList.contains('opened')) return;
+    const pp = $('#paper'), h = pp.scrollHeight;
+    env.style.setProperty('--h', h + 'px'); env.style.setProperty('--unroll', Math.min(4.2, 1.4 + h / 900).toFixed(2) + 's');
+    env.classList.remove('closed-hint'); env.classList.add('opened'); play('paper', .9); setTimeout(() => play('swish', .35), 500);
+    pp.addEventListener('transitionend', () => { pp.style.maxHeight = 'none'; }, { once: true });
+  };
+  env.classList.add('closed-hint');
   env.addEventListener('click', openLetter);
   env.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLetter(); } });
 
