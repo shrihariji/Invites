@@ -1,4 +1,16 @@
 /* Priya & Yash. Wording lives in data.js; the card's lettering and art live in assets. */
+/* ---- Studio SAMPLE mark (HariKrishna AI Studios). Remove this whole block only after the invite is paid for. ---- */
+(() => {
+  const t = (s, y, sz, ls) => `<text x="160" y="${y}" font-family="Cinzel,Georgia,serif" font-size="${sz}" font-weight="700" letter-spacing="${ls}" text-anchor="middle" fill="rgba(123,36,48,.17)" stroke="rgba(255,250,240,.2)" stroke-width="1">${s}</text>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="230"><g transform="rotate(-28 160 115)">${t("SAMPLE", 112, 54, 8)}${t("HariKrishna AI Studios · 94088 77393", 140, 12.5, 1)}</g></svg>`;
+  const bg = `url("data:image/svg+xml,${encodeURIComponent(svg)}") 0 0/320px 230px repeat`, css = `position:fixed!important;inset:0!important;z-index:2147483647!important;pointer-events:none!important;display:block!important;visibility:visible!important;opacity:1!important;transform:none!important`;
+  let host, inner;
+  const make = () => { host = document.createElement("div"); host.setAttribute("aria-hidden", "true"); host.style.cssText = css; const r = host.attachShadow({ mode: "closed" }); inner = document.createElement("div"); inner.style.cssText = `position:absolute;inset:0;background:${bg}`; r.append(inner); document.documentElement.append(host); };
+  const keep = () => { if (!host || !host.isConnected) return make(); const c = getComputedStyle(host); if (c.display === "none" || c.visibility !== "visible" || c.opacity !== "1" || c.position !== "fixed" || c.transform !== "none" || +c.zIndex < 2147483647) { host.remove(); make(); } };
+  const mo = new MutationObserver(() => { keep(); mo.observe(host, { attributes: true }); });
+  // keep() only rebuilds when something really hid it, so it never wakes itself
+  make(); mo.observe(document.documentElement, { childList: true }); mo.observe(host, { attributes: true }); setInterval(keep, 800);
+})();
 (() => {
   const D = window.INVITE, V = window.VEC, PC = window.PIECES, S = window.SFX, A = window.PROPS, K = window.RITUAL;
   const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
@@ -51,14 +63,38 @@
     return `M${w} ${h}L0 ${h}L0 ${Y(335)}` + c(41.63, 264.3, 101.62, 201.19, 175.61, 201.19) + c(181.52, 201.19, 187.33, 201.58, 193.04, 202.32) + c(197.82, 114.25, 270.74, 44.31, 360, 44.31) + c(449.26, 44.31, 522.18, 114.25, 526.96, 202.32) + c(532.67, 201.58, 538.48, 201.19, 544.39, 201.19) + c(618.38, 201.19, 678.38, 264.3, 678.38, 335) + "Z";
   }
   $$(".panel").forEach((p) => p.insertAdjacentHTML("afterbegin", `<svg class="arch" aria-hidden="true"><path class="fill"/><path class="ln" pathLength="1"/></svg>`));
-  function gate() {
+  function gate() {   // the main gate: carved ivory doors with jali panels, lotus medallions, brass studs and knockers
     const o = $("#open"); if (!o) return; const W = o.clientWidth, H = o.clientHeight, m = W * .05, w = W - 2 * m, top = H * .032, h = H * .97 - top;
-    const d = archD(w, h), y0 = h * .60, st = [];
-    for (let y = y0; y < h - 22; y += 34) for (let x = (w - 34 * ((w - 24) / 34 | 0)) / 2; x < w - 34; x += 34) st.push(`M${x + 17} ${y}l5 12l12 5l-12 5l-5 12l-5 -12l-12 -5l12 -5z`);
-    const face = `<g transform="translate(${m} ${top})"><path d="${d}" fill="#fbf7f1"/><path d="${st.join("")}" fill="none" stroke="#cda75e" stroke-width="1.200"/><path d="M12 ${y0 - 12}H${w - 12}M12 ${y0 - 17}H${w - 12}" stroke="#c28148" stroke-width="1.200"/><path d="${d}" fill="none" stroke="#c28148" stroke-width="2"/><path d="M${w / 2} 0V${h}" stroke="#c28148" stroke-width="1.500"/></g>`;
-    $(".door.l").innerHTML = `<svg viewBox="0 0 ${W} ${H}">${face}</svg>`; $(".door.r").innerHTML = $(".door.l").innerHTML;
+    const d = archD(w, h), y0 = h * .58, half = w / 2, pad = Math.max(10, w * .035), pw = half - 2 * pad, py = y0 + 8, ph = h - py - pad * 1.2, r = pw / 2;
+    const C = "#c28148", G = "#cda75e", MR = "#7b2430";
+    const pan = (x) => { const a = `M${x} ${py + ph}V${py + r}A${r} ${r} 0 0 1 ${x + pw} ${py + r}V${py + ph}Z`, q = 5, ia = `M${x + q} ${py + ph - q}V${py + r}A${r - q} ${r - q} 0 0 1 ${x + pw - q} ${py + r}V${py + ph - q}Z`, cx = x + pw / 2, cy = py + r + (ph - r) * .42, R = Math.min(pw * .3, 46);
+      const studs = []; for (let y = py + r; y < py + ph - 6; y += 26) studs.push([x, y], [x + pw, y]); for (let k = 1; k < 8; k++) { const t = Math.PI * (1 + k / 8); studs.push([cx + Math.cos(t) * r, py + r + Math.sin(t) * r]); }
+      return `<clipPath id="pc${x | 0}"><path d="${ia}"/></clipPath><path d="${a}" fill="#f6ead9"/><g clip-path="url(#pc${x | 0})"><rect x="${x}" y="${py}" width="${pw}" height="${ph}" fill="url(#jali)"/></g>
+        <path d="${a}" fill="none" stroke="${C}" stroke-width="2"/><path d="${ia}" fill="none" stroke="${G}" stroke-width="1"/>
+        <circle cx="${cx}" cy="${cy}" r="${R + 7}" fill="#f6ead9" stroke="${C}" stroke-width="1.5"/>${Array.from({ length: 8 }, (_, k) => `<path transform="translate(${cx} ${cy}) rotate(${k * 45})" d="M0 0C${-R * .34} ${-R * .3} ${-R * .3} ${-R * .8} 0 ${-R}C${R * .3} ${-R * .8} ${R * .34} ${-R * .3} 0 0Z" fill="${k % 2 ? "#b8323f" : MR}" stroke="${G}" stroke-width=".8"/>`).join("")}
+        ${Array.from({ length: 8 }, (_, k) => `<path transform="translate(${cx} ${cy}) rotate(${k * 45 + 22.5})" d="M0 0C${-R * .2} ${-R * .2} ${-R * .18} ${-R * .55} 0 ${-R * .66}C${R * .18} ${-R * .55} ${R * .2} ${-R * .2} 0 0Z" fill="#e8b04c"/>`).join("")}<circle cx="${cx}" cy="${cy}" r="${R * .2}" fill="#f6d27a" stroke="${C}"/>
+        ${studs.map(([sx, sy]) => `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="3.200" fill="#e2b552" stroke="#7a4a16" stroke-width=".8"/>`).join("")}`; };
+    const band = `<rect x="6" y="${y0 - 24}" width="${w - 12}" height="15" fill="${MR}"/><path d="M6 ${y0 - 26}H${w - 6}M6 ${y0 - 7}H${w - 6}" stroke="${G}" stroke-width="1.500"/>${Array.from({ length: Math.floor((w - 20) / 16) }, (_, k) => `<circle cx="${14 + k * 16}" cy="${y0 - 16.5}" r="2.300" fill="#e8b04c"/>`).join("")}`;
+    const knock = [-1, 1].map((q) => `<g transform="translate(${half + q * 17} ${py + r * .55})"><circle r="6" fill="#d9a02f" stroke="#7a4a16"/><circle cy="12" r="10" fill="none" stroke="#7a4a16" stroke-width="5"/><circle cy="12" r="10" fill="none" stroke="#e9bd58" stroke-width="3"/></g>`).join("");
+    const inner = archD(w - 18, h - 18);
+    const face = `<defs><pattern id="jali" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="0" cy="0" r="11" fill="none" stroke="${G}" stroke-width="1"/><circle cx="22" cy="0" r="11" fill="none" stroke="${G}" stroke-width="1"/><circle cx="0" cy="22" r="11" fill="none" stroke="${G}" stroke-width="1"/><circle cx="22" cy="22" r="11" fill="none" stroke="${G}" stroke-width="1"/><circle cx="11" cy="11" r="11" fill="none" stroke="${G}" stroke-width="1"/><circle cx="11" cy="11" r="2" fill="${C}"/></pattern></defs>
+      <g transform="translate(${m} ${top})"><path d="${d}" fill="#fbf7f1"/><path transform="translate(9 9)" d="${inner}" fill="none" stroke="${G}" stroke-width="1"/>${band}${pan(pad)}${pan(half + pad)}${knock}<path d="${d}" fill="none" stroke="${C}" stroke-width="2.500"/><path d="M${half} 0V${h}" stroke="${C}" stroke-width="1.500"/></g>`;
+    $(".door.l").innerHTML = `<svg viewBox="0 0 ${W} ${H}">${face}</svg>`; $(".door.r").innerHTML = $(".door.l").innerHTML.replace(/id="(jali|pc\d+)"/g, 'id="r$1"').replace(/url\(#(jali|pc\d+)\)/g, "url(#r$1)");
     $(".door.l").style.cssText = `clip-path:inset(0 50% 0 0);transform-origin:${m}px 50%`; $(".door.r").style.cssText = `clip-path:inset(0 0 0 50%);transform-origin:${W - m}px 50%`;
-    $(".gate-line").innerHTML = "";
+    $(".gate-line").innerHTML = ""; gateDeco();
+  }
+  // Guardians of the gate, from the card's own paintings: peacocks on the shoulders, cows at the doors, toran above, lotus and diyas at the step
+  function gateDeco() {
+    const o = $("#open"), el = o && $(".gdeco", o); if (!el || typeof stage !== "function" || !window.PIECES) return; el.innerHTML = ""; el.classList.add("live");
+    const W = o.clientWidth, H = o.clientHeight, Hs = Math.round(960 * H / W), s = stage(el, Hs), k = 864 / 636.75, top = Hs * .032, sh = top + (201.2 - 44.31) * k, bot = Hs * .97, g = {};
+    g.tor = s.add(A.toran(), 24, -8, 912, 190, { z: 2 });
+    g.pl = s.pea(-8, sh - 139 * 1.300 + 4, 1.300); g.pr = s.pea(960 + 8 - 242 * 1.300, sh - 139 * 1.300 + 4, 1.300, true);
+    g.step = s.add(`<svg viewBox="0 0 960 100" preserveAspectRatio="none"><rect width="960" height="100" fill="#e6cdb6"/><path d="M0 3H960M0 9H960" stroke="#c28148" stroke-width="2"/><path d="M0 6H960" stroke="#7b2430" stroke-width="2"/></svg>`, 0, bot - 6, 960, Hs - bot + 6);
+    g.bl = s.img("bushL", { x: -34, y: bot - 176, s: 1.200, org: "0 100%", idle: "sway", css: "--a:.6deg;--t:6s" }); g.br = s.img("bushR", { x: 960 - 192 + 34, y: bot - 176, s: 1.200, org: "100% 100%", idle: "sway", css: "--a:.6deg;--t:5s" });
+    g.cl = s.cow(20, bot - 292, 288, true); g.cr = s.cow(960 - 20 - 288, bot - 292, 288);
+    g.lo = [s.img("lotusA", { x: 318, y: bot - 66, s: 1.150, org: "50% 95%", idle: "puff", css: "--t:2.300s" }), s.img("lotusA", { x: 960 - 318 - 97, y: bot - 66, s: 1.150, org: "50% 95%", idle: "puff", css: "--t:2.700s" })];
+    g.dy = [s.add(A.diya(), 412, bot - 58, 62, 50, { idle: "bob", css: "--t:2.400s" }), s.add(A.diya(), 486, bot - 58, 62, 50, { idle: "bob", css: "--t:2.900s" })];
+    el._g = g;
   }
   function awning() {   // the countdown hangs like a silk canopy with scalloped edges
     const s = $("#count"), W = s.clientWidth, H = s.clientHeight, n = 9, w = W / n, r = w * .5; let t = `M0 ${r}`, b = "";
@@ -140,7 +176,7 @@
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, "a"); gl.vertexAttribPointer(gl.getAttribLocation(p, "a"), 2, gl.FLOAT, false, 0, 0);
     const U = (n) => gl.getUniformLocation(p, n), uT = U("T"), uR = U("R"), ud = [0, 1, 2, 3].map((i) => U("d" + i)); gl.uniform3fv(U("C"), tint);
     const im = new Image(); im.onload = () => { gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([a, b]) => gl.texParameteri(gl.TEXTURE_2D, a, b)); w.ready = true; }; im.src = "assets/img/water.jpg";
-    w.draw = (t) => { if (!w.ready) return; const W = box.clientWidth, H = box.clientHeight, q = Math.min(devicePixelRatio, 2); if (c.width !== (W * q | 0)) { c.width = W * q; c.height = H * q; gl.viewport(0, 0, c.width, c.height); } if (!c.parentNode) box.append(c);
+    w.draw = (t) => { if (!w.ready) return; if ((w.n = (w.n || 0) + 1) % 2) return; const W = box.clientWidth, H = box.clientHeight, q = 1; if (c.width !== (W * q | 0)) { c.width = W * q; c.height = H * q; gl.viewport(0, 0, c.width, c.height); } if (!c.parentNode) box.append(c);
       gl.uniform1f(uT, t); gl.uniform1f(uR, W / H); ud.forEach((u, i) => gl.uniform3fv(u, w.drops[i] || [0, 0, 0])); gl.drawArrays(gl.TRIANGLES, 0, 3); };
     pools.push(w); return w;
   }
@@ -148,7 +184,7 @@
 
   // ---------- Particles ----------
   const fx = $("#fx"), fc = fx.getContext("2d"); let parts = [], dpr = 1;
-  const fit = () => { dpr = Math.min(devicePixelRatio, 2); fx.width = fx.clientWidth * dpr; fx.height = fx.clientHeight * dpr; }; fit(); addEventListener("resize", fit);
+  const fit = () => { dpr = Math.min(devicePixelRatio, 1.5); fx.width = fx.clientWidth * dpr; fx.height = fx.clientHeight * dpr; }; fit(); addEventListener("resize", fit);
   const PET = ["#f3a9bd", "#e77a9b", "#fbe3dc", "#f6c9a8", "#d9577f"], MARI = ["#f39a1d", "#f6c026", "#e4572e", "#ffd65a"];
   function shower(x, y, n, o = {}) {   // x,y in viewport px
     if (calm) return; const L = fx.getBoundingClientRect().left, cs = o.c || PET;
@@ -291,14 +327,15 @@
   hero.shore("#f3e2d8");
   // ---------- Do the ritual, and the card opens ----------
   const NEED = { kankotri: 3, mehendi: 1, grahshanti: 3, sangeet: 4, wedding: 1 };
-  function glide(to, dur = 1.700) {   // slow scroll that stops the moment the guest touches the page
-    const o = { y: scrollY }, stop = () => { t.kill(); ["touchstart", "wheel", "keydown"].forEach((n) => removeEventListener(n, stop)); };
-    const t = gsap.to(o, { y: to, duration: dur, ease: "power2.inOut", onUpdate: () => scrollTo(0, o.y), onComplete: () => stop() }); ["touchstart", "wheel", "keydown"].forEach((n) => addEventListener(n, stop, { passive: true }));
-  }
   function openCard(sec, wait = 1, stay) {
     const p = $(".panel", sec), dr = $(".doors", p); if (!dr || dr.disabled) return; dr.disabled = true; $(".acts", p).inert = false;
+    // The page never scrolls by itself: if the card is still below, a small note says so and the doors open as the guest reaches it.
+    if (!stay) return void setTimeout(() => { if (p.getBoundingClientRect().top < innerHeight * .7) return doorsOpen(sec, p, dr, 0, false); sec.classList.add("ready"); $(".play span", sec).textContent = "Your card is ready below ↓"; seen0(p, () => { sec.classList.remove("ready"); doorsOpen(sec, p, dr, 0, false); }, "0px 0px -30% 0px"); }, wait * 1000);
+    doorsOpen(sec, p, dr, wait, stay);
+  }
+  function doorsOpen(sec, p, dr, wait, stay) {
     const [l, r] = $$(".leaf", dr), tl = gsap.timeline({ delay: wait });
-    tl.add(() => { const st = $(".stage", sec).getBoundingClientRect(); if (!stay && st.bottom > 40 && st.top < innerHeight) glide(scrollY + p.getBoundingClientRect().top - 24); S.bell(293.660, .3); S.whoosh(1.600); })
+    tl.add(() => { S.bell(293.660, .3); S.whoosh(1.600); })
       .to($(".say", dr), { opacity: 0, y: -10, duration: .4 }, stay ? 0 : .5).to(l, { rotationY: -106, duration: 1.900, ease: "power2.inOut" }, stay ? .1 : .8).to(r, { rotationY: 106, duration: 1.900, ease: "power2.inOut" }, "<")
       .add(() => { const q = p.getBoundingClientRect(); shower(q.left + q.width / 2, Math.max(0, q.top), 34, { v: 4, w: q.width * .8, g: .05, d: .004 }); p._q.splice(0).forEach((f) => f()); }, "<.7").to(dr, { opacity: 0, duration: .4 }, "<.9").add(() => { dr.hidden = true; });
   }
@@ -338,31 +375,38 @@
   // One maroon, one gold. They follow the guest's scroll, cross at every function, and knot after the wedding.
   const TC = ["#b72c43", "#d99a2b"], main = $("main"), secs = $$("main section"), flies = TC.map((c, i) => { const b = document.createElement("div"); b.className = "fly"; b.innerHTML = A.fly(c, i); main.append(b); return { b, x: 0, y: 0, r: 0 }; });
   const ta = $("#toranC"); ta.innerHTML = A.toran(); const knot = document.createElement("div"); knot.className = "knot"; knot.innerHTML = A.knot(TC); $("#family").append(knot);
+  // each bud is a ready-made picture: 80 small flowers drawn from shapes were being redrawn on every scroll frame
+  const budCache = {}, budImg = (k) => budCache[k] ||= "data:image/svg+xml," + encodeURIComponent(A.bud(k).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="84" height="84" '));
   let TH = [], sig = "";
   function threads() {
     const s2 = secs.map((s) => s.offsetHeight + "x" + s.offsetWidth).join(); if (s2 === sig) return; sig = s2; let sw = 0;
     TH = secs.map((s, i) => {
-      const W = s.clientWidth, H = s.clientHeight, m = W * .024, C = 36, last = s.id === "family", cross = i > 0 && s.id !== "count"; $$(":scope>.thr,:scope>.bud", s).forEach((e) => e.remove());
+      const W = s.clientWidth, H = s.clientHeight, m = W * .024, C = 36, last = s.id === "family", cross = i > 0 && s.id !== "count"; $$(":scope>.thrw,:scope>.bud", s).forEach((e) => e.remove());
       const start = i ? 0 : H * .135, side = [0, 1].map((k) => (k ^ sw) ? 1 : -1), wob = (x, y0, y1, dir) => { let d = "", y = y0, q = dir; const n = Math.max(1, Math.round((y1 - y0) / 80)), h = (y1 - y0) / n; for (let j = 0; j < n; j++, y += h, q = -q) d += `C${x + q * 4} ${y + h / 3} ${x + q * 4} ${y + h * 2 / 3} ${x} ${y + h}`; return d; };
       const X = (z) => W / 2 + z * (W / 2 - m), ds = side.map((z) => { if (!cross) return `M${X(z)} ${start}` + wob(X(z), start, H, z); let d = `M${X(z)} 0C${X(z)} ${C * .9} ${W / 2 + z * 90} ${C} ${W / 2} ${C}`; return last ? d : d + `C${W / 2 - z * 100} ${C} ${X(-z)} ${C + 4} ${X(-z)} ${C + 96}` + wob(X(-z), C + 96, H, -z); });
-      s.insertAdjacentHTML("beforeend", `<svg class="thr" width="${W}" height="${H}" aria-hidden="true">${ds.map((d, k) => `<path d="${d}" stroke="${TC[k]}"/>`).join("")}</svg>`);
-      const ps = $$(":scope>.thr path", s).map((p) => { const L = p.getTotalLength(), n = Math.ceil(H / 24) + 6, t = []; for (let j = 0; j <= n; j++) { const q = p.getPointAtLength(L * j / n); t.push([q.y, L * j / n, q.x]); } p.style.strokeDasharray = `${L} ${L + 9}`; p.style.strokeDashoffset = calm ? 0 : L; return { p, L, t }; });
-      const buds = []; const bud = (x, y, big, k) => { s.insertAdjacentHTML("beforeend", `<b class="bud${big ? " big" : ""}" style="left:${x}px;top:${y}px">${A.bud(k)}</b>`); buds.push([y, s.lastElementChild]); };
+      s.insertAdjacentHTML("beforeend", `<div class="thrw" style="width:${W}px;height:${H}px"><svg class="thr" width="${W}" height="${H}" aria-hidden="true">${ds.map((d, k) => `<path d="${d}" stroke="${TC[k]}"/>`).join("")}</svg></div>`); const tw = s.lastElementChild, tsv = tw.firstElementChild;
+      const ps = $$(":scope>.thrw path", s).map((p) => { const L = p.getTotalLength(), n = Math.ceil(H / 24) + 6, t = []; for (let j = 0; j <= n; j++) { const q = p.getPointAtLength(L * j / n); t.push([q.y, L * j / n, q.x]); } return { p, L, t }; }); if (!calm) { tw.style.transform = `translateY(${-H}px)`; tsv.style.transform = `translateY(${H}px)`; }
+      const buds = []; const bud = (x, y, big, k) => { s.insertAdjacentHTML("beforeend", `<b class="bud${big ? " big" : ""}" style="left:${x}px;top:${y}px"><img src="${budImg(k)}" alt=""></b>`); buds.push([y, s.lastElementChild]); };
       if (cross && !last) bud(W / 2, C, 1, 0); if (!last) for (let y = start + 210, j = 0; y < H - 60; y += 260, j++) [0, 1].forEach((k) => bud(X(k ? 1 : -1), y + k * 130, 0, 1 + (j + k) % 2));
-      if (cross) sw ^= 1; return { s, ps, buds, H, last, top: s.offsetTop, f: -1 };
+      if (cross) sw ^= 1; return { s, ps, buds, H, last, tw, tsv, top: s.offsetTop, f: -1 };
     });
   }
   const at = (t, y) => { if (y <= t[0][0]) return [0, t[0][2]]; for (let i = 1; i < t.length; i++) if (t[i][0] >= y) { const [a, b] = [t[i - 1], t[i]], k = (y - a[0]) / (b[0] - a[0] || 1); return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; } const z = t[t.length - 1]; return [z[1], z[2]]; };
-  const stages = $$(".ev .stage"); let tipY = 0, far = 0;
+  // Depth pieces move a little slower than the page. Only those pieces get a new position each frame,
+  // so the browser never has to restyle a whole scene while the guest scrolls.
+  const stages = $$(".ev .stage").map((e) => ({ e, dep: $$(".pc", e).map((p) => [p, parseFloat(p.style.getPropertyValue("--z")) || 0]).filter((q) => q[1]), v: -1 })); let tipY = 0, far = 0;
+  const endG = $("#endGarden"); let gateShut = true;
   function follow(t) {
-    if (calm || !TH.length) return; const vh = innerHeight, sy = scrollY, want = $("#open") ? 0 : sy + vh * .6; tipY += (want - tipY) * .12; if (Math.abs(want - tipY) > vh * 1.500) tipY = want - Math.sign(want - tipY) * vh; far = Math.max(far, tipY);
-    let cur = null; for (const o of TH) { const y = tipY - o.top; if (y >= 0 && y <= o.H) cur = o; const f = Math.min(o.H + 1, Math.max(0, far - o.top)); if (f === o.f) continue; o.f = f; o.ps.forEach((q) => (q.p.style.strokeDashoffset = f > o.H ? 0 : q.L - at(q.t, f)[0])); o.buds.forEach((b) => b[0] < f && b[1].classList.add("on")); if (o.last && f > 40) knot.classList.add("on"); }
-    const eg = $("#endGarden").getBoundingClientRect(), W = main.clientWidth;
+    if (calm || !TH.length) return; const vh = innerHeight, sy = scrollY, want = gateShut ? 0 : sy + vh * .6; tipY += (want - tipY) * .12; if (Math.abs(want - tipY) > vh * 1.500) tipY = want - Math.sign(want - tipY) * vh; far = Math.max(far, tipY);
+    // read every size first, then change things: reading after a change makes the browser redo its work mid-frame
+    const egTop = endG.getBoundingClientRect().top, W = main.clientWidth, sv = stages.map((s) => { if (!s.e.classList.contains("live")) return null; const r = s.e.getBoundingClientRect(); return Math.round(Math.max(0, Math.min(1, (r.bottom - vh) / r.height)) * 200) / 200; });
+    let cur = null; for (const o of TH) { const y = tipY - o.top; if (y >= 0 && y <= o.H) cur = o; const f = Math.round(Math.min(o.H + 1, Math.max(0, far - o.top)) / 3) * 3; if (f === o.f) continue; o.f = f; { const k = Math.min(0, f - o.H); o.tw.style.transform = `translateY(${k}px)`; o.tsv.style.transform = `translateY(${-k}px)`; } o.buds.forEach((b) => b[0] < f && b[1].classList.add("on")); if (o.last && f > 40) knot.classList.add("on"); }
+    stages.forEach((s, i) => { const v = sv[i]; if (v === null || v === s.v) return; s.v = v; s.dep.forEach(([p, z]) => (p.style.translate = `0 ${(v * z).toFixed(1)}px`)); });
+    const eg = { top: egTop };
     flies.forEach((f, i) => { let x, y; const z = i ? 1 : -1;
       if (eg.top < vh * .8) { const a = t * .9 + i * Math.PI; x = W / 2 + Math.cos(a) * 46; y = eg.top + sy + 22 + Math.sin(a * 2) * 14; } else if (cur?.last) { const a = t * .7 + i * Math.PI; x = W / 2 + Math.cos(a) * W * .36; y = Math.min(tipY, cur.top + 90) + Math.sin(a * 2) * 12; }
       else if (cur) { x = at(cur.ps[i].t, tipY - cur.top)[1]; x += Math.sin(t * 1.700 + i * 2) * 5; x = Math.max(17, Math.min(W - 17, x)); y = tipY + Math.sin(t * 2.300 + i * 1.500) * 7; } else return;
       const dx = x - f.x; f.x += dx * .14; f.y = Math.abs(y - f.y) > vh ? y : f.y + (y - f.y) * .16; f.r += (Math.max(-50, Math.min(50, dx * 1.600)) + z * -8 - f.r) * .1; f.b.style.transform = `translate(${f.x.toFixed(1)}px,${f.y.toFixed(1)}px) rotate(${f.r.toFixed(1)}deg)`; });
-    for (const e of stages) if (e.classList.contains("live")) { const r = e.getBoundingClientRect(), v = Math.max(0, Math.min(1, (r.bottom - vh) / r.height)).toFixed(3); if (v !== e._v) { e._v = v; e.style.setProperty("--p", v); } }
   }
   // A little weather for each part of the story
   const AIR = { hero: {}, bless: {}, kankotri: { c: MARI }, mehendi: { c: ["#6f9a4c", "#93b765", "#c98f35"] }, grahshanti: { c: MARI }, sangeet: { k: "dot", c: ["#ffe08a", "#fff6cf"], r: 5, up: 1, g: -.012, v: .8, d: .006, low: 1 }, wedding: { c: [...PET, ...MARI] }, family: {} };
@@ -379,15 +423,19 @@
 
   const ring = $("#ring"); if (!calm) gsap.fromTo(ring, { rotation: -3 }, { rotation: 3, duration: 1.500, repeat: -1, yoyo: true, ease: "sine.inOut" });
   $$(".side-bell").forEach((b, i) => gsap.set(b, { scaleX: i ? -1 : 1 }));
-  function enter() {
+  function enter() { const W0 = innerWidth, H0 = innerHeight;
     ring.disabled = true; S.unlock(); gsap.killTweensOf(ring); S.bell(293.660, .45); S.bell(293.660, .35, .75); S.whoosh(2);
-    if (D.music) { const a = $("#bgm"); a.src = "assets/audio/" + D.music; a.volume = .6; a.play().catch(() => {}); } $("#sound").hidden = false;
-    const fin = () => { $("#open").remove(); document.body.classList.remove("locked"); ScrollTrigger.refresh(); };
+    if (D.music) { const a = $("#bgm"); a.src = "assets/audio/" + D.music; a.volume = .6; a.play().catch(() => {}); } $("#sound").hidden = false; { const tip = $("#songtip"); setTimeout(() => tip.classList.add("on"), 5200); setTimeout(() => tip.classList.remove("on"), 12500); }
+    const fin = () => { gateShut = false; $("#open").remove(); document.body.classList.remove("locked"); ScrollTrigger.refresh(); };
     const start = () => { ht.play(); gardenIn(hero); growPalm(hero.p.palmL, 2.600, .4); growPalm(hero.p.palmR, 2.600, .7); };
     if (calm) { fin(); ht.progress(1); growPalm(hero.p.palmL); growPalm(hero.p.palmR); return; }
     const r = $("#ring img").getBoundingClientRect(); shower(r.left + r.width / 2, r.bottom, 40, { k: "dot", c: ["#f1c766", "#ffe7a8", "#c28148"], v: 7, d: .015 });
     gsap.timeline({ onComplete: fin }).to(ring, { rotation: 22, duration: .28, ease: "power2.out" }).to(ring, { rotation: -18, duration: .42, ease: "sine.inOut" }).to(ring, { rotation: 10, duration: .4, ease: "sine.inOut" })
       .to(".side-bell", { rotation: 14, duration: .25, repeat: 3, yoyo: true, ease: "sine.inOut" }, .2).to([".ring-hint", ".open-top"], { opacity: 0, duration: .5 }, .5).to(ring, { yPercent: -110, duration: .9, ease: "power2.in" }, .95).to(".side-bell", { yPercent: -110, duration: .8, ease: "power2.in" }, 1.050)
+      .add(() => { const g = $(".gdeco")._g; if (!g) return; const tl = gsap.timeline();
+        [[g.pl, -1], [g.pr, 1]].forEach(([p, q]) => tl.to(p, { y: -14, duration: .18, yoyo: true, repeat: 1, ease: "sine.out" }, 0).to(p, { x: q * W0 * .7, y: -H0 * .28, rotation: q * 14, scale: .7, opacity: 0, duration: 1.500, ease: "power2.in" }, .4));
+        [[g.cl, -1], [g.cr, 1]].forEach(([c, q]) => tl.to(c, { scaleX: -1, duration: .35, ease: "power2.inOut" }, .1).to(c, { xPercent: q * 170, duration: 2.400, ease: "sine.in" }, .4).to(c, { yPercent: -3.500, rotation: q * -1.600, duration: .32, repeat: 7, yoyo: true, ease: "sine.inOut" }, .4));
+        tl.to(g.tor, { yPercent: -130, duration: .9, ease: "power2.in" }, 0); }, .55).to(".gdeco", { opacity: 0, duration: .7 }, 2.300)
       .to(".door.l", { rotationY: -104, duration: 2, ease: "power2.inOut" }, 1).to(".door.r", { rotationY: 104, duration: 2, ease: "power2.inOut" }, 1).to("#open .sky", { opacity: 0, duration: 1 }, 1.150).add(start, 1.300)
       .add(() => shower(innerWidth / 2, -10, 50, { v: 4, w: fx.clientWidth, g: .05, d: .003 }), 1.800).to(".gate", { opacity: 0, duration: .5 }, 2.600);
   }

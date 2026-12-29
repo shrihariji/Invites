@@ -19,6 +19,7 @@
   <div id="open">
     <div class="sky"></div>
     <div class="gate" aria-hidden="true"><div class="door l"></div><div class="door r"></div><svg class="gate-line"></svg></div>
+    <div class="gdeco" aria-hidden="true"></div>
     <div class="open-top"><h2 class="script" data-word="invite" aria-label="Wedding Invitation"></h2><p class="for">Dear <b data-guest></b></p></div>
     <button id="ring" aria-label="Ring the bell to open the invitation"><img src="assets/img/bellA.webp" alt=""></button>
     <img class="side-bell sl" src="assets/img/bellB.webp" alt=""><img class="side-bell sr" src="assets/img/bellB.webp" alt="">
@@ -49,9 +50,12 @@
       <ol id="days"></ol>
     </section>
     <div id="events"></div>
-    <section id="family"><div class="panel" id="famIn"></div><div class="stage" id="endGarden"></div></section>
+    <section id="family"><div class="panel" id="famIn"></div><div class="stage" id="endGarden"></div>
+      <div class="madefor"><b>A song with your names</b>We compose the music of your invite for you, and can make a song sung with the bride's and groom's names.</div>
+      <p class="credit"><a id="creditWa" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?phone=919408877393&amp;text=Hi%20Chaitanya%2C%20I%20saw%20a%20digital%20wedding%20invitation%20you%20made%20and%20would%20like%20one%20too.">Made by Chaitanya</a> · <a href="tel:+919408877393">94088 77393</a></p></section>
   </main>
   <canvas id="fx" aria-hidden="true"></canvas>
+  <p id="songtip" aria-live="polite">We can make a song with your names</p>
   <button id="sound" aria-label="Turn sound off" hidden><svg viewBox="3 0 22 24" width="22" height="22"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9z"/><g class="wv" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 9v6"/><path d="M19.500 7v10"/><path d="M23 10v4"/></g></svg></button>
 </div>
 <audio id="bgm" loop preload="none"></audio>
