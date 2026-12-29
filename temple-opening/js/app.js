@@ -1,0 +1,327 @@
+/* Temple-opening invite: cover -> mandir doors -> darshan -> aarti, then the card read page by page. */
+(() => {
+  'use strict';
+  const C = window.CARD, P = window.CARD_PAGES;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const get = (path) => path.split('.').reduce((o, k) => (o ? o[k] : undefined), C);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const body = document.body;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  scrollTo(0, 0);
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  /* ---------------------------------------------------------------- words from the card */
+  $$('[data-t]').forEach((el) => { el.textContent = get(el.dataset.t); });
+  $$('[data-lines]').forEach((el) => { el.innerHTML = get(el.dataset.lines).map(esc).join('<br>'); });
+  const TILE = [['#e3141c', '#fff'], ['#f5b400', '#fff'], ['#2e8b3a', '#fff'], ['#e3127a', '#fff'], ['#8f1a1a', '#ffd400']];
+  $('#tiles').innerHTML = C.amantranTiles.map((t, i) => `<span style="background:${TILE[i][0]}"><b style="color:${TILE[i][1]}">${esc(t)}</b></span>`).join('');
+  $('#letterBody').innerHTML = C.letter.map((p) => `<p>${esc(p)}</p>`).join('');
+
+  const guest = (new URLSearchParams(location.search).get('to') || '').trim().slice(0, 60);
+  if (guest) {
+    const g = $('.guest'); g.textContent = 'પ.ભ.શ્રી ' + guest; g.hidden = false;
+    $('#nameLine').textContent = guest;
+  }
+
+  /* ---------------------------------------------------------------- sound: music bed + temple sounds, unlocked on the first tap */
+  const A = { ctx: null, master: null, music: null, sfx: null, el: null, buf: {}, muted: false, level: 0 };
+  function unlockAudio() {
+    if (A.ctx) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    A.el = new Audio('assets/audio/darshan.mp3');
+    A.el.loop = true; A.el.preload = 'auto'; A.el.setAttribute('playsinline', '');
+    if (!AC) { A.el.volume = .6; A.el.play().catch(() => {}); return; }
+    A.ctx = new AC();
+    A.master = A.ctx.createGain(); A.master.connect(A.ctx.destination);
+    A.music = A.ctx.createGain(); A.music.gain.value = 0.0001; A.music.connect(A.master);
+    A.sfx = A.ctx.createGain(); A.sfx.gain.value = 1; A.sfx.connect(A.master);
+    try { A.ctx.createMediaElementSource(A.el).connect(A.music); } catch (e) { A.el.volume = .6; }
+    A.el.play().catch(() => {});
+    A.ctx.resume && A.ctx.resume();
+    ['aarti-bells', 'ghant', 'shankh', 'paper', 'swish'].forEach((n) =>
+      fetch(`assets/audio/${n}.mp3`).then((r) => r.arrayBuffer())
+        .then((b) => new Promise((ok, no) => A.ctx.decodeAudioData(b, ok, no)))
+        .then((d) => { A.buf[n] = d; }).catch(() => {}));
+    $('#mute').hidden = false;
+  }
+  function musicTo(v, secs) {
+    A.level = v;
+    if (!A.ctx) return;
+    const g = A.music.gain, t = A.ctx.currentTime;
+    g.cancelScheduledValues(t); g.setValueAtTime(Math.max(g.value, 0.0001), t);
+    g.exponentialRampToValueAtTime(Math.max(v, 0.0001), t + secs);
+  }
+  function play(name, vol = 1, delay = 0) {
+    if (!A.ctx || !A.buf[name]) return;
+    const s = A.ctx.createBufferSource(), g = A.ctx.createGain();
+    s.buffer = A.buf[name]; g.gain.value = vol; s.connect(g).connect(A.sfx); s.start(A.ctx.currentTime + delay);
+  }
+  $('#mute').addEventListener('click', (e) => {
+    e.stopPropagation();
+    A.muted = !A.muted;
+    $('#mute').classList.toggle('muted', A.muted);
+    if (A.ctx) A.master.gain.setTargetAtTime(A.muted ? 0 : 1, A.ctx.currentTime, .15);
+    if (A.muted) A.el && A.el.pause(); else A.el && A.el.play().catch(() => {});
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!A.el) return;
+    if (document.hidden) A.el.pause(); else if (!A.muted) A.el.play().catch(() => {});
+  });
+
+  /* ---------------------------------------------------------------- petals (rose, marigold, jasmine) */
+  const cv = $('#petals'), cx = cv.getContext('2d');
+  let petals = [], petalRAF = 0, ambient = true;
+  const PAL = [['#b0001e', '#ff4d64'], ['#e05800', '#ffae2b'], ['#d97000', '#ffc94d'], ['#f4efe2', '#ffffff'], ['#8c0018', '#e2244a']];
+  function sizeCanvas() { const d = Math.min(devicePixelRatio || 1, 2); cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+  function spawn(n, fromTop = true) {
+    const w = cv.clientWidth, h = cv.clientHeight;
+    for (let i = 0; i < n; i++) {
+      const c = PAL[(Math.random() * PAL.length) | 0];
+      petals.push({ x: Math.random() * w, y: fromTop ? -20 - Math.random() * h * .5 : Math.random() * h,
+        vx: (Math.random() - .5) * .6, vy: .6 + Math.random() * 1.1, r: Math.random() * 6.28, vr: (Math.random() - .5) * .06,
+        f: Math.random() * 6.28, vf: .04 + Math.random() * .06, s: 6 + Math.random() * 8, c, sw: Math.random() * 6.28 });
+    }
+    if (!petalRAF) petalRAF = requestAnimationFrame(tick);
+  }
+  function drawPetal(p) {
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.scale(1, Math.max(.15, Math.abs(Math.cos(p.f))));
+    const g = cx.createLinearGradient(-p.s, -p.s, p.s, p.s); g.addColorStop(0, p.c[0]); g.addColorStop(1, p.c[1]);
+    cx.fillStyle = g; cx.beginPath(); cx.moveTo(0, -p.s);
+    cx.bezierCurveTo(p.s * .9, -p.s * .7, p.s * .8, p.s * .6, 0, p.s);
+    cx.bezierCurveTo(-p.s * .8, p.s * .6, -p.s * .9, -p.s * .7, 0, -p.s); cx.fill();
+    cx.globalAlpha = .25; cx.strokeStyle = '#fff'; cx.lineWidth = .6; cx.beginPath(); cx.moveTo(0, -p.s * .7); cx.lineTo(0, p.s * .7); cx.stroke();
+    cx.restore();
+  }
+  function tick() {
+    const w = cv.clientWidth, h = cv.clientHeight;
+    cx.clearRect(0, 0, w, h);
+    petals = petals.filter((p) => p.y < h + 30);
+    for (const p of petals) {
+      p.sw += .02; p.x += p.vx + Math.sin(p.sw) * .5; p.y += p.vy; p.r += p.vr; p.f += p.vf; drawPetal(p);
+    }
+    if (ambient && petals.length < 7 && Math.random() < .02) spawn(1);
+    petalRAF = petals.length || ambient ? requestAnimationFrame(tick) : 0;
+  }
+  sizeCanvas(); addEventListener('resize', sizeCanvas);
+  spawn(4, false);
+
+  /* ---------------------------------------------------------------- the opening */
+  const hint = $('#hint'), htext = $('.htext', hint);
+  const say = async (t) => { hint.classList.add('off'); await wait(350); htext.textContent = t; hint.classList.remove('off'); };
+  let step = 0, busy = false;
+  say('પત્રિકા ખોલવા સ્પર્શ કરો');
+
+  async function openCover() {
+    unlockAudio(); musicTo(.55, 2.5); play('paper', .9);
+    const cover = $('#cover');
+    cover.classList.add('press'); await wait(170);
+    cover.classList.remove('press'); cover.classList.add('lift'); play('swish', .5, .15);
+    hint.classList.add('off');
+    await wait(1300); cover.hidden = true;
+    body.classList.add('closed-ready');
+    musicTo(.1, 2.2);                                   // the hush before the doors open
+    say('દર્શન માટે દ્વાર ખોલો');
+  }
+  async function openDoors() {
+    hint.classList.add('off'); body.classList.remove('closed-ready');
+    play('shankh', .85); play('ghant', .8, .9);
+    body.classList.add('open');
+    await wait(900); body.classList.add('darshan');
+    spawn(46); setTimeout(() => spawn(30), 900);
+    await wait(700); musicTo(.6, 3.5);
+    await wait(2600);
+    body.classList.add('aarti-ready');
+    say('આરતી ઉતારવા થાળી સ્પર્શ કરો');
+  }
+  async function doAarti() {
+    hint.classList.add('off'); body.classList.remove('aarti-ready');
+    const th = $('#thali'), sp = $('#spread');
+    th.style.opacity = 1; th.style.transition = 'none';
+    play('aarti-bells', .9); body.classList.add('lit');
+    const W = sp.offsetWidth, H = sp.offsetHeight, rest = H + th.offsetHeight * .58;
+    const rx = W * .47, ry = rest - H * .5, T = 6400, t0 = performance.now();
+    await new Promise((done) => {
+      const f = (now) => {
+        const k = Math.min(1, (now - t0) / T), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        const a = Math.PI / 2 + e * Math.PI * 6;                // three rounds, clockwise
+        const x = rx * Math.cos(a), y = H * .5 - rest + ry * Math.sin(a);
+        th.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(8% + ${y.toFixed(1)}px)) rotate(${(Math.sin(a * 2) * 6).toFixed(1)}deg)`;
+        if (Math.random() < .12) spawn(1);
+        k < 1 ? requestAnimationFrame(f) : done();
+      };
+      requestAnimationFrame(f);
+    });
+    spawn(36);
+    th.style.transition = 'transform .9s var(--out), opacity .9s'; th.style.transform = 'translate(-50%,8%)';
+    await wait(900);
+    unlockScroll();
+  }
+  function unlockScroll() {
+    body.classList.remove('locked');
+    step = 9;
+    const pill = $('#pill'); pill.hidden = false;
+    const st = $('#stage');                              // one small upward peek: there is more below
+    st.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-26px)' }, { transform: 'translateY(0)' }],
+      { duration: 1100, easing: 'cubic-bezier(.65,0,.35,1)', delay: 500 });
+    const off = () => { if (scrollY > 40) { pill.classList.add('off'); removeEventListener('scroll', off); } };
+    addEventListener('scroll', off, { passive: true });
+    setTimeout(() => { ambient = false; }, 15000);
+  }
+  $('#stage').addEventListener('click', async () => {
+    if (busy || step > 2) return;
+    busy = true;
+    try {
+      if (step === 0) await openCover();
+      else if (step === 1) await openDoors();
+      else if (step === 2) await doAarti();
+      step++;
+    } finally { busy = false; }
+  });
+
+  /* ---------------------------------------------------------------- reveal on scroll */
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.reveal').forEach((el) => io.observe(el));
+
+  /* ---------------------------------------------------------------- the letter */
+  const env = $('#envelope');
+  const openLetter = () => { if (env.classList.contains('opened')) return; env.classList.add('opened'); play('paper', .9); };
+  env.addEventListener('click', openLetter);
+  env.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLetter(); } });
+
+  /* ---------------------------------------------------------------- programme, one day per page */
+  const days = P.filter((p) => p.page === 10 || p.page === 11).flatMap((p) => p.sections).filter((s) => s.t && s.t.startsWith('તા :'));
+  const line = (s) => {
+    let i = s.indexOf(' - '); i = i < 0 ? -1 : s.indexOf(' - ', i + 3);
+    const sub = /^\s*\(/.test(s);
+    return `<li class="${sub ? 'sub' : ''}">${i > 0 ? `<span class="t">${esc(s.slice(0, i))}</span>${esc(s.slice(i))}` : esc(s)}</li>`;
+  };
+  const dayHTML = (d) => `<div class="dhead">${esc(d.t)}</div><ul>${[...(d.C || []), ...(d.L || []), ...(d.R || [])].map(line).join('')}</ul>`;
+  const chips = $('#chips'), dbook = $('#daybook');
+  chips.innerHTML = days.map((d, i) => {
+    const m = d.t.match(/તા : ([^-]+)-[^,]+, ([^\s-]+)/);
+    return `<button class="chip" role="tab" data-i="${i}">${esc(m ? m[1] : i + 1)}<small>${esc(m ? m[2] : '')}</small></button>`;
+  }).join('');
+  let day = -1;
+  function showDay(i, dir = 1) {
+    if (i === day || i < 0 || i >= days.length) return;
+    const old = $('.dpage', dbook);
+    const pg = document.createElement('div'); pg.className = 'dpage'; pg.innerHTML = dayHTML(days[i]);
+    if (old) {
+      dbook.style.minHeight = Math.max(old.offsetHeight, 200) + 'px';
+      old.classList.add('turn-out'); if (dir < 0) old.classList.add('back');
+      old.addEventListener('animationend', () => old.remove(), { once: true });
+      pg.classList.add('turn-in'); play('paper', .55);
+    }
+    dbook.prepend(pg);
+    requestAnimationFrame(() => { dbook.style.minHeight = pg.offsetHeight + 'px'; });
+    day = i;
+    $$('.chip', chips).forEach((c, k) => { c.classList.toggle('on', k === i); c.setAttribute('aria-selected', k === i); });
+    const on = $$('.chip', chips)[i]; on && chips.scrollTo({ left: on.offsetLeft - chips.clientWidth / 2 + on.offsetWidth / 2, behavior: 'smooth' });
+  }
+  chips.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) { const i = +b.dataset.i; showDay(i, i > day ? 1 : -1); } });
+  function swipe(el, onLeft, onRight) {
+    let x0 = 0, y0 = 0, t0 = 0;
+    el.addEventListener('touchstart', (e) => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); }, { passive: true });
+    el.addEventListener('touchend', (e) => {
+      const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4 && Date.now() - t0 < 900) (dx < 0 ? onLeft : onRight)();
+    }, { passive: true });
+  }
+  swipe(dbook, () => showDay(day + 1, 1), () => showDay(day - 1, -1));
+  showDay(0);
+  $('#nights').innerHTML = C.nights.map((n) => `<div class="night"><span class="nd">${esc(n.date)}</span>${n.lines.map((l) => `<p>${l.startsWith('<b>') ? l : esc(l)}</p>`).join('')}</div>`).join('');
+
+  /* ---------------------------------------------------------------- the booklet: card pages 5-9 and the yajman list, paged to the screen */
+  const book = $('#book'), stage = $('#bookStage'), meas = $('#measure');
+  let pages = [], cur = 0;
+  function blockParts(s) {
+    if (s.box) return { box: true, head: '', items: [s.box.map(esc).join('<br>')] };
+    const items = [...(s.L || []), ...(s.R || [])].map((x) => esc(x).replace(' | ', '<br><span class="t">') + (x.includes(' | ') ? '</span>' : ''));
+    const flow = (s.C || []).map((x) => esc(x).replace(' / ', '<br>'));
+    return { head: `<h4>${esc(s.t)}</h4>${s.d ? `<div class="bd">${esc(s.d)}</div>` : ''}`, items, flow };
+  }
+  function paginate() {
+    const H = stage.clientHeight, Wd = stage.clientWidth;
+    meas.style.width = Wd + 'px';
+    pages = [];
+    const groups = [];
+    P.forEach((p) => {
+      if (p.page === 10) return;
+      p.sections.forEach((s) => {
+        if (p.page === 11 && !(s.t || '').startsWith('ઉત્સવના')) return;
+        groups.push({ pg: p.page, s });
+      });
+    });
+    let page = null, pgNo = null;
+    const newPage = (pg) => {
+      if (page) { page.insertAdjacentHTML('beforeend', '<div class="pband b"></div>'); pages.push(page.outerHTML); }
+      meas.innerHTML = ''; meas.dataset.pg = pg; meas.className = 'page measure';
+      meas.innerHTML = '<div class="pband"></div>'; page = meas; pgNo = pg;
+    };
+    const fits = () => meas.scrollHeight + 30 <= H;
+    for (const { pg, s } of groups) {
+      if (!page || pg !== pgNo) newPage(pg);
+      const bp = blockParts(s);
+      const blk = document.createElement('div'); blk.className = 'blk' + (bp.box ? ' box' : '');
+      if (bp.box) { blk.innerHTML = bp.items[0]; page.appendChild(blk); if (!fits()) { blk.remove(); newPage(pg); page.appendChild(blk); } continue; }
+      blk.innerHTML = bp.head; page.appendChild(blk);
+      if (bp.flow && bp.flow.length) {
+        bp.flow.forEach((f, k) => blk.insertAdjacentHTML('beforeend', k === 0 && bp.flow.length > 1 ? `<div class="sub">${f}</div>` : `<div class="flow">${f}</div>`));
+        if (!fits()) { blk.remove(); newPage(pg); page.appendChild(blk); }
+        continue;
+      }
+      let ul = document.createElement('ul'); blk.appendChild(ul);
+      if (!fits()) { blk.remove(); newPage(pg); page.appendChild(blk); }
+      for (const it of bp.items) {
+        const li = document.createElement('li'); li.innerHTML = it; ul.appendChild(li);
+        if (!fits()) {
+          li.remove();
+          if (!ul.children.length) blk.remove();
+          newPage(pg);
+          const b2 = document.createElement('div'); b2.className = 'blk'; b2.innerHTML = bp.head; page.appendChild(b2);
+          ul = document.createElement('ul'); b2.appendChild(ul); ul.appendChild(li);
+        }
+      }
+    }
+    newPage(0);
+    meas.innerHTML = '';
+  }
+  function showPage(i, dir = 1) {
+    if (i < 0 || i >= pages.length) return;
+    const old = $('.page', stage);
+    const tmp = document.createElement('div'); tmp.innerHTML = pages[i];
+    const pg = tmp.firstElementChild; pg.className = 'page'; pg.removeAttribute('aria-hidden'); pg.removeAttribute('id');
+    stage.prepend(pg);
+    if (old) {
+      old.classList.add('turn-out'); if (dir < 0) old.classList.add('back');
+      old.addEventListener('animationend', () => old.remove(), { once: true }); play('paper', .55);
+    }
+    cur = i;
+    $('#bookNo').textContent = `પાનું ${toGu(i + 1)} / ${toGu(pages.length)}`;
+    $('#prevPg').disabled = i === 0; $('#nextPg').disabled = i === pages.length - 1;
+    $('#bookDots').innerHTML = pages.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('');
+  }
+  const toGu = (n) => String(n).replace(/\d/g, (d) => '૦૧૨૩૪૫૬૭૮૯'[d]);
+  async function openBook() {
+    book.hidden = false; body.style.overflow = 'hidden'; play('paper', .8);
+    await (document.fonts ? document.fonts.ready : Promise.resolve());
+    stage.innerHTML = ''; paginate(); showPage(0);
+  }
+  $('#openBook').addEventListener('click', openBook); $('#openBook2').addEventListener('click', openBook);
+  $('#closeBook').addEventListener('click', () => { book.hidden = true; body.style.overflow = ''; });
+  $('#prevPg').addEventListener('click', () => showPage(cur - 1, -1));
+  $('#nextPg').addEventListener('click', () => showPage(cur + 1, 1));
+  swipe(stage, () => showPage(cur + 1, 1), () => showPage(cur - 1, -1));
+  addEventListener('keydown', (e) => {
+    if (book.hidden) return;
+    if (e.key === 'ArrowRight') showPage(cur + 1, 1); else if (e.key === 'ArrowLeft') showPage(cur - 1, -1); else if (e.key === 'Escape') $('#closeBook').click();
+  });
+  let rz; addEventListener('resize', () => { if (book.hidden) return; clearTimeout(rz); rz = setTimeout(() => { const c = cur; stage.innerHTML = ''; paginate(); showPage(Math.min(c, pages.length - 1)); }, 250); });
+
+  /* ---------------------------------------------------------------- pictures, venue, contacts */
+  $('#strip').innerHTML = Array.from({ length: 20 }, (_, i) => `<img src="assets/img/g${String(i + 1).padStart(2, '0')}.webp" alt="" loading="lazy">`).join('');
+  $('#mapBtn').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.mapQuery);
+  $('#ytBtn').href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(C.liveChannel);
+  $('#sampark').innerHTML = C.sampark.map(([n, gu, tel]) => `<li><span>${esc(n)}</span><a href="tel:+91${tel}">${esc(gu)}</a></li>`).join('');
+})();
