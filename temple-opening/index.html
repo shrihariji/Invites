@@ -3,48 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2a0508">
+<meta name="theme-color" content="#2a0610">
 <title>આત્મીય આમંત્રણ · શ્રી મૂર્તિ પ્રાણપ્રતિષ્ઠા મહોત્સવ એવમ્ સંતનિવાસ ઉદ્‌ઘાટન</title>
 <meta name="description" content="શ્રી સ્વામિનારાયણ ગુરુકુળ આણંદ · ૧૮ થી ૨૩ ફેબ્રુઆરી, ૨૦૨૬">
+<meta property="og:type" content="website">
 <meta property="og:title" content="આત્મીય આમંત્રણ · શ્રી સ્વામિનારાયણ ગુરુકુળ આણંદ">
 <meta property="og:description" content="શ્રી મૂર્તિ પ્રાણપ્રતિષ્ઠા મહોત્સવ એવમ્ સંતનિવાસ ઉદ્‌ઘાટન · ૧૮ થી ૨૩ ફેબ્રુઆરી, ૨૦૨૬">
-<meta property="og:image" content="assets/img/cover.webp">
+<meta property="og:image" content="https://shrihariji.github.io/Invites/temple-opening/assets/img/cover.webp">
+<link rel="preload" href="assets/img/bg-sanctum.jpg" as="image">
 <link rel="preload" href="assets/img/cover.webp" as="image">
 <link rel="preload" href="assets/img/flap-acharya-v2.webp" as="image">
 <link rel="preload" href="assets/img/flap-swami-v2.webp" as="image">
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/style.css?v=21">
 </head>
 <body class="locked">
 
-<!-- ============ 1. The patrika on the silk: cover -> doors -> darshan -> aarti -> pushp vrushti ============ -->
+<!-- ============ 1. Ceremonial Stage: cover -> doors -> darshan -> interactive aarti -> pushp vrushti ============ -->
 <section id="stage" aria-label="પત્રિકા">
-  <div class="silk"></div>
+  <div class="silk" aria-hidden="true"></div>
   <div class="toran" aria-hidden="true"></div>
   <canvas id="petals" aria-hidden="true"></canvas>
   <div class="glowfloor" aria-hidden="true"></div>
 
+  <!-- Subtle skip control for returning guests -->
+  <button class="stage-skip" id="stageSkip" type="button" aria-label="સીધું આમંત્રણ વાંચો">
+    <span>આમંત્રણ વાંચો</span>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
   <header class="hello">
-    <p class="jayati" data-t="jayati"></p>
+    <p class="jayati" data-t="jayati">॥ શ્રીહરિર્જયતિ ॥</p>
     <p class="jsn">જય શ્રી સ્વામિનારાયણ</p>
     <p class="guest" hidden></p>
   </header>
 
-  <div class="table">
+  <div class="table" id="stageTable">
     <div class="spread" id="spread">
       <div class="rays" aria-hidden="true"></div>
+      <div class="aarti-light" id="aartiLight" aria-hidden="true"></div>
       <div class="panels">
         <figure class="murti m1"><img src="assets/img/murti-ghanshyam-v2.webp" alt="શ્રી ઘનશ્યામ મહારાજ"></figure>
         <figure class="murti m2"><img src="assets/img/murti-dhyan-v2.webp" alt="શ્રી ઘનશ્યામ મહારાજ - ધ્યાનની મૂર્તિ"></figure>
         <div class="door dl" aria-hidden="true"><div class="face front"><img src="assets/img/flap-acharya-v2.webp" alt=""></div><div class="face back"></div></div>
         <div class="door dr" aria-hidden="true"><div class="face front"><img src="assets/img/flap-swami-v2.webp" alt=""></div><div class="face back"></div></div>
-        <div class="shade" aria-hidden="true"></div>
       </div>
-      <div class="aarti" id="aarti" aria-hidden="true">
-        <img class="dish" src="assets/img/aarti-dish.webp" alt="">
-        <span class="flame"></span>
-        <span class="halo"></span>
+      <div class="aarti" id="aarti" role="button" tabindex="0" aria-label="આરતી ઉતારવા થાળી સ્પર્શ કરો અથવા ગોળ ફેરવો">
+        <img class="dish" src="assets/img/aarti-dish.webp" alt="" draggable="false">
+        <span class="flame" aria-hidden="true"></span>
+        <span class="halo" aria-hidden="true"></span>
       </div>
-      <div class="thali" id="thali" aria-hidden="true">
+      <div class="thali" id="thali" role="button" tabindex="0" aria-label="ભગવાન પર પુષ્પવૃષ્ટિ કરવા થાળી સ્પર્શ કરો">
         <div class="plate"></div>
         <div class="heap">
           <span class="gd g1"></span><span class="gd g2"></span><span class="gd g3"></span><span class="gd g4"></span>
@@ -53,24 +61,51 @@
         </div>
       </div>
     </div>
-    <button class="cover" id="cover" aria-label="પત્રિકા ખોલો">
+    <button class="cover" id="cover" type="button" aria-label="પત્રિકા ખોલો">
       <img src="assets/img/cover.webp" alt="શ્રી સ્વામિનારાયણ ગુરુકુળ આણંદ · આત્મીય આમંત્રણ">
       <span class="foil" aria-hidden="true"></span>
     </button>
   </div>
 
-  <img class="diya-side l" src="assets/img/diya.webp" alt="" aria-hidden="true">
-  <img class="diya-side r" src="assets/img/diya.webp" alt="" aria-hidden="true">
-
-  <div class="hint" id="hint" aria-live="polite">
-    <span class="hand" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M19 22V9.5a3 3 0 0 1 6 0V21l9.3 1.6c2.4.4 4 2.6 3.7 5l-1.4 9.2A7 7 0 0 1 29.7 43h-6.4a7 7 0 0 1-5.6-2.8L11 31.5a2.8 2.8 0 0 1 4.1-3.8L19 31z" fill="#fff8e7" stroke="#6b3a12" stroke-width="2" stroke-linejoin="round"/></svg><i class="ring"></i></span>
-    <span class="htext"></span>
+  <!-- Living corner diyas with animated warm halos -->
+  <div class="diya-wrap l" aria-hidden="true">
+    <span class="diya-glow"></span>
+    <span class="diya-tip"></span>
+    <img class="diya-side" src="assets/img/diya.webp" alt="">
   </div>
+  <div class="diya-wrap r" aria-hidden="true">
+    <span class="diya-glow"></span>
+    <span class="diya-tip"></span>
+    <img class="diya-side" src="assets/img/diya.webp" alt="">
+  </div>
+
+  <!-- Replay ritual buttons once darshan is unlocked -->
+  <div class="stage-actions" id="stageActions" hidden>
+    <button type="button" class="mini-ritual" id="replayAarti">🪔 ફરી આરતી</button>
+    <button type="button" class="mini-ritual" id="replayFlowers">🌸 પુષ્પવૃષ્ટિ</button>
+  </div>
+
+  <!-- Accessible ceremonial action prompt -->
+  <button class="hint" id="hint" type="button" aria-live="polite">
+    <span class="hand" aria-hidden="true">
+      <svg viewBox="0 0 48 48"><path d="M19 22V9.5a3 3 0 0 1 6 0V21l9.3 1.6c2.4.4 4 2.6 3.7 5l-1.4 9.2A7 7 0 0 1 29.7 43h-6.4a7 7 0 0 1-5.6-2.8L11 31.5a2.8 2.8 0 0 1 4.1-3.8L19 31z" fill="#fff8e7" stroke="#6b3a12" stroke-width="2" stroke-linejoin="round"/></svg>
+      <i class="ring"></i>
+    </span>
+    <span class="htext">પત્રિકા ખોલવા સ્પર્શ કરો</span>
+  </button>
+
+  <!-- 4-step ceremonial progress dots -->
+  <ol class="ritual-steps" id="ritualSteps" aria-label="દર્શન ક્રમ">
+    <li class="active" data-s="0"><span>પત્રિકા</span></li>
+    <li data-s="1"><span>દર્શન</span></li>
+    <li data-s="2"><span>આરતી</span></li>
+    <li data-s="3"><span>પુષ્પવૃષ્ટિ</span></li>
+  </ol>
 </section>
 
 <main id="journey">
 
-  <!-- ============ 2. Page 1 of the card, readable ============ -->
+  <!-- ============ 2. Page 1 of the card ============ -->
   <section class="sec title-page" id="title">
     <div class="scallop top" aria-hidden="true"></div>
     <p class="jayati small" data-t="jayati"></p>
@@ -79,26 +114,50 @@
       <div class="tiles" id="tiles"></div>
     </div>
     <h1 class="gurukul reveal" data-t="gurukul"></h1>
+    <div class="orn-rule reveal" aria-hidden="true"><span></span><i>✦</i><span></span></div>
     <h2 class="parayan reveal" data-t="parayan"></h2>
+
     <div class="dates reveal">
-      <div class="badge"><b data-t="prarambh.label"></b><span data-t="prarambh.date"></span><span data-t="prarambh.tithi"></span></div>
-      <div class="badge"><b data-t="purnahuti.label"></b><span data-t="purnahuti.date"></span><span data-t="purnahuti.tithi"></span></div>
+      <div class="badge"><b data-t="prarambh.label"></b><span class="d-main" data-t="prarambh.date"></span><span class="d-tithi" data-t="prarambh.tithi"></span></div>
+      <div class="badge"><b data-t="purnahuti.label"></b><span class="d-main" data-t="purnahuti.date"></span><span class="d-tithi" data-t="purnahuti.tithi"></span></div>
     </div>
-    <figure class="logo-art reveal"><img src="assets/img/logo-art.webp" alt="શ્રી મૂર્તિ પ્રાણપ્રતિષ્ઠા મહોત્સવ એવમ્ સંતનિવાસ ઉદ્‌ઘાટન · ૧૮ થી ૨૩ ફેબ્રુઆરી, ૨૦૨૬" loading="lazy"></figure>
+
+    <div class="cal-wrap reveal">
+      <button type="button" class="cal-btn" id="calBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zm12 8H5v10h14V10zm-7 2h5v5h-5v-5z" fill="currentColor"/></svg>
+        <span>કેલેન્ડરમાં ઉમેરો · Save Date</span>
+      </button>
+    </div>
+
+    <figure class="logo-art reveal">
+      <div class="logo-halo" aria-hidden="true"></div>
+      <img src="assets/img/logo-art.webp" alt="શ્રી મૂર્તિ પ્રાણપ્રતિષ્ઠા મહોત્સવ એવમ્ સંતનિવાસ ઉદ્‌ઘાટન · ૧૮ થી ૨૩ ફેબ્રુઆરી, ૨૦૨૬" loading="lazy">
+    </figure>
+
     <div class="gurus">
-      <figure class="guru reveal"><div class="ring"><img src="assets/img/guru-acharya.webp" alt="" loading="lazy"></div><b data-t="ashirvad.label"></b><figcaption data-lines="ashirvad.lines"></figcaption></figure>
-      <figure class="guru reveal"><div class="ring"><img src="assets/img/guru-swami.webp" alt="" loading="lazy"></div><b data-t="prerna.label"></b><figcaption data-lines="prerna.lines"></figcaption></figure>
+      <figure class="guru reveal">
+        <div class="ring"><img src="assets/img/guru-acharya.webp" alt="પ.પૂ.ધ.ધુ.૧૦૦૮ આચાર્ય શ્રી રાકેશપ્રસાદજી મહારાજ" loading="lazy"></div>
+        <b data-t="ashirvad.label"></b>
+        <figcaption data-lines="ashirvad.lines"></figcaption>
+      </figure>
+      <figure class="guru reveal">
+        <div class="ring"><img src="assets/img/guru-swami.webp" alt="પ.પૂ.સ.ગુ.ધ્યાનીસ્વામી શ્રી હરિસ્વરૂપદાસજી" loading="lazy"></div>
+        <b data-t="prerna.label"></b>
+        <figcaption data-lines="prerna.lines"></figcaption>
+      </figure>
     </div>
   </section>
 
-  <!-- ============ 3. The letter (page 4) ============ -->
+  <!-- ============ 3. The letter scroll (page 4) ============ -->
   <section class="sec letter-sec" id="letter">
-    <div class="envelope scroll reveal" id="envelope" role="button" tabindex="0" aria-label="આમંત્રણ પત્ર ખોલો">
+    <div class="sec-kicker reveal"><span>આમંત્રણ પત્ર</span></div>
+    <div class="envelope scroll reveal" id="envelope" role="button" tabindex="0" aria-label="આમંત્રણ પત્ર ખોલો" aria-expanded="false">
       <div class="rod top" aria-hidden="true"></div>
       <div class="paper" id="paper">
         <div class="band"></div>
         <p class="jayati small" data-t="jayati"></p>
         <p class="shlok" lang="sa" data-lines="shlok"></p>
+        <div class="paper-rule" aria-hidden="true"></div>
         <p class="salute"><span data-t="salutation"></span><span class="dots" id="nameLine"></span></p>
         <div class="body" id="letterBody"></div>
         <p class="li" data-t="li"></p>
@@ -109,92 +168,201 @@
       <div class="tie" aria-hidden="true"><span class="seal"><img src="assets/img/sga-logo-hd.webp" alt=""></span></div>
       <span class="tapme"><i></i>પત્ર ખોલવા સ્પર્શ કરો</span>
     </div>
-    <p class="gate-note">આગળનું આમંત્રણ પત્ર ખોલ્યા પછી જ દેખાશે</p>
+    <div class="gate-bar">
+      <p class="gate-note">આગળનું આમંત્રણ પત્ર ખોલ્યા પછી જ દેખાશે</p>
+    </div>
   </section>
 
   <!-- ============ 4. Sant Nivas ============ -->
   <section class="sec santnivas-sec" id="santnivas">
-    <div class="sky" aria-hidden="true"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i></div>
+    <div class="sky" aria-hidden="true">
+      <div class="sunbeam"></div>
+      <i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i>
+    </div>
+    <p class="sn-kicker reveal">શ્રી સ્વામિનારાયણ ગુરુકુળ આણંદનું પ્રથમ સોપાન</p>
     <figure class="building reveal"><img src="assets/img/santnivas.webp" alt="શ્રી સ્વામિનારાયણ ગુરુકુળ, આણંદ · સંત નિવાસ" loading="lazy"></figure>
-    <h2 class="cap reveal">સંતનિવાસ ઉદ્‌ઘાટન</h2>
+    <div class="sn-plaque reveal">
+      <h2 class="cap">સંતનિવાસ ઉદ્‌ઘાટન</h2>
+      <p class="sn-date">તા. ૧૯-૦૨-૨૦૨૬, ગુરુવાર · રાત્રે ૮-૦૦ થી ૮-૩૦ કલાક</p>
+    </div>
   </section>
 
   <!-- ============ 5. Programme (pages 10-11) + night programme (page 2) ============ -->
   <section class="sec programme" id="programme">
+    <p class="prog-sub reveal">૧૮ થી ૨૩ ફેબ્રુઆરી, ૨૦૨૬</p>
     <h2 class="script reveal" data-t="programmeTitle"></h2>
-    <div class="chips" id="chips" role="tablist"></div>
+    <div class="chips" id="chips" role="tablist" aria-label="મહોત્સવના દિવસો"></div>
     <div class="daybook" id="daybook" aria-live="polite"></div>
-    <p class="turnhint"><span>‹</span> પાનું ફેરવવા આંગળી સરકાવો <span>›</span></p>
+    <div class="day-controls">
+      <button type="button" class="day-arrow" id="prevDay" aria-label="અગાઉનો દિવસ">‹ અગાઉનો દિવસ</button>
+      <span class="turnhint" id="dayCounter">૧ / ૬</span>
+      <button type="button" class="day-arrow" id="nextDay" aria-label="આગળનો દિવસ">આગળનો દિવસ ›</button>
+    </div>
 
     <div class="nights reveal">
+      <div class="stars" aria-hidden="true"></div>
       <h3 class="ribbon red" data-t="nightsTitle"></h3>
-      <div id="nights"></div>
+      <div class="nights-grid" id="nights"></div>
     </div>
   </section>
 
   <!-- ============ 6. Booklet (pages 5-9, 11) ============ -->
   <section class="sec booklet-sec" id="booklet">
-    <button class="booklet reveal" id="openBook" aria-label="પત્રિકાનાં પાનાં ખોલો">
+    <div class="sec-kicker reveal"><span>સંપૂર્ણ પત્રિકા</span></div>
+    <button class="booklet reveal" id="openBook" type="button" aria-label="પત્રિકાનાં પાનાં ખોલો">
       <span class="bk-pages" aria-hidden="true"></span>
       <span class="bk-cover"><img src="assets/img/cover.webp" alt="" loading="lazy"></span>
     </button>
-    <p class="bk-text reveal">પૂજ્ય સંતો, મહાનુભાવો અને યજમાનશ્રી<br><button class="bk-go" id="openBook2">પત્રિકાનાં પાનાં ફેરવો</button></p>
+    <p class="bk-text reveal">પૂજ્ય સંતો, મહાનુભાવો અને યજમાનશ્રી</p>
+    <p class="bk-sub reveal">પત્રિકાનાં તમામ પાનાં ફેરવો અથવા નામ / ગામ શોધો</p>
+    <div class="bk-cta reveal">
+      <button class="bk-go" id="openBook2" type="button">📖 પત્રિકાનાં પાનાં ફેરવો</button>
+    </div>
   </section>
 
   <!-- ============ 7. Utsav pictures (page 3 centre) ============ -->
   <section class="sec gallery-sec" id="gallery">
-    <div class="strip" id="strip"></div>
-    <p class="strip-hint">‹ વધુ ફોટા માટે બાજુમાં સરકાવો ›</p>
+    <div class="sec-kicker reveal"><span>મહોત્સવની ઝાંખી</span></div>
+    <div class="strip-wrap">
+      <button type="button" class="strip-nav prev" id="stripPrev" aria-label="પાછળનો ફોટો">‹</button>
+      <div class="strip" id="strip"></div>
+      <button type="button" class="strip-nav next" id="stripNext" aria-label="આગળનો ફોટો">›</button>
+    </div>
+    <div class="strip-meta">
+      <span class="strip-hint">‹ સરકાવો અથવા મોટું જોવા ફોટા પર સ્પર્શ કરો ›</span>
+      <span class="strip-count" id="stripCount">૧ / ૨૦</span>
+    </div>
   </section>
 
   <!-- ============ 8. Venue, live, contacts (bottom panels of pages 2-3) ============ -->
   <section class="sec venue" id="venue">
     <img class="sga reveal" src="assets/img/sga-logo-hd.webp" alt="SGA" loading="lazy">
+
     <div class="vbox reveal">
       <h3 class="gold" data-t="sthalLabel"></h3>
       <p class="addr" data-lines="sthal"></p>
-      <a class="btn" id="mapBtn" target="_blank" rel="noopener">નકશો ખોલો · Map</a>
+      <div class="vbox-actions">
+        <a class="btn primary" id="mapBtn" target="_blank" rel="noopener">📍 નકશો ખોલો · Map</a>
+        <button type="button" class="btn ghost" id="copyAddr">📋 સરનામું કૉપી</button>
+      </div>
     </div>
+
     <div class="vbox reveal">
       <h3 class="ribbon blue" data-t="liveLabel"></h3>
-      <a class="yt" id="ytBtn" target="_blank" rel="noopener"><span class="ytlogo">You<b>Tube</b></span> Channel <strong data-t="liveChannel"></strong></a>
+      <a class="yt" id="ytBtn" target="_blank" rel="noopener">
+        <span class="yt-icon" aria-hidden="true"><svg viewBox="0 0 28 20"><rect width="28" height="20" rx="5" fill="#e62117"/><path d="M11 6l8 4-8 4z" fill="#fff"/></svg></span>
+        <span class="yt-text"><small>YouTube Channel</small><strong data-t="liveChannel"></strong></span>
+      </a>
     </div>
+
     <div class="vbox reveal">
       <h3 class="ribbon blue" data-t="samparkLabel"></h3>
       <ul class="sampark" id="sampark"></ul>
     </div>
+
     <div class="vbox reveal">
       <h3 class="gold" data-t="aayojakLabel"></h3>
-      <p class="addr" data-t="aayojak"></p>
+      <p class="addr aayojak-name" data-t="aayojak"></p>
     </div>
   </section>
 
   <!-- ============ 9. Closing ============ -->
   <section class="sec closing" id="closing">
-    <figure class="close-wrap reveal"><img class="close-murti" src="assets/img/murti-alone-ghanshyam.webp" alt="શ્રી ઘનશ્યામ મહારાજ" loading="lazy"></figure>
+    <canvas id="closingPetals" aria-hidden="true"></canvas>
+    <figure class="close-wrap reveal">
+      <img class="close-murti" src="assets/img/murti-alone-ghanshyam.webp" alt="શ્રી ઘનશ્યામ મહારાજ" loading="lazy">
+    </figure>
     <p class="bhav reveal">ભાવથી જય શ્રી સ્વામિનારાયણ</p>
+    <button type="button" class="offer-btn reveal" id="offerFlowers">🌸 શ્રીહરિ ચરણોમાં પુષ્પ અર્પણ કરો</button>
+
     <div class="demo reveal">
       <p class="tag">નમૂનો · Sample</p>
       <p>આપની છાપેલી પત્રિકા પરથી જ આવું જીવંત આમંત્રણ: આપની ડિઝાઈન, આપના શબ્દો, આપનું સંગીત, મહેમાનનું નામ લિંકમાં.</p>
       <p class="en">Made from your own printed card: your design, your words, your music, each guest's name in the link.</p>
-      <a class="credit" href="https://api.whatsapp.com/send?phone=919408877393" target="_blank" rel="noopener">Made by Chaitanya · HariKrishna AI Studios<br>94088 77393</a>
+
+      <!-- Interactive Guest Name Link Personalizer -->
+      <div class="personalizer">
+        <button type="button" class="pers-toggle" id="persToggle" aria-expanded="false">✨ મહેમાનના નામ સાથે લિંક બનાવો · Personalize Link</button>
+        <div class="pers-body" id="persBody" hidden>
+          <label class="pers-label" for="guestInput">મહેમાનનું નામ લખો (દા.ત. પટેલ પરિવાર / રમેશભાઈ)</label>
+          <div class="pers-row">
+            <input type="text" id="guestInput" maxlength="60" placeholder="નામ લખો...">
+          </div>
+          <p class="pers-preview" id="persPreview">પૂર્વાવલોકન: <strong>પ.ભ.શ્રી ...</strong></p>
+          <div class="pers-btns">
+            <button type="button" class="btn primary sm" id="copyGuestLink">🔗 લિંક કૉપી કરો</button>
+            <a class="btn ghost sm" id="waGuestLink" target="_blank" rel="noopener">💬 WhatsApp શેર</a>
+          </div>
+        </div>
+      </div>
+
+      <a class="credit" href="https://api.whatsapp.com/send?phone=919408877393" target="_blank" rel="noopener">
+        <span>Made by Chaitanya · HariKrishna AI Studios</span>
+        <b>94088 77393</b>
+      </a>
     </div>
   </section>
 </main>
 
-<!-- booklet viewer -->
-<div class="book" id="book" hidden>
-  <div class="book-top"><span id="bookNo"></span><button class="x" id="closeBook" aria-label="બંધ કરો">✕</button></div>
+<!-- ============ Booklet Viewer Modal ============ -->
+<div class="book" id="book" hidden role="dialog" aria-modal="true" aria-label="પત્રિકાનાં પાનાં">
+  <div class="book-top">
+    <span id="bookNo"></span>
+    <button class="x" id="closeBook" type="button" aria-label="બંધ કરો">✕</button>
+  </div>
+  <div class="book-tools">
+    <div class="book-search-wrap">
+      <input type="search" id="bookSearch" placeholder="સંત, મહાનુભાવ કે ગામ શોધો..." aria-label="પત્રિકામાં શોધો">
+      <button type="button" id="bookSearchClear" aria-label="સાફ કરો" hidden>✕</button>
+    </div>
+    <div class="book-jumps" id="bookJumps"></div>
+  </div>
   <div class="book-stage" id="bookStage"></div>
-  <div class="book-nav"><button id="prevPg" aria-label="પાછળ">‹</button><span class="dotsbar" id="bookDots"></span><button id="nextPg" aria-label="આગળ">›</button></div>
+  <div class="book-results" id="bookResults" hidden></div>
+  <div class="book-nav" id="bookNav">
+    <button id="prevPg" type="button" aria-label="પાછળ">‹</button>
+    <span class="dotsbar" id="bookDots"></span>
+    <button id="nextPg" type="button" aria-label="આગળ">›</button>
+  </div>
 </div>
 <div id="measure" class="page measure" aria-hidden="true"></div>
 
-<button class="mute" id="mute" aria-label="સંગીત" hidden><svg viewBox="0 0 24 24"><path class="on" d="M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zm-2.5-8.8v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/><path class="off" d="M4 9v6h4l5 4V5L8 9zm12.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg></button>
-<button class="pill" id="pill" type="button" hidden><span class="swipe" aria-hidden="true">👆</span><span>આમંત્રણ વાંચવા નીચે સરકાવો</span><i></i></button>
+<!-- ============ Gallery Lightbox Modal ============ -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="ફોટો દર્શન">
+  <div class="lb-top">
+    <span id="lbCounter">૧ / ૨૦</span>
+    <button type="button" class="x" id="lbClose" aria-label="બંધ કરો">✕</button>
+  </div>
+  <div class="lb-stage" id="lbStage">
+    <button type="button" class="lb-nav prev" id="lbPrev" aria-label="પાછળ">‹</button>
+    <img id="lbImg" alt="">
+    <button type="button" class="lb-nav next" id="lbNext" aria-label="આગળ">›</button>
+  </div>
+</div>
 
-<script src="js/data.js?v=13"></script>
-<script src="js/card-pages.js?v=13"></script>
-<script src="js/app.js?v=13"></script>
+<!-- ============ Floating Controls & Quick-Nav ============ -->
+<button class="mute" id="mute" type="button" aria-label="સંગીત ચાલુ/બંધ" hidden>
+  <svg viewBox="0 0 24 24"><path class="on" d="M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zm-2.5-8.8v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/><path class="off" d="M4 9v6h4l5 4V5L8 9zm12.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>
+</button>
+
+<button class="pill" id="pill" type="button" hidden>
+  <span class="swipe" aria-hidden="true">👆</span>
+  <span>આમંત્રણ વાંચવા નીચે સરકાવો</span>
+  <i></i>
+</button>
+
+<nav class="quick-nav" id="quickNav" aria-label="વિભાગ પસંદ કરો" hidden>
+  <a href="#stage" data-sec="stage">દર્શન</a>
+  <a href="#letter" data-sec="letter">પત્ર</a>
+  <a href="#programme" data-sec="programme">કાર્યક્રમ</a>
+  <a href="#booklet" data-sec="booklet">પત્રિકા</a>
+  <a href="#venue" data-sec="venue">સ્થળ</a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="js/data.js?v=21"></script>
+<script src="js/card-pages.js?v=21"></script>
+<script src="js/app.js?v=21"></script>
 </body>
 </html>
