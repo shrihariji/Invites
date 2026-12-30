@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Priya and Yash wedding invitation · Royal</title>
+<meta name="claude:search" content="An animated wedding invitation for Priya and Yash. The guest rings a temple bell, the arch doors open, and a painted garden with a peacock, cows and swans builds itself. Five functions follow, each with a small scene to play with, plus timings, venue maps and the family list. A digital kankotri, or e-invite.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4efe6">
+<meta name="description" content="8, 9 and 10 January 2027, Ahmedabad. Tap to open.">
+<meta property="og:title" content="Priya &amp; Yash · Wedding Invitation">
+<meta property="og:description" content="8, 9 and 10 January 2027, Ahmedabad. Tap to open.">
+<meta property="og:image" content="https://shrihariji.github.io/Invites/priya-yash-v2/assets/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="preload" as="font" type="font/woff2" href="assets/cinzel.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="royal.css">
+</head>
+<body class="locked">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="mbP" patternUnits="userSpaceOnUse" width="420" height="420"><image href="assets/img/marble.jpg" width="420" height="420"/></pattern></defs></svg>
+<div id="app">
+  <div id="open">
+    <div class="sky"></div>
+    <div class="gate" aria-hidden="true"><div class="door l"></div><div class="door r"></div><svg class="gate-line"></svg></div>
+    <div class="gdeco" aria-hidden="true"></div>
+    <div class="open-top"><h2 class="script" data-word="invite" aria-label="Wedding Invitation"></h2><p class="for">Dear <b data-guest></b></p></div>
+    <button id="ring" aria-label="Ring the bell to open the invitation"><img src="assets/img/bellA.webp" alt=""></button>
+    <img class="side-bell sl" src="assets/img/bellB.webp" alt=""><img class="side-bell sr" src="assets/img/bellB.webp" alt="">
+    <p class="ring-hint">Ring the bell to enter</p>
+  </div>
+
+  <main>
+    <section id="hero">
+      <div class="bells" aria-hidden="true"><img src="assets/img/bellA.webp" alt=""><img src="assets/img/bellB.webp" alt=""><img src="assets/img/bellB.webp" alt=""><img src="assets/img/bellA.webp" alt=""></div>
+      <div class="panel cover">
+        <div class="mono"></div>
+        <h2 class="script" data-word="invite" aria-label="Wedding Invitation"></h2>
+        <div class="rule"></div>
+        <h1 class="names" aria-label="Priya and Yash"><span data-word="priya"></span><i>&amp;</i><span data-word="yash"></span></h1>
+        <p class="guest"><span data-guest></span></p>
+        <p class="invitee">Invitee:<br><span id="invitees"></span></p>
+        <p class="when" id="when"></p>
+      </div>
+      <div class="stage" id="garden"></div>
+      <div class="swipe" aria-hidden="true"><i></i>Swipe up</div>
+    </section>
+
+    <section id="bless"><div class="panel" id="blessIn"></div></section>
+    <section id="count">
+      <svg class="awn" aria-hidden="true"></svg><div id="toranC" aria-hidden="true"></div>
+      <p class="lead">Until Hast Melap</p>
+      <div class="clock"><div><span class="rg"><svg viewBox="-50 -50 100 100" aria-hidden="true"></svg><b data-c="d">0</b></span>Days</div><div><span class="rg"><svg viewBox="-50 -50 100 100" aria-hidden="true"></svg><b data-c="h">0</b></span>Hours</div><div><span class="rg"><svg viewBox="-50 -50 100 100" aria-hidden="true"></svg><b data-c="m">0</b></span>Minutes</div><div><span class="rg"><svg viewBox="-50 -50 100 100" aria-hidden="true"></svg><b data-c="s">0</b></span>Seconds</div></div>
+      <ol id="days"></ol>
+    </section>
+    <div id="events"></div>
+    <section id="family"><div class="panel" id="famIn"></div><div class="stage" id="endGarden"></div>
+      <div class="madefor"><b>A song with your names</b>We compose the music of your invite for you, and can make a song sung with the bride's and groom's names.</div>
+      <p class="credit"><a id="creditWa" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?phone=919408877393&amp;text=Hi%20Chaitanya%2C%20I%20saw%20a%20digital%20wedding%20invitation%20you%20made%20and%20would%20like%20one%20too.">Made by Chaitanya</a> · <a href="tel:+919408877393">94088 77393</a></p></section>
+  </main>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <p id="songtip" aria-live="polite">We can make a song with your names</p>
+  <button id="sound" aria-label="Turn sound off" hidden><svg viewBox="3 0 22 24" width="22" height="22"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9z"/><g class="wv" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 9v6"/><path d="M19.500 7v10"/><path d="M23 10v4"/></g></svg></button>
+</div>
+<audio id="bgm" loop preload="none"></audio>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/ScrollTrigger.min.js"></script>
+<script src="assets/vectors.js"></script>
+<script src="assets/palm.js"></script>
+<script src="assets/pieces.js"></script>
+<script src="assets/sound.js"></script>
+<script src="assets/ritual.js"></script>
+<script src="assets/mehendi-path.js"></script>
+<script src="data.js"></script>
+<script src="props.js"></script>
+<script src="app.js"></script>
+<script src="royal.js"></script>
+</body>
+</html>
