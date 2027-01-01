@@ -18,6 +18,9 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const guest = (new URLSearchParams(location.search).get("to") || D.defaultGuest).slice(0, 60);
+  // ?i= picks the functions this guest is invited to, by first letter: k m g s w (so ?i=sw = sangeet + wedding). No ?i= shows all. A mistyped code shows the wedding only, never extra functions.
+  const pick = new URLSearchParams(location.search).get("i");
+  if (pick !== null) { const ev = D.events.filter((e) => pick.toLowerCase().includes(e.id[0])); D.events = ev.length ? ev : D.events.filter((e) => e.id === "wedding"); }
   gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true });
   $$("[data-guest]").forEach((e) => { if (guest) e.textContent = guest; else e.closest("p").remove(); }); if (guest) $(".orn.top").remove(); $$(".orn").forEach((o) => (o.innerHTML = A.orn(o.matches(".low"))));
   $("#invitees").innerHTML = D.invitees.map(esc).join("<br>");
