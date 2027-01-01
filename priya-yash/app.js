@@ -296,13 +296,13 @@
       const place = (cn, x, y) => { cn.style.left = (HX + x * kx - 7.250) / 9.6 + "%"; cn.style.top = (HY + y * ky - 154) / 8.6 + "%"; };
       route.forEach((r, i) => place(cones[i], ...r.pts[0]));
       const st = { v: 0 }; let snd = 0;
-      const dr = gsap.to(st, { v: 1, duration: 7, ease: "none", paused: true, onUpdate() {
+      const dr = gsap.to(st, { v: 1, duration: 3, ease: "none", paused: true, onUpdate() {
         route.forEach((r, i) => { const to = st.v * r.L; if (M.complete) for (let d = r.done; d <= to; d += 9) dot(...pt(r, d)); r.done = to; place(cones[i], ...pt(r, to)); });
         const q = st.v * 14 | 0; if (q !== snd) { snd = q; if (st.v > .3) S.bell(RAAG[q % 5], .05); }
-        gsap.set(cones, { rotation: Math.sin(st.v * 260) * 4 }); } });
+        gsap.set(cones, { rotation: Math.sin(st.v * 120) * 4 }); } });
       const tl = gsap.timeline({ paused: true }).from(hb, { yPercent: 50, opacity: 0, duration: 1.300, ease: "power3.out" }, .7).from(cones, { opacity: 0, y: -40, duration: .6, stagger: .15 }, 1.700)
-        .from([pea], { xPercent: -120, duration: 1.500, ease: "power2.out" }, .8).from([pea2], { xPercent: 120, duration: 1.500, ease: "power2.out" }, .8).add(() => gsap.to(dr, { progress: .32, duration: 2.200, ease: "none" }), 2.200);
-      const fin = () => { g.drawImage(M, 0, 0); S.chime(); el.closest(".ev").classList.add("done"); openCard(el.closest(".ev"), 1.500); const r = hb.getBoundingClientRect(); [.3, .7].forEach((f) => shower(r.left + r.width * f, r.top + r.height * .35, 30, { v: 8 })); gsap.to(cones, { opacity: 0, y: -30, duration: .8 }); gsap.to(hb, { rotation: 1.200, duration: 1.800, repeat: -1, yoyo: true, ease: "sine.inOut" }); };
+        .from([pea], { xPercent: -120, duration: 1.500, ease: "power2.out" }, .8).from([pea2], { xPercent: 120, duration: 1.500, ease: "power2.out" }, .8).add(() => gsap.to(dr, { progress: .36, duration: 1.500, ease: "none" }), 2.200);
+      const fin = () => { g.drawImage(M, 0, 0); S.chime(); el.closest(".ev").classList.add("done"); openCard(el.closest(".ev"), .900); const r = hb.getBoundingClientRect(); [.3, .7].forEach((f) => shower(r.left + r.width * f, r.top + r.height * .35, 30, { v: 8 })); gsap.to(cones, { opacity: 0, y: -30, duration: .8 }); gsap.to(hb, { rotation: 1.200, duration: 1.800, repeat: -1, yoyo: true, ease: "sine.inOut" }); };
       dr.eventCallback("onComplete", fin); return { s, tl, hold: { down: () => { if (tl.progress() < 1) tl.progress(1); gsap.killTweensOf(dr); dr.timeScale(1.300).play(); }, up: () => dr.progress() < 1 && dr.pause() } };
     },
     grahshanti(el) {
