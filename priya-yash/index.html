@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://shrihariji.github.io/Invites/priya-yash/assets/img/og.jpg">
 <meta property="og:type" content="website">
 <link rel="preload" as="font" type="font/woff2" href="assets/cinzel.woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body class="locked">
 <div id="app">
@@ -20,9 +20,8 @@
     <div class="sky"></div>
     <div class="gate" aria-hidden="true"><div class="door l"></div><div class="door r"></div><svg class="gate-line"></svg></div>
     <div class="gdeco" aria-hidden="true"></div>
-    <div class="open-top"><h2 class="script" data-word="invite" aria-label="Wedding Invitation"></h2><p class="for">Dear <b data-guest></b></p></div>
+    <div class="open-top"><div class="names" role="img" aria-label="Priya and Yash"><span data-word="priya"></span><i>&amp;</i><span data-word="yash"></span></div><h2 class="script" data-word="invite" aria-label="Wedding Invitation"></h2><p class="for">Dear <b data-guest></b></p></div>
     <button id="ring" aria-label="Ring the bell to open the invitation"><img src="assets/img/bellA.webp" alt=""></button>
-    <img class="side-bell sl" src="assets/img/bellB.webp" alt=""><img class="side-bell sr" src="assets/img/bellB.webp" alt="">
     <p class="ring-hint">Ring the bell to enter</p>
   </div>
 
@@ -34,9 +33,10 @@
         <h2 class="script" data-word="invite" aria-label="Wedding Invitation"></h2>
         <div class="rule"></div>
         <h1 class="names" aria-label="Priya and Yash"><span data-word="priya"></span><i>&amp;</i><span data-word="yash"></span></h1>
+        <div class="orn top" aria-hidden="true"></div>
         <p class="guest"><span data-guest></span></p>
         <p class="invitee">Invitee:<br><span id="invitees"></span></p>
-        <p class="when" id="when"></p>
+        <div class="orn low" aria-hidden="true"></div>
       </div>
       <div class="stage" id="garden"></div>
       <div class="swipe" aria-hidden="true"><i></i>Swipe up</div>
@@ -51,11 +51,10 @@
     </section>
     <div id="events"></div>
     <section id="family"><div class="panel" id="famIn"></div><div class="stage" id="endGarden"></div>
-      <div class="madefor"><b>A song with your names</b>We compose the music of your invite for you, and can make a song sung with the bride's and groom's names.</div>
-      <p class="credit"><a id="creditWa" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?phone=919408877393&amp;text=Hi%20Chaitanya%2C%20I%20saw%20a%20digital%20wedding%20invitation%20you%20made%20and%20would%20like%20one%20too.">Made by Chaitanya</a> · <a href="tel:+919408877393">94088 77393</a></p></section>
+      <p class="credit"><a id="creditWa" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?phone=919408877393&amp;text=Hi%20HariKrishna%20AI%20Studios%2C%20I%20saw%20a%20digital%20wedding%20invitation%20you%20made%20and%20would%20like%20one%20too.">Made by HariKrishna AI Studios</a> · <a href="tel:+919408877393">94088 77393</a></p></section>
   </main>
   <canvas id="fx" aria-hidden="true"></canvas>
-  <p id="songtip" aria-live="polite">We can make a song with your names</p>
+
   <button id="sound" aria-label="Turn sound off" hidden><svg viewBox="3 0 22 24" width="22" height="22"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9z"/><g class="wv" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 9v6"/><path d="M19.500 7v10"/><path d="M23 10v4"/></g></svg></button>
 </div>
 <audio id="bgm" loop preload="none"></audio>
@@ -67,8 +66,8 @@
 <script src="assets/sound.js"></script>
 <script src="assets/ritual.js"></script>
 <script src="assets/mehendi-path.js"></script>
-<script src="data.js"></script>
-<script src="props.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=4"></script>
+<script src="props.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

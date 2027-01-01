@@ -6,7 +6,7 @@
   ============================================================
 */
 window.INVITE = {
-  defaultGuest: "Family & Friends",          // or open the link with ?to=Patel Family
+  defaultGuest: "",                          // no name line; open the link with ?to=Patel Family to show one
   music: "music-v2.mp3",                         // file in assets/audio, or "" for no music
   mainMoment: "2027-01-10T19:15:00+05:30",    // countdown points here (Hast Melap)
   invitees: ["Mrs. Leena Jayeshkumar Patel", "Mr. Jayeshkumar Jayantilal Patel"],
@@ -42,12 +42,12 @@ window.INVITE = {
       verse: ["Dance, music and joy await", "Let’s celebrate love at our sangeet night!"],
       weekday: "Saturday", day: "9", rows: [["Dinner", "6.30 PM"], ["Sangeet", "8.00 PM onwards"]],
       venue: "Anmol Farm and Party Plot", address: ["B/s. Indian Petrol Pump,", "Nr. Vaishnodevi Toll Plaza,", "S. P. Ring Road, Ahmedabad"], map: "https://maps.app.goo.gl/JBrNFhRoQrzSpMLLA",
-      hint: "Tap the dhol, make them dance", door: "Play the dhol to open this card", start: "20270109T183000", end: "20270109T233000" },
+      hint: "Tap to light up the party", door: "Light up the dance floor to open this card", start: "20270109T183000", end: "20270109T233000" },
     { id: "wedding", title: "sangeet", name: "Shaam Shandaar", sub: "Wedding",
       verse: ["Two souls. One sacred promise.", "A lifetime of love, laughter, and togetherness.", "", "As Priya & Yash begin their journey of forever,", "we invite you to witness their union", "and bless them with a lifetime of happiness"],
       weekday: "Sunday", day: "10", rows: [["Jaan Aagaman", "5.00 PM"], ["Varmala", "6.00 PM"], ["Hast Melap", "7.15 PM"], ["Followed by Dinner", ""]],
       venue: "Praveg Adalaj Theme Park", address: ["B/h. Maharaja Hotel, Nr. Sabarmati CNG Pump,", "Adalaj, Ahmedabad"], map: "https://maps.app.goo.gl/V3H18fkyduPyNGfC8",
-      hint: "Tap for the varmala", door: "Exchange the varmala to open this card", start: "20270110T170000", end: "20270110T220000" }
+      hint: "Tap to bring the swans together", door: "Bring the swans together to open this card", start: "20270110T170000", end: "20270110T220000" }
   ],
 
   // "Sharing the joy". [left, right] = two columns, a plain name = centred. Each { } is one group on the card.
