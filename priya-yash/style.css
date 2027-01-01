@@ -196,3 +196,11 @@ main{display:block;position:relative}
 /* maker credit blends into the paper: no strip of its own, soft sand text */
 .credit{background:none;opacity:1;color:#b4917f;font-size:11px}.credit a{color:inherit}
 .hall img{display:block;width:100%;height:100%}
+
+/* gate: bell, then the logo right below it, then the names */
+#ring{height:17svh}#ring img{width:max(64px,8.800svh)}
+.open-top{top:17.800svh;transform-origin:50% 0}.open-top .mono{width:13svh}.open-top .names{width:min(54%,23svh);margin-top:.8svh}.open-top .script{width:min(56%,25svh);margin-top:1svh}.for{margin-top:.7svh}
+.open-top:not(:has(.for)) .mono{width:15.500svh}.open-top:not(:has(.for)) .names{width:min(56%,24svh);margin-top:1svh}
+/* the studio line is the last thing on the page; the sound button steps up so it never covers it */
+.credit{color:#8f6250;padding:13px 16px calc(13px + env(safe-area-inset-bottom,0px))}
+#sound{transition:translate .5s ease}#sound.up{translate:0 -38px}

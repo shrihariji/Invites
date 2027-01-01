@@ -81,7 +81,7 @@
       <g transform="translate(${m} ${top})"><path d="${d}" fill="#fbf7f1"/><path transform="translate(9 9)" d="${inner}" fill="none" stroke="${G}" stroke-width="1"/>${band}${pan(pad)}${pan(half + pad)}${knock}<path d="${d}" fill="none" stroke="${C}" stroke-width="2.500"/><path d="M${half} 0V${h}" stroke="${C}" stroke-width="1.500"/></g>`;
     $(".door.l").innerHTML = `<svg viewBox="0 0 ${W} ${H}">${face}</svg>`; $(".door.r").innerHTML = $(".door.l").innerHTML.replace(/id="(jali|pc\d+)"/g, 'id="r$1"').replace(/url\(#(jali|pc\d+)\)/g, "url(#r$1)");
     $(".door.l").style.cssText = `clip-path:inset(0 50% 0 0);transform-origin:${m}px 50%`; $(".door.r").style.cssText = `clip-path:inset(0 0 0 50%);transform-origin:${W - m}px 50%`;
-    $(".gate-line").innerHTML = ""; gateDeco();
+    $(".gate-line").innerHTML = ""; gateDeco(); const fit = () => { const q = $(".open-top"); if (!q) return; const room = top + y0 - 34 - q.offsetTop; q.style.transform = `scale(${Math.min(1, room / q.offsetHeight).toFixed(3)})`; }; fit(); document.fonts && document.fonts.ready.then(fit);
   }
   // Guardians of the gate, from the card's own paintings: peacocks on the shoulders, cows at the doors, toran above, lotus and diyas at the step
   function gateDeco() {
@@ -431,6 +431,9 @@
   drawMono(ht, $(".mono", cover), .3); draw(ht, $(".script", cover), .8, { d: .8, st: .045 }); draw(ht, $(".rule", cover), 1.500, { d: .6, st: .02, w: .6 }); draw(ht, $(".names", cover), 1.700, { d: 1.100, st: .12, w: 1.300 });
   ht.from(".cover .names i", { opacity: 0, scale: 0, duration: .7, ease: "back.out(2)" }, 2.400).from($$(".guest,.orn.top,.invitee,.orn.low"), { opacity: 0, y: 16, duration: .8, stagger: .3 }, 3).to(".swipe", { opacity: 1, duration: .6 }, 4.800);
 
+  // the couple's logo draws itself right below the bell
+  const gt = gsap.timeline({ paused: true }); drawMono(gt, $(".open-top .mono"), .4); play(gt).play();
+  new IntersectionObserver((es) => $("#sound").classList.toggle("up", es[es.length - 1].isIntersecting)).observe($(".credit"));
   const ring = $("#ring"); if (!calm) gsap.fromTo(ring, { rotation: -3 }, { rotation: 3, duration: 2.600, repeat: -1, yoyo: true, ease: "sine.inOut" });
   function enter() { const W0 = innerWidth, H0 = innerHeight;
     ring.disabled = true; S.unlock(); gsap.killTweensOf(ring); S.bell(293.660, .45, calm ? 0 : .6); S.bell(293.660, .34, calm ? 1 : 1.700); S.bell(293.660, .24, calm ? 2 : 2.750);
