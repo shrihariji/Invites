@@ -465,3 +465,4 @@
   const sb = $("#sound"), bg = $("#bgm"); sb.addEventListener("click", () => { S.on = !S.on; sb.classList.toggle("off", !S.on); sb.setAttribute("aria-label", S.on ? "Turn sound off" : "Turn sound on"); S.on && D.music ? bg.play().catch(() => {}) : bg.pause(); });
   document.addEventListener("visibilitychange", () => { if (document.hidden) bg.pause(); else if (S.on && D.music && !$("#open")) bg.play().catch(() => {}); });
 })();
+document.querySelector("#famIn").append(document.querySelector(".credit"));

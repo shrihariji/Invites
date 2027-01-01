@@ -207,3 +207,7 @@ main{display:block;position:relative}
 /* wedding right after a daytime function (links without the sangeet): a soft sunset instead of the night sky */
 .ev:not([data-id=sangeet])+.ev[data-id=wedding]{background:linear-gradient(#ecd3c3,#f7cdb4 9%,#f3a78e 20%,#fcc99a 28%,#fde2bd 34%,#fde2bd 80%,#f1e0d6)}
 .ev:not([data-id=sangeet])+.ev[data-id=wedding] .head path{fill:#7b2430;stroke:#7b2430}.ev:not([data-id=sangeet])+.ev[data-id=wedding] .head h3{color:#7b2430}
+
+/* bottom line (1 Jan 2027): two small lines running up the paper margins beside the foot of the family card (app.js moves .credit into #famIn) */
+.credit{position:absolute;inset:0;margin:0;padding:0;background:none;pointer-events:none;font-size:6px;letter-spacing:0;line-height:1}.credit .cl,.credit .cr{position:absolute;bottom:56px;writing-mode:vertical-rl;white-space:nowrap;pointer-events:auto}.credit .cl{left:-14px;transform:rotate(180deg)}.credit .cr{right:-15px}.credit .cr b{font-weight:inherit}
+#sound.up{translate:none}
