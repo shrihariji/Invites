@@ -29,7 +29,7 @@
   // ---------- Lettering and line art ----------
   function vec(key, color) {
     const v = V[key];
-    return `<svg viewBox="${v.vb.join(" ")}" aria-hidden="true">${v.g.map((d, i) => { const c = color || (Array.isArray(v.c) ? v.c[i] : v.c); return `<path class="g" pathLength="1" d="${d}" fill="${c}" stroke="${c}" stroke-width="0"/>`; }).join("")}</svg>`;
+    return `<svg viewBox="${v.vb.join(" ")}" aria-hidden="true">${v.g.map((d, i) => { const c = color || (Array.isArray(v.c) ? v.c[i] : v.c); return `<path class="g${v.t && i >= v.g.length - v.t ? " th" : ""}" pathLength="1" d="${d}" fill="${c}" stroke="${c}" stroke-width="0"/>`; }).join("")}</svg>`;
   }
   const names = (amp = "&amp;", cls = "") => `<div class="names ${cls}" role="img" aria-label="Priya and Yash"><span data-word="priya"></span><i>${amp}</i><span data-word="yash"></span></div>`;
   const mono = `<svg viewBox="262 68 200 200" aria-hidden="true">${["ring", "ringtext", "Y", "P"].map((k) => `<g class="mo-${k}">${V[k].g.map((d, i) => `<path class="g" pathLength="1" d="${d}" fill="${V[k].c[i]}" stroke="${V[k].c[i]}" stroke-width="0"/>`).join("")}</g>`).join("")}</svg><img src="assets/img/flowers.webp" alt="" style="left:31.5%;top:26%;width:75%;height:77.500%">`;
@@ -266,6 +266,16 @@
     return tl;
   }
   const hero = garden($("#garden")), end = garden($("#endGarden"));
+  // The cover's invitee lines must never sit under the garden (he saw the cows over them on a short screen, 2 Jan 2027).
+  // The garden grows with the screen width, so on short or wide screens the first page grows just enough for the
+  // garden to start below those lines. Uses the pieces' layout boxes (offsetTop), not their animated positions.
+  const fitHero = () => { const sec = $("#hero"), iv = $(".invitee"), st = $("#garden"), p = hero.p, was = sec.style.height; sec.style.height = "";
+    for (let n = 0; n < 3; n++) { const r = document.createRange(); r.selectNodeContents(iv); const L = [...r.getClientRects()].filter((q) => q.width > 1); if (!L.length) break;
+      const lo = Math.min(...L.map((q) => q.left)) - 6, hi = Math.max(...L.map((q) => q.right)) + 6, bot = Math.max(...L.map((q) => q.bottom)), sr = st.getBoundingClientRect();
+      let top = Infinity; [[p.cowL, 0], [p.cowR, 0], [p.pea, 0], [p.gaz, .15], [p.dome, .15], [p.rail, 0]].forEach(([b, k]) => { if (!b || !b.offsetWidth) return; const x0 = sr.left + b.offsetLeft + b.offsetWidth * k, x1 = sr.left + b.offsetLeft + b.offsetWidth * (1 - k); if (x1 > lo && x0 < hi) top = Math.min(top, b.offsetTop); });
+      const clash = bot + 10 - (sr.top + top); if (!(clash > 0)) break; sec.style.height = sec.offsetHeight + Math.ceil(clash) + "px"; }
+    if (sec.style.height !== was) { size(); if (!$("#open")) ScrollTrigger.refresh(); } };
+  fitHero(); addEventListener("resize", fitHero); document.fonts?.ready.then(fitHero);
 
   // ---------- Function scenes ----------
   const scenes = {
