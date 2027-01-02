@@ -215,3 +215,4 @@ main{display:block;position:relative}
 /* haldi (2 Jan 2027): a golden morning; after the sangeet night it rises from navy like dawn, and it ends in the colour the wedding starts from */
 .ev[data-id=haldi]{background:linear-gradient(#ecd3c3,#f9dca0 10%,#f7c96a 20%,#fbe3a6 30%,#f8ecd6 60%,#ecd3c3)}.ev[data-id=sangeet]+.ev[data-id=haldi]{background:linear-gradient(#141338,#5d2f5c 1.600%,#d9795a 3.200%,#f6c15e 4.800%,#f9d790 7%,#fbe3a6 30%,#f8ecd6 60%,#ecd3c3)}
 .ev[data-id=haldi] .head path{fill:#7b2430;stroke:#7b2430}.ev[data-id=haldi] .head h3{color:#7b2430}
+.venue .ct{display:block;margin-top:6px}.venue .ct a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}

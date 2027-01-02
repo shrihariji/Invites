@@ -44,7 +44,7 @@
     <div class="panel"><div class="mono">${mono}</div><p class="verse">${e.verse.map((l) => `<span>${esc(l)}</span>`).join("")}</p>
     <div class="date"><div class="mon">January</div><span>${esc(e.weekday)}</span><b><i>${esc(e.day)}</i></b><span>2027</span></div>
     <ul class="rows" style="margin:0;padding:0">${e.rows.map((r) => `<li><span style="white-space:nowrap">${esc(r[0])}${r[1] ? "&nbsp;:" : ""}</span>${r[1] ? ` <span style="white-space:nowrap">${esc(r[1])}</span>` : ""}${r[2] ? `<em>${r[2].map(esc).join("<br>")}</em>` : ""}</li>`).join("")}</ul><div class="rule"></div>
-    <div class="venue">Venue:<strong>${esc(e.venue)}</strong>${e.address.map(esc).join("<br>")}</div>
+    <div class="venue">Venue:<strong>${esc(e.venue)}</strong>${e.address.map(esc).join("<br>")}${e.contact ? `<span class="ct">Contact: <a href="tel:+91${e.contact.replace(/\D/g, "")}">${esc(e.contact)}</a></span>` : ""}</div>
     <div class="acts"><a href="${esc(e.map)}" target="_blank" rel="noopener">${mapIcon}Open map</a><a href="${esc(cal(e))}" target="_blank" rel="noopener">Add to calendar</a></div></div></section>`).join("");
   $("#famIn").innerHTML = `<div class="mono">${mono}</div>${names()}<div class="rule"></div><h2 class="script" data-word="joy" aria-label="Sharing the joy"></h2>` +
     D.family.map((g) => `<div class="grp${g.big ? " big" : ""}">${g.rows.map((r) => Array.isArray(r) ? `<p class="two"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></p>` : `<p${r ? "" : ' class="e"'}>${esc(r)}</p>`).join("")}</div>`).join('<div class="rule"></div>');
