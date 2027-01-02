@@ -342,7 +342,7 @@
       s.add(pic(A.lawn("#b9b25c", "#cbc26d", "#dfd58c")), 0, 640, 960, 220); const pt = s.add(pic(HL.petals()), 180, 690, 600, 80, {});
       const strands = [[198, 430, 0], [232, 480, 1], [266, 400, 2], [694, 400, 2], [728, 480, 1], [762, 430, 0]].map(([x, L, k], i) => s.add(pic(HL.strand(L, k)), x - 19, 60, 38, L + 4, { z: 2, org: "50% 0", idle: "sway", css: `--a:${1.4 + k * .3}deg;--t:${3.4 + i % 3 * .5}s` }));
       const b1 = s.banana(16, 330, 1.450, true), b2 = s.banana(683, 330, 1.450);
-      const HP = [[300, 214, -12, 0], [424, 168, 0, 0], [548, 214, 12, 1]].map(([x, y, r, fl]) => s.add(`<img class="hp" src="assets/img/haldi-hand.webp" alt="" draggable="false">`, x, y, 112, 200, { z: 1, org: "50% 60%", flip: !!fl, css: `rotate:${r}deg` }));
+      const HP = [[352, 190, -10, 0], [496, 190, 10, 1]].map(([x, y, r, fl]) => s.add(`<img class="hp" src="assets/img/haldi-hand.webp" alt="" draggable="false">`, x, y, 112, 200, { z: 1, org: "50% 60%", flip: !!fl, css: `rotate:${r}deg` }));
       const pa = s.add(pic(HL.patla()), 330, 566, 300, 130, { z: 3, org: "50% 100%" }), ur = s.add(pic(HL.urli()), 390, 478, 180, 130, { z: 4, org: "50% 100%" });
       const kal = s.add(pic(K.kalash()), 228, 548, 98, 139, { z: 4, org: "50% 100%" }), th = s.add(K.thali(), 640, 622, 150, 82, { z: 4, org: "50% 100%" });
       const pk1 = s.pea(84, 716, .72), pk2 = s.pea(876 - 242 * .72, 716, .72, true); pk1.style.zIndex = pk2.style.zIndex = 5;
@@ -351,13 +351,13 @@
         .from(strands, { yPercent: -105, duration: 1.100, stagger: .08, ease: "back.out(1.200)" }, .6).from([b1, b2], { opacity: 0, duration: .4 }, .2).from([...$$(".lf", b1), ...$$(".lf", b2)], { scale: 0, rotation: 40, duration: 1.100, stagger: .04, ease: "back.out(1.500)" }, .3)
         .from(pa, { scaleY: 0, opacity: 0, duration: .8, ease: "back.out(1.400)" }, .9).from(ur, { scale: 0, duration: .9, ease: "back.out(1.800)" }, 1.200).from([kal, th], { scale: 0, duration: .9, stagger: .15, ease: "back.out(1.700)" }, 1.300).from(pt, { opacity: 0, duration: .8 }, 1.400)
         .from(pk1, { xPercent: -120, opacity: 0, duration: 1.300, ease: "power2.out" }, 1).from(pk2, { xPercent: 120, opacity: 0, duration: 1.300, ease: "power2.out" }, 1);
-      let n = 0; return { s, tl, tap() { if (tl.progress() < 1) tl.progress(1); const p = HP[n % 3]; n++; S.whoosh(.6); S.bell(RAAG[(n + 1) % 5], .16); S.pop();
+      let n = 0; return { s, tl, tap() { if (tl.progress() < 1) tl.progress(1); const p = HP[n % 2]; n++; S.whoosh(.6); S.bell(RAAG[(n + 1) % 5], .16); S.pop();
         gsap.timeline().fromTo(p, { opacity: 0, scale: 1.300 }, { opacity: 1, scale: 1, duration: .32, ease: "power3.in" }).to(p, { scaleX: 1.030, scaleY: .97, duration: .08, yoyo: true, repeat: 1 });
         const r = p.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height * .55; setTimeout(() => shower(x, y, 26, { up: 1, spread: 1.200, v: 5, g: .02, k: "dot", c: ["#ffd24a", "#f6c02a", "#f3b21f", "#ffe9a0"], r: 5, d: .02, w: r.width * .6 }), 300);
         { const q = dr.getBoundingClientRect(); shower(q.left + q.width / 2, q.top + 10, 18, { c: MARI, v: 3, w: q.width * .8 }); }
         strands.forEach((e, i) => gsap.fromTo(e, { rotation: (i < 3 ? 1 : -1) * 3 }, { rotation: 0, duration: 1.600, ease: "elastic.out(1,.3)" }));
         gsap.fromTo(ur, { rotation: -2 }, { rotation: 0, duration: .9, ease: "elastic.out(1,.4)" });
-        if (n === 3) { S.chime(); dance(); const q = el.getBoundingClientRect(); shower(q.left + q.width / 2, q.top + 20, 60, { v: 6, w: q.width * .9, g: .07, d: .005, c: [...MARI, "#ffd24a"] }); } return n >= 3; } };
+        if (n === 2) { S.chime(); dance(); const q = el.getBoundingClientRect(); shower(q.left + q.width / 2, q.top + 20, 60, { v: 6, w: q.width * .9, g: .07, d: .005, c: [...MARI, "#ffd24a"] }); } return n >= 2; } };
     },
     wedding(el) {
       const s = stage(el, 960), base = 610; const sun = s.add(`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#fff0c0" opacity=".35"/><circle cx="50" cy="50" r="40" fill="#fff3cf" opacity=".6"/><circle cx="50" cy="50" r="31" fill="#fffaf0"/></svg>`, 190, 20, 580, 580, { dep: 90 });
@@ -379,7 +379,7 @@
 
   hero.shore("#f3e2d8");
   // ---------- Do the ritual, and the card opens ----------
-  const NEED = { kankotri: 3, mehendi: 1, grahshanti: 3, sangeet: 4, haldi: 3, wedding: 1 };
+  const NEED = { kankotri: 3, mehendi: 1, grahshanti: 3, sangeet: 4, haldi: 2, wedding: 1 };
   function openCard(sec, wait = 1, stay) {
     const p = $(".panel", sec), dr = $(".doors", p); if (!dr || dr.disabled) return; dr.disabled = true; $(".acts", p).inert = false;
     // The page never scrolls by itself: if the card is still below, a small note says so and the doors open as the guest reaches it.
